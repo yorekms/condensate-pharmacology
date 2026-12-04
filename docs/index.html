@@ -58,6 +58,21 @@
   footer { border-top:1px solid var(--border); padding-top:20px; margin-top:20px; font-size:12.5px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; align-items:center; }
   footer a { color:var(--sky); text-decoration:none; font-weight:600; }
 </style>
+<!-- Google Analytics (GA4 G-EJ2SRH8M0G / GTM-PSHWV3TC) -->
+<script>
+(function () {
+  if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') return;
+  if (typeof window.gtag === 'function') return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  var gs = document.createElement('script');
+  gs.async = true;
+  gs.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-PSHWV3TC';
+  (document.head || document.documentElement).appendChild(gs);
+  window.gtag('js', new Date());
+  window.gtag('config', 'G-EJ2SRH8M0G');
+})();
+</script>
 </head>
 <body>
 <div class="wrap">
