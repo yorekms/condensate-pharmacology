@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TLR4–TIRAP–TRAM–MyD88 Interactive Binding-Matrix, 3D Reach &amp; Packet-Budding Cockpit</title>
+<style>
+  :root {
+    --bg: #070b14; --panel: #0f172a; --card: #152036; --border: #243554;
+    --text: #e2e8f0; --muted: #94a3b8; --cyan: #38bdf8; --amber: #f59e0b;
+    --green: #10b981; --rose: #fb7185; --violet: #c084fc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+  header { padding: 11px 18px; background: #0b1222; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  header h1 { font-size: 15.5px; font-weight: 800; color: #f8fafc; }
+  header .sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .nav-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .nav-pills a { text-decoration: none; font-size: 11.5px; font-weight: 700; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: #131f36; color: #cbd5e1; }
+  .nav-pills a:hover { border-color: var(--cyan); color: #fff; }
+  .layout { flex: 1; display: grid; grid-template-columns: 335px 1fr; gap: 12px; padding: 12px; max-width: 1820px; width: 100%; margin: 0 auto; }
+  aside { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 11px; }
+  .sec-title { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: var(--cyan); margin-bottom: 4px; }
+  .preset-list { display: flex; flex-direction: column; gap: 5px; }
+  .preset-btn { padding: 7px 9px; font-size: 11.3px; font-weight: 700; text-align: left; border-radius: 7px; border: 1px solid var(--border); background: var(--card); color: #e2e8f0; cursor: pointer; transition: 0.12s; }
+  .preset-btn:hover { border-color: var(--cyan); background: #1c2c48; }
+  .preset-btn.active { border-color: var(--amber); background: rgba(245,158,11,0.14); color: #fef3c7; box-shadow: inset 3px 0 0 var(--amber); }
+  .slider-row { display: flex; flex-direction: column; gap: 3px; margin-bottom: 7px; }
+  .slider-lbl { display: flex; justify-content: space-between; font-size: 11.2px; color: #cbd5e1; font-weight: 600; }
+  .slider-lbl span.val { color: var(--amber); font-weight: 800; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+  input[type=range] { width: 100%; accent-color: var(--cyan); cursor: pointer; }
+  select { width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: #f8fafc; font-size: 11.5px; font-weight: 600; }
+  .workspace { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .kpi-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; }
+  .kpi .k-lbl { font-size: 10.2px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); font-weight: 700; }
+  .kpi .k-val { font-size: 18px; font-weight: 800; margin-top: 3px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+  .kpi .k-sub { font-size: 10.3px; color: #94a3b8; margin-top: 2px; }
+  .top-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 12px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .card-hdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .card-hdr h2 { font-size: 13px; font-weight: 800; color: #f8fafc; }
+  .tabs { display: flex; gap: 5px; flex-wrap: wrap; }
+  .tab-btn { padding: 5px 9px; font-size: 11px; font-weight: 700; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: #cbd5e1; cursor: pointer; }
+  .tab-btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  canvas { width: 100%; border-radius: 8px; background: #080e1c; border: 1px solid #1e293b; display: block; }
+  .inspector { background: #0b1324; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 11.4px; line-height: 1.45; color: #cbd5e1; min-height: 54px; }
+  .bot-grid { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 12px; }
+  table.avid { width: 100%; border-collapse: collapse; font-size: 10.8px; }
+  table.avid th { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--border); color: var(--cyan); font-weight: 800; }
+  table.avid td { padding: 5px 6px; border-bottom: 1px solid #1a263d; color: #cbd5e1; }
+  table.avid tr:hover { background: #162238; }
+  @media (max-width: 1200px) {
+    .layout, .top-grid, .bot-grid { grid-template-columns: 1fr; }
+    .kpi-strip { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Interactive Binding-Matrix, 3D Reach &amp; Dual Packet-Budding Cockpit — TIRAP (TRAP) • TRAM • MyD88</h1>
+    <div class="sub">Live Young-Dupr&eacute; Condensate Dewetting + Helfrich DAG Membrane Curvature + Cylindrical 3D Polymer Reach &amp; 12-Hour Cytokine ODEs</div>
+  </div>
+  <div class="nav-pills">
+    <a href="kagan_review_hub.html">&larr; Review Hub</a>
+    <a href="tlr4_interaction_walkthrough.html">&#x2728; 8-Step Interaction Walkthrough</a>
+    <a href="tlr4_3d_spacefill_viewer.html">Open 3D Space-Filling PDB Viewer &rarr;</a>
+  </div>
+</header>
+
+<div class="layout">
+  <aside>
+    <div>
+      <div class="sec-title">1. Experimental &amp; Genetic Presets</div>
+      <div class="preset-list" id="presetList"></div>
+    </div>
+
+    <div>
+      <div class="sec-title">2. Disordered Linker &amp; Membrane Sliders</div>
+
+      <div class="slider-row">
+        <div class="slider-lbl"><span>TRAM : TIRAP PM Ratio</span><span class="val" id="val_ratio">1.00&times;</span></div>
+        <input type="range" id="sl_ratio" min="0" max="2.2" step="0.05" value="1.0">
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-lbl"><span>TRAM (40&ndash;77) Brush Charge</span><span class="val" id="val_brush">-10 e (WT)</span></div>
+        <input type="range" id="sl_brush" min="0" max="14" step="1" value="10">
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-lbl"><span>MyD88 (110&ndash;158) ID Linker</span><span class="val" id="val_linker">49 aa (WT)</span></div>
+        <input type="range" id="sl_linker" min="4" max="70" step="1" value="49">
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-lbl"><span>PLC&gamma;2 PIP2 &rarr; DAG Curvature</span><span class="val" id="val_dag">100%</span></div>
+        <input type="range" id="sl_dag" min="5" max="160" step="5" value="100">
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-lbl"><span>Dynamin Endosome Scission</span><span class="val" id="val_dyn">100%</span></div>
+        <input type="range" id="sl_dyn" min="0" max="120" step="5" value="100">
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-lbl"><span>Acute Drug Perturbation</span></div>
+        <select id="sel_drug">
+          <option value="none">None (Vehicle)</option>
+          <option value="iono15">Ionomycin at t = 15 min (Strip PIP2)</option>
+          <option value="erito30">Late Eritoran at t = 30 min (Block TLR4)</option>
+          <option value="tsi60">Late TSI-13-57 at t = 60 min (Kill SMOC)</option>
+        </select>
+      </div>
+
+      <div class="slider-row" style="margin-top:4px;">
+        <div class="slider-lbl"><span>Arena Time Scrubber (t)</span><span class="val" id="val_time">24 min</span></div>
+        <input type="range" id="sl_time" min="1" max="180" step="1" value="24">
+      </div>
+      <div style="display:flex;gap:6px;margin-top:4px;">
+        <button class="tab-btn active" id="btn_play" onclick="togglePlay()" style="flex:1;">&#9654; Auto-Cycle Budding</button>
+        <button class="tab-btn" onclick="applyPreset(0)" style="flex:1;">Reset WT</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <div class="kpi-strip">
+      <div class="kpi"><div class="k-lbl">TLR4&ndash;TIRAP C<sub>eff</sub></div><div class="k-val" id="kpi_ceff_tlr4" style="color:#38bdf8">7.30 mM</div><div class="k-sub">122&times; dimer avidity</div></div>
+      <div class="kpi"><div class="k-lbl">MyD88&ndash;IRAK4 C<sub>eff</sub></div><div class="k-val" id="kpi_ceff_myd" style="color:#22c55e">3.06 mM</div><div class="k-sub" id="kpi_sub_myd">49-aa linker reach</div></div>
+      <div class="kpi"><div class="k-lbl">Wetting Angle &theta;<sub>wet</sub>(30m)</div><div class="k-val" id="kpi_theta" style="color:#fb7185">114&deg;</div><div class="k-sub" id="kpi_sub_theta">Dewetting pinch-off</div></div>
+      <div class="kpi"><div class="k-lbl">Packet 1: Cyt 3MOP (3h)</div><div class="k-val" id="kpi_mcyt" style="color:#10b981">1.00</div><div class="k-sub" id="kpi_ssc">488nm SSC: 2.48&times;</div></div>
+      <div class="kpi"><div class="k-lbl">Packet 2: Endo TRIF (1h)</div><div class="k-val" id="kpi_endo" style="color:#c084fc">1.31</div><div class="k-sub" id="kpi_ifn">IFN&beta;: 100% WT</div></div>
+      <div class="kpi"><div class="k-lbl">12-h IL-6 (SRG) / TNF</div><div class="k-val" id="kpi_il6" style="color:#f59e0b">100%</div><div class="k-sub" id="kpi_tnf">TNF (PRG): 100% WT</div></div>
+    </div>
+
+    <div class="top-grid">
+      <div class="card">
+        <div class="card-hdr">
+          <h2>Live Membrane Bending &amp; Dual Packet-Budding Arena</h2>
+          <span style="font-size:11px;color:var(--muted);" id="arenaStageBadge">t = 24 min • Dewetting + DAG Neck</span>
+        </div>
+        <canvas id="cvArena" width="660" height="330"></canvas>
+        <div class="inspector" id="arenaNote"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-hdr">
+          <h2>Binding Matrices &amp; 3D Cylindrical Reach Shells</h2>
+          <div class="tabs">
+            <button class="tab-btn active" id="tab_m1" onclick="setMatrixTab('idr_idr')">10&times;10 IDR&ndash;IDR (&Delta;G)</button>
+            <button class="tab-btn" id="tab_m2" onclick="setMatrixTab('idr_lipid')">10&times;6 IDR&ndash;Lipid</button>
+            <button class="tab-btn" id="tab_m3" onclick="setMatrixTab('reach_3d')">3D Z-Reach P(z)</button>
+          </div>
+        </div>
+        <canvas id="cvMatrix" width="640" height="330"></canvas>
+        <div class="inspector" id="matrixInspector">Hover or click any matrix cell to inspect sequence charges, &chi;<sub>ij</sub>, &Delta;G (k<sub>B</sub>T), and physical mechanism.</div>
+      </div>
+    </div>
+
+    <div class="bot-grid">
+      <div class="card">
+        <div class="card-hdr">
+          <h2>Live 12-Hour (720 min) Coupled Packet-Budding &amp; Cytokine Trajectories</h2>
+          <span style="font-size:11px;color:var(--muted);">Solid: Active Perturbation • Dashed: WT Baseline</span>
+        </div>
+        <canvas id="cvODE" width="760" height="255"></canvas>
+      </div>
+
+      <div class="card">
+        <div class="card-hdr">
+          <h2>Composite Domain + Tether Chelate Avidity Matrix</h2>
+          <span style="font-size:10.8px;color:var(--muted);">Why Dimeric TLR4 + Linkers Gate SMOC Assembly</span>
+        </div>
+        <div style="overflow-x:auto;max-height:255px;">
+          <table class="avid" id="avidTable"></table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA = {"core_segments": {"TLR4_JM": {"id": "TLR4_JM", "label": "TLR4 JM (652\u2013672)", "length": 21, "net_charge": 2, "n_basic": 3, "n_acidic": 1, "n_pro": 0, "n_aro": 5, "n_his": 1, "fcr": 0.202, "ncpr": 0.098, "kappa": 0.535, "scd": 0.054, "max_basic_patch": 0.133, "calvados_lambda": 0.6, "flory_nu": 0.429, "rg_nm": 0.74, "re_angstrom": 18.1, "contour_angstrom": 79.8, "pm_prewetting": 0.134, "note": "CRAC +2e short leash pinning dimeric TLR4_TIR at z=-38 A", "sequence": "YKFYFHLMLLAGCIKYGRGEN"}, "TIRAP_PBM": {"id": "TIRAP_PBM", "label": "TIRAP PBM (1\u201340)", "length": 40, "net_charge": 9, "n_basic": 10, "n_acidic": 1, "n_pro": 7, "n_aro": 2, "n_his": 0, "fcr": 0.275, "ncpr": 0.225, "kappa": 0.425, "scd": 1.835, "max_basic_patch": 0.4, "calvados_lambda": 0.44, "flory_nu": 0.567, "rg_nm": 1.62, "re_angstrom": 39.7, "contour_angstrom": 152.0, "pm_prewetting": 0.482, "note": "+9e polybasic + W24/F25 clamp onto -4e PI(4,5)P2", "sequence": "MASSTSLPAPGSRPKKPLGKMADWFRQTLLKKPKKRPNSP"}, "TIRAP_Spacer": {"id": "TIRAP_Spacer", "label": "TIRAP Spacer (41\u201383)", "length": 43, "net_charge": -3, "n_basic": 1, "n_acidic": 4, "n_pro": 7, "n_aro": 1, "n_his": 1, "fcr": 0.12, "ncpr": -0.066, "kappa": 0.17, "scd": 0.652, "max_basic_patch": 0.0, "calvados_lambda": 0.416, "flory_nu": 0.57, "rg_nm": 1.71, "re_angstrom": 41.9, "contour_angstrom": 163.4, "pm_prewetting": 0.0, "note": "-3e, 18.6% Pro semi-stiff Z-spacer matching TLR4_TIR plane", "sequence": "ESTSSDASQPTSQDSPLPPSLSSVTSPSLPPTHASDSGSSRWS"}, "TRAM_Hook": {"id": "TRAM_Hook", "label": "TRAM Hook (1\u201339)", "length": 39, "net_charge": 1, "n_basic": 6, "n_acidic": 5, "n_pro": 2, "n_aro": 2, "n_his": 2, "fcr": 0.292, "ncpr": 0.031, "kappa": 0.207, "scd": -0.688, "max_basic_patch": 0.2, "calvados_lambda": 0.431, "flory_nu": 0.52, "rg_nm": 1.34, "re_angstrom": 32.8, "contour_angstrom": 148.2, "pm_prewetting": 0.061, "note": "Gly2-myristoyl + K18/R19/H20 PIP2 hook + His20/29 pH-6.2 sensor", "sequence": "MGIGKSKINSCPLSLSWGKRHSVDTSPGYHESDSKKSED"}, "TRAM_pSer16": {"id": "TRAM_pSer16", "label": "TRAM pSer16 (1\u201339)", "length": 40, "net_charge": -1, "n_basic": 6, "n_acidic": 7, "n_pro": 2, "n_aro": 2, "n_his": 2, "fcr": 0.334, "ncpr": -0.019, "kappa": 0.189, "scd": -0.44, "max_basic_patch": 0.133, "calvados_lambda": 0.409, "flory_nu": 0.532, "rg_nm": 1.42, "re_angstrom": 34.8, "contour_angstrom": 152.0, "pm_prewetting": 0.01, "note": "PKCe-phosphorylated Ser16 (-2e) weakening PM adhesion", "sequence": "MGIGKSKINSCPLSLEEWGKRHSVDTSPGYHESDSKKSED"}, "TRAM_Brush": {"id": "TRAM_Brush", "label": "TRAM Brush (40\u201377)", "length": 38, "net_charge": -10, "n_basic": 1, "n_acidic": 11, "n_pro": 1, "n_aro": 1, "n_his": 1, "fcr": 0.322, "ncpr": -0.261, "kappa": 0.355, "scd": 3.898, "max_basic_patch": -0.067, "calvados_lambda": 0.315, "flory_nu": 0.62, "rg_nm": 1.91, "re_angstrom": 46.8, "contour_angstrom": 144.4, "pm_prewetting": 0.0, "note": "-10e (...EEMFEEEAEEEV) swollen brush (nu=0.620) ejecting MyD88", "sequence": "LSLCNVAEHSNTTEGPTGKQEGAQSVEEMFEEEAEEEV"}, "MyD88_ID": {"id": "MyD88_ID", "label": "MyD88 ID (110\u2013158)", "length": 49, "net_charge": -6, "n_basic": 4, "n_acidic": 10, "n_pro": 4, "n_aro": 1, "n_his": 1, "fcr": 0.29, "ncpr": -0.121, "kappa": 0.177, "scd": 1.489, "max_basic_patch": 0.067, "calvados_lambda": 0.35, "flory_nu": 0.567, "rg_nm": 1.82, "re_angstrom": 44.6, "contour_angstrom": 186.2, "pm_prewetting": 0.0, "note": "-6e 49-aa DD\u2013TIR reach bridge & -36e hexameric repulsion spring", "sequence": "EEDCQKYILKQQQEEAEKPLQVAAVDSSVPRTAELAGITTLDDPLGHMP"}, "IRAK4_Hinge": {"id": "IRAK4_Hinge", "label": "IRAK4 Hinge (105\u2013162)", "length": 58, "net_charge": -2, "n_basic": 6, "n_acidic": 8, "n_pro": 7, "n_aro": 2, "n_his": 0, "fcr": 0.243, "ncpr": -0.036, "kappa": 0.109, "scd": -0.132, "max_basic_patch": 0.067, "calvados_lambda": 0.365, "flory_nu": 0.541, "rg_nm": 1.8, "re_angstrom": 44.1, "contour_angstrom": 220.4, "pm_prewetting": 0.0, "note": "-6e Pro/Ser hinge suspending kinase crown outside 3MOP tower", "sequence": "VPKTANTLPSKEAITVQQKQMPFCDKDRTLMTPVQNLEQSYMPPDSSSPENKSLEVSD"}, "IRAK2_Arm": {"id": "IRAK2_Arm", "label": "IRAK2 Arm (111\u2013181)", "length": 71, "net_charge": -4, "n_basic": 8, "n_acidic": 12, "n_pro": 11, "n_aro": 3, "n_his": 2, "fcr": 0.286, "ncpr": -0.052, "kappa": 0.282, "scd": 0.259, "max_basic_patch": 0.133, "calvados_lambda": 0.373, "flory_nu": 0.537, "rg_nm": 1.97, "re_angstrom": 48.3, "contour_angstrom": 269.8, "pm_prewetting": 0.01, "note": "-5e Pro-rich TRAF6-binding arm driving durable 12-h NF-kB/IL-6", "sequence": "KPEKPLAASVRKAEDEQEEGQPVRMATFPGPGSSPARAHQPAFLQPPEEDAPHSLRSDLPTSSDSKDFSTS"}, "TRIF_MidIDR": {"id": "TRIF_MidIDR", "label": "TRIF IDR (216\u2013316)", "length": 101, "net_charge": -12, "n_basic": 2, "n_acidic": 14, "n_pro": 24, "n_aro": 3, "n_his": 2, "fcr": 0.164, "ncpr": -0.118, "kappa": 0.177, "scd": 3.957, "max_basic_patch": 0.133, "calvados_lambda": 0.399, "flory_nu": 0.575, "rg_nm": 2.84, "re_angstrom": 69.6, "contour_angstrom": 383.8, "pm_prewetting": 0.01, "note": "-4e Pro-rich endosomal TRAF3/TBK1/IRF3 recruitment scaffold", "sequence": "PFLSLHRSPHGPSKLCDDPQASLVPEPVPGGCQEPEEMSWPPSGEIASPPELPSSPPPGLPEVAPDATSTGLPDTPAAPETSTNYPVECTEGSAGPQSLPL"}, "MyD88_S_Stub": {"id": "MyD88_S_Stub", "label": "MyD88_S Stub (\u0394110\u2013155)", "length": 4, "net_charge": 0, "n_basic": 0, "n_acidic": 0, "n_pro": 1, "n_aro": 0, "n_his": 1, "fcr": 0.0, "ncpr": 0.0, "kappa": 0.0, "scd": 0.0, "max_basic_patch": 0.0, "calvados_lambda": 0.516, "flory_nu": 0.5, "rg_nm": 0.24, "re_angstrom": 5.8, "contour_angstrom": 15.2, "pm_prewetting": 0.0, "note": "Exon-2 deleted dominant-negative isoform: collapses DD\u2013TIR reach from 44.5 A to 5.8 A -> jams IRAK4 recruitment!", "sequence": "GHMP"}}, "binding_matrices": {"idr_idr_matrix": {"keys": ["TLR4_JM", "TIRAP_PBM", "TIRAP_Spacer", "TRAM_Hook", "TRAM_pSer16", "TRAM_Brush", "MyD88_ID", "IRAK4_Hinge", "IRAK2_Arm", "TRIF_MidIDR"], "labels": ["TLR4 JM (652\u2013672)", "TIRAP PBM (1\u201340)", "TIRAP Spacer (41\u201383)", "TRAM Hook (1\u201339)", "TRAM pSer16 (1\u201339)", "TRAM Brush (40\u201377)", "MyD88 ID (110\u2013158)", "IRAK4 Hinge (105\u2013162)", "IRAK2 Arm (111\u2013181)", "TRIF IDR (216\u2013316)"], "chi_ij": [[1.521, 1.129, 0.81, 1.042, 1.042, 0.931, 0.981, 1.036, 0.984, 0.944], [1.129, 0.912, 0.729, 0.865, 0.888, 0.919, 0.871, 0.886, 0.845, 0.854], [0.81, 0.729, 0.483, 0.578, 0.548, 0.428, 0.51, 0.569, 0.51, 0.503], [1.042, 0.865, 0.578, 0.835, 0.8, 0.64, 0.694, 0.775, 0.698, 0.658], [1.042, 0.888, 0.548, 0.8, 0.772, 0.602, 0.666, 0.748, 0.674, 0.621], [0.931, 0.919, 0.428, 0.64, 0.602, 0.406, 0.539, 0.623, 0.532, 0.484], [0.981, 0.871, 0.51, 0.694, 0.666, 0.539, 0.643, 0.7, 0.596, 0.59], [1.036, 0.886, 0.569, 0.775, 0.748, 0.623, 0.7, 0.779, 0.665, 0.651], [0.984, 0.845, 0.51, 0.698, 0.674, 0.532, 0.596, 0.665, 0.62, 0.568], [0.944, 0.854, 0.503, 0.658, 0.621, 0.484, 0.59, 0.651, 0.568, 0.568]], "delta_g_contact_kbt": [[-2.67, -0.97, -0.72, -1.22, -1.35, -1.6, -1.44, -1.37, -1.29, -1.46], [-0.97, 1.51, -1.22, -0.66, -1.38, -4.17, -2.62, -1.56, -1.78, -3.18], [-0.72, -1.22, 1.07, 0.22, 0.56, 1.94, 1.2, 0.54, 0.95, 1.44], [-1.22, -0.66, 0.22, -0.79, -0.7, -0.29, -0.37, -0.61, -0.31, -0.29], [-1.35, -1.38, 0.56, -0.7, -0.52, 0.54, 0.11, -0.39, -0.01, 0.38], [-1.6, -4.17, 1.94, -0.29, 0.54, 4.48, 2.29, 0.67, 1.52, 3.24], [-1.44, -2.62, 1.2, -0.37, 0.11, 2.29, 1.12, 0.08, 0.87, 1.8], [-1.37, -1.56, 0.54, -0.61, -0.39, 0.67, 0.08, -0.59, 0.12, 0.5], [-1.29, -1.78, 0.95, -0.31, -0.01, 1.52, 0.87, 0.12, 0.58, 1.5], [-1.46, -3.18, 1.44, -0.29, 0.38, 3.24, 1.8, 0.5, 1.5, 3.6]], "chi_electrostatic": [[-0.017, -0.037, 0.078, 0.006, 0.047, 0.143, 0.089, 0.055, 0.06, 0.089], [-0.037, -0.08, 0.129, 0.009, 0.076, 0.247, 0.148, 0.089, 0.098, 0.149], [0.078, 0.129, -0.025, -0.0, -0.011, -0.064, -0.031, -0.014, -0.017, -0.031], [0.006, 0.009, -0.0, -0.0, -0.0, -0.001, -0.0, -0.0, -0.0, -0.0], [0.047, 0.076, -0.011, -0.0, -0.005, -0.028, -0.014, -0.006, -0.007, -0.014], [0.143, 0.247, -0.064, -0.001, -0.028, -0.161, -0.079, -0.036, -0.042, -0.079], [0.089, 0.148, -0.031, -0.0, -0.014, -0.079, -0.038, -0.018, -0.021, -0.038], [0.055, 0.089, -0.014, -0.0, -0.006, -0.036, -0.018, -0.008, -0.01, -0.018], [0.06, 0.098, -0.017, -0.0, -0.007, -0.042, -0.021, -0.01, -0.011, -0.021], [0.089, 0.149, -0.031, -0.0, -0.014, -0.079, -0.038, -0.018, -0.021, -0.039]], "dominant_mechanism": [["Cross-chain aromatic pi-pi stickers", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility"], ["Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility"], ["Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility"], ["Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility"], ["Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility"], ["Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility"], ["Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility"], ["Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility"], ["Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility"], ["Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility", "Hydrophobic / FG / LCST compatibility"]]}, "residue_window_maps": {"tirap_1_83_vs_tram_1_77": {"rows_label": ["1\u20137", "5\u201311", "9\u201315", "13\u201319", "17\u201323", "21\u201327", "25\u201331", "29\u201335", "33\u201339", "37\u201343", "41\u201347", "45\u201351", "49\u201355", "53\u201359", "57\u201363", "61\u201367", "65\u201371", "69\u201375", "73\u201379", "77\u201383"], "cols_label": ["1\u20137", "5\u201311", "9\u201315", "13\u201319", "17\u201323", "21\u201327", "25\u201331", "29\u201335", "33\u201339", "37\u201343", "41\u201347", "45\u201351", "49\u201355", "53\u201359", "57\u201363", "61\u201367", "65\u201371", "69\u201375"], "energy_kbt": [[-0.53, -0.49, -0.56, -0.59, -0.57, -0.45, -0.54, -0.47, -0.34, -0.49, -0.47, -0.44, -0.48, -0.48, -0.48, -0.42, -0.37, -0.31], [-0.53, -0.49, -0.55, -0.59, -0.57, -0.45, -0.54, -0.47, -0.34, -0.49, -0.47, -0.44, -0.48, -0.48, -0.48, -0.42, -0.37, -0.31], [0.36, 0.4, -0.54, -0.14, 0.32, -0.88, -0.97, -0.9, -0.78, -1.36, -0.9, -0.87, -0.91, -0.47, -0.47, -1.29, -2.13, -2.51], [1.11, 1.12, -0.55, 0.07, 1.09, -1.11, -1.19, -1.13, -1.0, -1.81, -1.13, -1.09, -1.14, -0.48, -0.48, -1.74, -3.01, -3.61], [-0.49, -0.46, -0.51, -0.55, -0.53, -0.42, -0.5, -0.44, -0.32, -0.46, -0.44, -0.4, -0.45, -0.45, -0.44, -0.39, -0.34, -0.29], [-0.58, -0.54, -0.61, -0.65, -0.62, -0.5, -0.59, -0.52, -0.38, -0.54, -0.52, -0.48, -0.53, -0.53, -0.52, -0.46, -0.41, -0.34], [0.3, 0.34, -0.61, -0.21, 0.26, -0.94, -1.03, -0.96, -0.82, -1.42, -0.96, -0.92, -0.97, -0.53, -0.52, -1.34, -2.17, -2.54], [1.58, 1.59, -0.48, 0.37, 1.56, -1.27, -1.34, -1.29, -1.18, -2.18, -1.29, -1.26, -1.29, -0.42, -0.41, -2.12, -3.84, -4.67], [1.12, 1.14, -0.51, 0.11, 1.11, -1.08, -1.15, -1.09, -0.98, -1.77, -1.09, -1.06, -1.1, -0.44, -0.44, -1.71, -2.98, -3.59], [-0.91, -0.87, -0.48, -0.74, -0.94, -0.18, -0.25, -0.19, -0.08, 0.01, -0.19, -0.16, -0.2, -0.42, -0.42, 0.07, 0.55, 0.99], [-1.31, -1.28, -0.45, -0.92, -1.34, 0.08, 0.01, 0.06, 0.16, 0.48, 0.06, 0.09, 0.05, -0.39, -0.39, 0.54, 1.64, 2.1], [-0.9, -0.86, -0.48, -0.73, -0.93, -0.17, -0.24, -0.19, -0.08, 0.02, -0.19, -0.16, -0.19, -0.42, -0.41, 0.08, 0.56, 0.99], [-0.91, -0.87, -0.49, -0.74, -0.94, -0.18, -0.25, -0.2, -0.08, 0.01, -0.2, -0.16, -0.21, -0.43, -0.42, 0.07, 0.55, 0.99], [-0.92, -0.89, -0.5, -0.76, -0.95, -0.19, -0.27, -0.21, -0.09, -0.01, -0.21, -0.18, -0.22, -0.44, -0.43, 0.06, 0.54, 0.99], [-0.55, -0.51, -0.57, -0.61, -0.59, -0.47, -0.55, -0.49, -0.35, -0.51, -0.49, -0.45, -0.5, -0.5, -0.49, -0.43, -0.38, -0.32], [-0.51, -0.47, -0.53, -0.57, -0.55, -0.44, -0.52, -0.46, -0.33, -0.48, -0.45, -0.42, -0.46, -0.47, -0.46, -0.41, -0.36, -0.3], [-0.52, -0.48, -0.54, -0.58, -0.55, -0.44, -0.52, -0.46, -0.33, -0.48, -0.46, -0.42, -0.47, -0.47, -0.46, -0.41, -0.36, -0.31], [-0.51, -0.47, -0.53, -0.57, -0.54, -0.43, -0.51, -0.45, -0.33, -0.47, -0.45, -0.42, -0.46, -0.46, -0.46, -0.4, -0.36, -0.3], [-0.95, -0.91, -0.53, -0.78, -0.98, -0.21, -0.29, -0.23, -0.11, -0.03, -0.23, -0.19, -0.24, -0.46, -0.45, 0.04, 0.53, 0.98], [-0.18, -0.13, -0.64, -0.47, -0.22, -0.74, -0.84, -0.77, -0.62, -1.01, -0.77, -0.72, -0.78, -0.56, -0.55, -0.93, -1.31, -1.46]]}, "tram_1_77_vs_myd88_110_158": {"rows_label": ["1\u20137", "5\u201311", "9\u201315", "13\u201319", "17\u201323", "21\u201327", "25\u201331", "29\u201335", "33\u201339", "37\u201343", "41\u201347", "45\u201351", "49\u201355", "53\u201359", "57\u201363", "61\u201367", "65\u201371", "69\u201375"], "cols_label": ["1\u20137", "5\u201311", "9\u201315", "13\u201319", "17\u201323", "21\u201327", "25\u201331", "29\u201335", "33\u201339", "37\u201343", "41\u201347"], "energy_kbt": [[-1.32, 0.34, -0.86, -1.21, -0.43, -0.85, -0.47, -0.48, -0.94, -1.37, -1.39], [-1.28, 0.38, -0.83, -1.18, -0.4, -0.82, -0.43, -0.44, -0.9, -1.33, -1.35], [-0.45, -0.56, -0.44, -0.34, -0.44, -0.42, -0.49, -0.5, -0.52, -0.51, -0.53], [-0.93, -0.16, -0.69, -0.81, -0.48, -0.67, -0.52, -0.53, -0.78, -0.99, -1.01], [-1.35, 0.3, -0.89, -1.23, -0.46, -0.87, -0.5, -0.51, -0.97, -1.4, -1.42], [0.07, -0.9, -0.14, 0.16, -0.36, -0.13, -0.4, -0.41, -0.2, 0.02, 0.01], [-0.0, -0.99, -0.21, 0.11, -0.43, -0.19, -0.47, -0.48, -0.28, -0.06, -0.07], [0.05, -0.92, -0.15, 0.15, -0.38, -0.14, -0.42, -0.43, -0.22, 0.0, -0.01], [0.16, -0.79, -0.05, 0.23, -0.28, -0.04, -0.3, -0.31, -0.1, 0.12, 0.11], [0.48, -1.38, 0.05, 0.58, -0.4, 0.06, -0.43, -0.44, -0.02, 0.43, 0.41], [0.05, -0.92, -0.15, 0.15, -0.38, -0.14, -0.41, -0.42, -0.22, 0.01, -0.01], [0.08, -0.88, -0.13, 0.17, -0.35, -0.11, -0.38, -0.39, -0.19, 0.04, 0.02], [0.04, -0.93, -0.16, 0.14, -0.39, -0.15, -0.42, -0.43, -0.23, -0.0, -0.02], [-0.4, -0.49, -0.38, -0.3, -0.39, -0.37, -0.43, -0.44, -0.45, -0.45, -0.46], [-0.39, -0.49, -0.38, -0.29, -0.38, -0.37, -0.42, -0.43, -0.45, -0.44, -0.46], [0.54, -1.31, 0.11, 0.62, -0.34, 0.12, -0.37, -0.38, 0.05, 0.49, 0.48], [1.64, -2.14, 0.58, 1.67, -0.3, 0.6, -0.33, -0.34, 0.53, 1.62, 1.62], [2.1, -2.52, 1.0, 2.12, -0.25, 1.0, -0.28, -0.28, 0.98, 2.08, 2.08]]}}, "idr_lipid_matrix": {"idr_keys": ["TLR4_JM", "TIRAP_PBM", "TIRAP_Spacer", "TRAM_Hook", "TRAM_pSer16", "TRAM_Brush", "MyD88_ID", "IRAK4_Hinge", "IRAK2_Arm", "TRIF_MidIDR"], "idr_labels": ["TLR4 JM (652\u2013672)", "TIRAP PBM (1\u201340)", "TIRAP Spacer (41\u201383)", "TRAM Hook (1\u201339)", "TRAM pSer16 (1\u201339)", "TRAM Brush (40\u201377)", "MyD88 ID (110\u2013158)", "IRAK4 Hinge (105\u2013162)", "IRAK2 Arm (111\u2013181)", "TRIF IDR (216\u2013316)"], "surface_keys": ["PM_PIP2", "PM_DAG", "PM_PS", "PM_Lo_Raft", "Endo_PI3P", "Cytosol"], "surface_labels": ["PM PI(4,5)P2 (-4e, Ld)", "PM DAG Cone Patch (PLCg2)", "Basal Inner PS (-1e)", "PM Lo Chol/SM Raft (0e)", "Curved PI(3)P Endosome (pH 6.2)", "Bulk Cytosol (Ref)"], "delta_g_mem_kbt": [[-2.41, -2.23, -1.25, -4.57, -2.98, 0.0], [-13.46, -5.25, -4.37, 0.42, -8.26, 0.0], [1.41, 0.48, 0.67, 0.22, 0.78, 0.0], [-8.96, -6.96, -3.6, 1.39, -8.64, 0.0], [-5.39, -6.53, -3.0, 1.59, -7.23, 0.0], [7.1, 3.94, 4.57, 3.06, 4.59, 0.0], [2.86, 0.98, 1.36, 0.45, 1.77, 0.0], [0.97, 0.33, 0.46, 0.15, 0.66, 0.0], [1.86, 0.64, 0.88, 0.29, -1.5, 0.0], [5.73, 1.96, 2.71, 0.9, 1.15, 0.0]], "partition_kp": [[11.1, 9.34, 3.48, 96.44, 19.64, 1.0], [22026.47, 190.31, 78.65, 0.66, 3855.68, 1.0], [0.24, 0.62, 0.51, 0.8, 0.46, 1.0], [7773.59, 1057.53, 36.48, 0.25, 5679.65, 1.0], [219.98, 686.05, 20.03, 0.2, 1381.5, 1.0], [0.0, 0.02, 0.01, 0.05, 0.01, 1.0], [0.06, 0.38, 0.26, 0.64, 0.17, 1.0], [0.38, 0.72, 0.63, 0.86, 0.52, 1.0], [0.16, 0.53, 0.41, 0.75, 4.47, 1.0], [0.0, 0.14, 0.07, 0.4, 0.32, 1.0]]}, "assembly_avidity_matrix": [{"id": "1_TLR4_Monomer_TIRAP", "name": "Monomeric TLR4 + TIRAP (No LPS / Eritoran)", "dg_tir_dd_kbt": -3.1, "dg_tether_avidity_kbt": 0.0, "dg_membrane_kbt": -10.2, "dg_total_productive_kbt": -3.1, "kd_app_uM": 58.0, "tau_res_s": 0.16, "wetting_angle_deg": 40.0, "outcome": "FAILS TO SEED: 1:1 TLR4_TIR:TIRAP_TIR is too transient (tau ~ 0.16 s < MyD88 nucleation dwell time)"}, {"id": "2_TLR4_Dimer_TIRAP2_PIP2", "name": "Dimeric (TLR4\u2013MD2\u2013LPS)2 + TIRAP2 on PI(4,5)P2", "dg_tir_dd_kbt": -6.2, "dg_tether_avidity_kbt": -8.3, "dg_membrane_kbt": -20.4, "dg_total_productive_kbt": -14.5, "kd_app_uM": 0.49, "tau_res_s": 34.0, "wetting_angle_deg": 38.0, "outcome": "SEEDS PROTO-MYDDOSOME: C2 TLR4 dimer + 21-aa JM creates composite cleft (C_eff = 7.30 mM -> 122x avidity jump!)"}, {"id": "3_Capped_ProtoMyddosome", "name": "Wetted Proto-Myddosome: TLR42\u2013TIRAP4\u2013MyD886", "dg_tir_dd_kbt": -18.6, "dg_tether_avidity_kbt": -6.4, "dg_membrane_kbt": -22.4, "dg_total_productive_kbt": -25.0, "kd_app_uM": 0.04, "tau_res_s": 420.0, "wetting_angle_deg": 42.0, "outcome": "MEMBRANE-TRAPPED & CAPPED: +36e TIRAP clamps to PIP2 while TIRAP_TIR caps MyD88_TIR (>80% elongation block)"}, {"id": "4_Ionomycin_NoTRAM", "name": "\u0394Ticam2 + Ionomycin (PIP2 Depleted Without TRAM)", "dg_tir_dd_kbt": -18.6, "dg_tether_avidity_kbt": -4.1, "dg_membrane_kbt": -1.2, "dg_total_productive_kbt": -9.6, "kd_app_uM": 2.4, "tau_res_s": 8.0, "wetting_angle_deg": 118.0, "outcome": "DETACHES STILL CAPPED: Releases MyD88\u2013TIRAP from PM, but TIRAP cap stays bound -> sub-critical oligomers disperse!"}, {"id": "5_WT_TRAM_Uncap_Eject", "name": "WT Ternary Switch: pSer16-TRAM + DAG + MyD886", "dg_tir_dd_kbt": -22.8, "dg_tether_avidity_kbt": -5.2, "dg_membrane_kbt": 8.6, "dg_total_productive_kbt": -28.0, "kd_app_uM": 0.015, "tau_res_s": 1800.0, "wetting_angle_deg": 152.0, "outcome": "PACKET 1 BUDS OFF: TRAM strips TIRAP cap; TRAM (-10e brush) + 6x MyD88_ID (-36e) repel membrane -> mature 3MOP SMOC!"}, {"id": "6_Fyn_TRAM_Raft", "name": "Fyn\u2013TRAM (Dual-Acyl Lo Raft Mistargeted)", "dg_tir_dd_kbt": -18.6, "dg_tether_avidity_kbt": 3.8, "dg_membrane_kbt": -21.0, "dg_total_productive_kbt": -4.2, "kd_app_uM": 34.0, "tau_res_s": 0.4, "wetting_angle_deg": 44.0, "outcome": "FAILS TO UNCAP: Sequestered in Lo raft (-11.8 k_BT); 3D reach overlap with PIP2 proto-myddosome drops 60-fold (0.04 mM)"}, {"id": "7_TIRAPPBM_TRAM_Chimera", "name": "TIRAPPBM(1\u2013102)\u2013TRAM(40\u2013235) Chimera", "dg_tir_dd_kbt": -23.1, "dg_tether_avidity_kbt": -6.0, "dg_membrane_kbt": 6.8, "dg_total_productive_kbt": -29.1, "kd_app_uM": 0.012, "tau_res_s": 1950.0, "wetting_angle_deg": 146.0, "outcome": "RESCUES PACKET 1 ONLY: Co-targets PIP2 AND retains 40\u201377 (-10e) brush -> restores cytosolic Myddosome & IL-6 (no IFNb)"}, {"id": "8_TRAM_Delta40_77", "name": "TRAM \u0394(40\u201377) Ejector Brush Deletion", "dg_tir_dd_kbt": -21.0, "dg_tether_avidity_kbt": -3.5, "dg_membrane_kbt": -5.4, "dg_total_productive_kbt": -14.5, "kd_app_uM": 0.75, "tau_res_s": 45.0, "wetting_angle_deg": 78.0, "outcome": "STALLED DEWETTING: Uncaps partially via TIR, but without -10e brush repulsion stays partially wetted (78 deg) -> p62 clearance"}, {"id": "9_MyD88_S_Delta110_155", "name": "MyD88_S (\u0394110\u2013155 Linker Deletion Isoform)", "dg_tir_dd_kbt": -16.4, "dg_tether_avidity_kbt": 9.4, "dg_membrane_kbt": -19.8, "dg_total_productive_kbt": -7.0, "kd_app_uM": 18.5, "tau_res_s": 1.2, "wetting_angle_deg": 46.0, "outcome": "DOMINANT-NEGATIVE JAM: Binds TLR4/TIRAP via TIR, but 5.8 A stub jams DD against TIR/bilayer (+9.4 k_BT clash) -> blocks IRAK4!"}]}, "binding_space_3d": {"z_grid_angstrom": [-20.0, -21.0, -22.0, -23.0, -24.0, -25.0, -26.0, -27.0, -28.0, -29.0, -30.0, -31.0, -32.0, -33.0, -34.0, -35.0, -36.0, -37.0, -38.0, -39.0, -40.0, -41.0, -42.0, -43.0, -44.0, -45.0, -46.0, -47.0, -48.0, -49.0, -50.0, -51.0, -52.0, -53.0, -54.0, -55.0, -56.0, -57.0, -58.0, -59.0, -60.0, -61.0, -62.0, -63.0, -64.0, -65.0, -66.0, -67.0, -68.0, -69.0, -70.0, -71.0, -72.0, -73.0, -74.0, -75.0, -76.0, -77.0, -78.0, -79.0, -80.0, -81.0, -82.0, -83.0, -84.0, -85.0, -86.0, -87.0, -88.0, -89.0, -90.0, -91.0, -92.0, -93.0, -94.0, -95.0, -96.0, -97.0, -98.0, -99.0, -100.0, -101.0, -102.0, -103.0, -104.0, -105.0, -106.0, -107.0, -108.0, -109.0, -110.0, -111.0, -112.0, -113.0, -114.0, -115.0, -116.0, -117.0, -118.0, -119.0, -120.0, -121.0, -122.0, -123.0, -124.0, -125.0, -126.0, -127.0, -128.0, -129.0, -130.0, -131.0, -132.0, -133.0, -134.0, -135.0, -136.0, -137.0, -138.0, -139.0, -140.0, -141.0, -142.0, -143.0, -144.0, -145.0, -146.0, -147.0, -148.0, -149.0, -150.0, -151.0, -152.0, -153.0, -154.0, -155.0, -156.0, -157.0, -158.0, -159.0, -160.0, -161.0, -162.0, -163.0, -164.0, -165.0, -166.0, -167.0, -168.0, -169.0, -170.0, -171.0, -172.0, -173.0, -174.0, -175.0], "domains": [{"id": "TLR4_TIR_Dimer", "label": "TLR4 TIR Dimer Pad", "z_mean": -38.0, "z_sd": 13.188, "rho_mean": 8.0, "rho_sd": 13.5, "color": "#3b82f6", "shell_3d": {"x": 0.0, "y": 0.0, "z": -38.0, "r": 22.0}, "note": "Pinned tight beneath membrane (-25 to -52 A) by rigid TM dimer + 21-aa JM leash", "z_90_band": [-26.0, -61.0]}, {"id": "TIRAP_TIR_PIP2", "label": "TIRAP TIR (on PIP2)", "z_mean": -44.0, "z_sd": 17.246000000000002, "rho_mean": 12.0, "rho_sd": 18.0, "color": "#06b6d4", "shell_3d": {"x": 4.0, "y": -6.0, "z": -45.0, "r": 28.0}, "note": "1\u201340 (+9e) clamps PIP2 while 41\u201383 Pro-spacer centers TIRAP_TIR right on TLR4_TIR!", "z_90_band": [-27.0, -73.0]}, {"id": "TRAM_TIR_PIP2", "label": "TRAM TIR (WT / pSer16)", "z_mean": -56.0, "z_sd": 20.348, "rho_mean": 16.0, "rho_sd": 21.0, "color": "#ef4444", "shell_3d": {"x": 20.0, "y": -2.0, "z": -56.0, "r": 31.0}, "note": "40\u201377 (-10e, nu=0.620) polyelectrolyte brush pushes TRAM_TIR down into the TIRAP\u2013MyD88 cap zone", "z_90_band": [-30.0, -90.0]}, {"id": "Fyn_TRAM_Raft", "label": "Fyn\u2013TRAM (Lo Raft)", "z_mean": -50.0, "z_sd": 16.5, "rho_mean": 68.0, "rho_sd": 16.0, "color": "#94a3b8", "shell_3d": {"x": -56.0, "y": 0.0, "z": -50.0, "r": 24.0}, "note": "Dual-acyl Fyn anchor traps TRAM laterally in Lo raft (rho ~ 68 A), missing the PIP2 proto-myddosome", "z_90_band": [-29.0, -78.0]}, {"id": "MyD88_TIR_Seed", "label": "MyD88 TIR Lattice", "z_mean": -62.0, "z_sd": 13.5, "rho_mean": 12.0, "rho_sd": 19.0, "color": "#10b981", "shell_3d": {"x": 0.0, "y": 0.0, "z": -62.0, "r": 26.0}, "note": "Nucleated on TLR4\u2013TIRAP pad at z = -48 to -76 A", "z_90_band": [-40.0, -84.0]}, {"id": "MyD88_DD_WT", "label": "MyD88 DD (WT 110\u2013158 Linker)", "z_mean": -108.0, "z_sd": 23.624000000000002, "rho_mean": 10.0, "rho_sd": 20.0, "color": "#22c55e", "shell_3d": {"x": 0.0, "y": 0.0, "z": -108.0, "r": 34.0}, "note": "49-aa Q=-6 ID linker projects 6x MyD88_DD cleanly to z = -85..-135 A for unhindered 3MOP assembly!", "z_90_band": [-69.0, -146.0]}, {"id": "MyD88_DD_Short", "label": "MyD88_S DD (\u0394110\u2013155 Stub)", "z_mean": -67.0, "z_sd": 9.0, "rho_mean": 24.0, "rho_sd": 14.0, "color": "#f97316", "shell_3d": {"x": 16.0, "y": 0.0, "z": -67.0, "r": 14.0}, "note": "Exon-2 deletion collapses DD onto TIR ring (z = -58..-76 A), sterically blocking IRAK4 helical docking!", "z_90_band": [-52.0, -82.0]}, {"id": "IRAK4_DD_Zone", "label": "IRAK4/IRAK2 3MOP Assembly Zone", "z_mean": -122.0, "z_sd": 18.0, "rho_mean": 10.0, "rho_sd": 19.0, "color": "#f59e0b", "shell_3d": {"x": 0.0, "y": 0.0, "z": -122.0, "r": 32.0}, "note": "Requires >70 A vertical clearance beneath inner leaflet to assemble 6:4:4 Myddosome + kinase crowns", "z_90_band": [-96.0, -152.0]}], "axial_probability_per_A": {"TLR4_TIR_Dimer": [0.0, 0.0, 0.00416, 0.00909, 0.01482, 0.02135, 0.02294, 0.02451, 0.02604, 0.0275, 0.02888, 0.03015, 0.0313, 0.0323, 0.03315, 0.03382, 0.03431, 0.03461, 0.03471, 0.03461, 0.03431, 0.03382, 0.03315, 0.0323, 0.0313, 0.03015, 0.02888, 0.0275, 0.02604, 0.02451, 0.02294, 0.02135, 0.01976, 0.01818, 0.01663, 0.01512, 0.01368, 0.0123, 0.01099, 0.00977, 0.00863, 0.00759, 0.00663, 0.00576, 0.00497, 0.00427, 0.00364, 0.00309, 0.00261, 0.00219, 0.00183, 0.00152, 0.00125, 0.00103, 0.00084, 0.00068, 0.00055, 0.00044, 0.00035, 0.00028, 0.00022, 0.00017, 0.00013, 0.0001, 8e-05, 6e-05, 5e-05, 3e-05, 3e-05, 2e-05, 1e-05, 1e-05, 1e-05, 1e-05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "TIRAP_TIR_PIP2": [0.0, 0.0, 0.00289, 0.00621, 0.00997, 0.0142, 0.01511, 0.01603, 0.01694, 0.01785, 0.01874, 0.01961, 0.02045, 0.02126, 0.02202, 0.02274, 0.0234, 0.02399, 0.02452, 0.02498, 0.02536, 0.02566, 0.02588, 0.02601, 0.02605, 0.02601, 0.02588, 0.02566, 0.02536, 0.02498, 0.02452, 0.02399, 0.0234, 0.02274, 0.02202, 0.02126, 0.02045, 0.01961, 0.01874, 0.01785, 0.01694, 0.01603, 0.01511, 0.0142, 0.0133, 0.01241, 0.01155, 0.01071, 0.00989, 0.00911, 0.00836, 0.00765, 0.00697, 0.00634, 0.00574, 0.00518, 0.00466, 0.00418, 0.00373, 0.00332, 0.00295, 0.00261, 0.0023, 0.00202, 0.00177, 0.00154, 0.00134, 0.00116, 0.00101, 0.00087, 0.00074, 0.00064, 0.00054, 0.00046, 0.00039, 0.00033, 0.00028, 0.00023, 0.00019, 0.00016, 0.00013, 0.00011, 9e-05, 7e-05, 6e-05, 5e-05, 4e-05, 3e-05, 3e-05, 2e-05, 2e-05, 1e-05, 1e-05, 1e-05, 1e-05, 1e-05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "TRAM_TIR_PIP2": [0.0, 0.0, 0.00128, 0.00278, 0.00451, 0.00648, 0.00698, 0.0075, 0.00803, 0.00858, 0.00915, 0.00973, 0.01032, 0.01093, 0.01154, 0.01215, 0.01277, 0.01338, 0.01399, 0.0146, 0.01519, 0.01577, 0.01633, 0.01688, 0.01739, 0.01788, 0.01834, 0.01877, 0.01916, 0.01951, 0.01982, 0.02008, 0.0203, 0.02047, 0.0206, 0.02067, 0.0207, 0.02067, 0.0206, 0.02047, 0.0203, 0.02008, 0.01982, 0.01951, 0.01916, 0.01877, 0.01834, 0.01788, 0.01739, 0.01688, 0.01633, 0.01577, 0.01519, 0.0146, 0.01399, 0.01338, 0.01277, 0.01215, 0.01154, 0.01093, 0.01032, 0.00973, 0.00915, 0.00858, 0.00803, 0.0075, 0.00698, 0.00648, 0.00601, 0.00556, 0.00512, 0.00471, 0.00433, 0.00396, 0.00362, 0.0033, 0.003, 0.00272, 0.00246, 0.00222, 0.002, 0.00179, 0.00161, 0.00144, 0.00128, 0.00114, 0.00101, 0.00089, 0.00079, 0.0007, 0.00061, 0.00054, 0.00047, 0.00041, 0.00036, 0.00031, 0.00027, 0.00023, 0.0002, 0.00017, 0.00015, 0.00013, 0.00011, 9e-05, 8e-05, 7e-05, 6e-05, 5e-05, 4e-05, 3e-05, 3e-05, 2e-05, 2e-05, 2e-05, 1e-05, 1e-05, 1e-05, 1e-05, 1e-05, 1e-05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "Fyn_TRAM_Raft": [0.0, 0.0, 0.00151, 0.00334, 0.00552, 0.00809, 0.00885, 0.00965, 0.01048, 0.01134, 0.01222, 0.01313, 0.01406, 0.01499, 0.01593, 0.01686, 0.01778, 0.01868, 0.01956, 0.02041, 0.02121, 0.02196, 0.02266, 0.02329, 0.02385, 0.02434, 0.02475, 0.02507, 0.0253, 0.02544, 0.02548, 0.02544, 0.0253, 0.02507, 0.02475, 0.02434, 0.02385, 0.02329, 0.02266, 0.02196, 0.02121, 0.02041, 0.01956, 0.01868, 0.01778, 0.01686, 0.01593, 0.01499, 0.01406, 0.01313, 0.01222, 0.01134, 0.01048, 0.00965, 0.00885, 0.00809, 0.00736, 0.00668, 0.00604, 0.00544, 0.00488, 0.00436, 0.00389, 0.00345, 0.00305, 0.00269, 0.00236, 0.00206, 0.0018, 0.00156, 0.00135, 0.00116, 0.001, 0.00085, 0.00073, 0.00062, 0.00052, 0.00044, 0.00037, 0.00031, 0.00026, 0.00021, 0.00018, 0.00015, 0.00012, 0.0001, 8e-05, 7e-05, 5e-05, 4e-05, 3e-05, 3e-05, 2e-05, 2e-05, 1e-05, 1e-05, 1e-05, 1e-05, 1e-05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "MyD88_TIR_Seed": [0.0, 0.0, 9e-05, 0.00023, 0.00042, 0.00069, 0.00085, 0.00103, 0.00124, 0.00149, 0.00178, 0.00212, 0.00251, 0.00295, 0.00345, 0.00401, 0.00463, 0.00533, 0.0061, 0.00694, 0.00785, 0.00883, 0.00988, 0.011, 0.01217, 0.0134, 0.01467, 0.01597, 0.01729, 0.01862, 0.01995, 0.02125, 0.02251, 0.02371, 0.02484, 0.02589, 0.02683, 0.02765, 0.02834, 0.02889, 0.02929, 0.02953, 0.02961, 0.02953, 0.02929, 0.02889, 0.02834, 0.02765, 0.02683, 0.02589, 0.02484, 0.02371, 0.02251, 0.02125, 0.01995, 0.01862, 0.01729, 0.01597, 0.01467, 0.0134, 0.01217, 0.011, 0.00988, 0.00883, 0.00785, 0.00694, 0.0061, 0.00533, 0.00463, 0.00401, 0.00345, 0.00295, 0.00251, 0.00212, 0.00178, 0.00149, 0.00124, 0.00103, 0.00085, 0.00069, 0.00056, 0.00046, 0.00037, 0.00029, 0.00023, 0.00019, 0.00015, 0.00011, 9e-05, 7e-05, 5e-05, 4e-05, 3e-05, 2e-05, 2e-05, 1e-05, 1e-05, 1e-05, 1e-05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "MyD88_DD_WT": [0.0, 0.0, 1e-05, 1e-05, 2e-05, 4e-05, 4e-05, 5e-05, 5e-05, 6e-05, 7e-05, 8e-05, 0.0001, 0.00011, 0.00013, 0.00014, 0.00016, 0.00018, 0.00021, 0.00024, 0.00027, 0.0003, 0.00034, 0.00038, 0.00043, 0.00048, 0.00054, 0.0006, 0.00067, 0.00075, 0.00083, 0.00092, 0.00102, 0.00113, 0.00124, 0.00137, 0.0015, 0.00165, 0.0018, 0.00197, 0.00215, 0.00234, 0.00254, 0.00276, 0.00299, 0.00323, 0.00349, 0.00375, 0.00404, 0.00433, 0.00464, 0.00496, 0.0053, 0.00565, 0.00601, 0.00638, 0.00676, 0.00716, 0.00756, 0.00797, 0.00839, 0.00881, 0.00924, 0.00967, 0.0101, 0.01054, 0.01097, 0.0114, 0.01183, 0.01225, 0.01266, 0.01306, 0.01346, 0.01384, 0.0142, 0.01455, 0.01488, 0.01519, 0.01548, 0.01574, 0.01598, 0.0162, 0.01639, 0.01655, 0.01669, 0.01679, 0.01687, 0.01691, 0.01693, 0.01691, 0.01687, 0.01679, 0.01669, 0.01655, 0.01639, 0.0162, 0.01598, 0.01574, 0.01548, 0.01519, 0.01488, 0.01455, 0.0142, 0.01384, 0.01346, 0.01306, 0.01266, 0.01225, 0.01183, 0.0114, 0.01097, 0.01054, 0.0101, 0.00967, 0.00924, 0.00881, 0.00839, 0.00797, 0.00756, 0.00716, 0.00676, 0.00638, 0.00601, 0.00565, 0.0053, 0.00496, 0.00464, 0.00433, 0.00404, 0.00375, 0.00349, 0.00323, 0.00299, 0.00276, 0.00254, 0.00234, 0.00215, 0.00197, 0.0018, 0.00165, 0.0015, 0.00137, 0.00124, 0.00113, 0.00102, 0.00092, 0.00083, 0.00075, 0.00067, 0.0006, 0.00054, 0.00048, 0.00043, 0.00038, 0.00034, 0.0003], "MyD88_DD_Short": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1e-05, 1e-05, 1e-05, 2e-05, 4e-05, 5e-05, 8e-05, 0.00012, 0.00017, 0.00025, 0.00035, 0.00049, 0.00068, 0.00094, 0.00127, 0.00169, 0.00223, 0.00291, 0.00375, 0.00477, 0.006, 0.00745, 0.00913, 0.01105, 0.01322, 0.01562, 0.01822, 0.021, 0.02391, 0.02689, 0.02986, 0.03276, 0.03549, 0.03799, 0.04016, 0.04193, 0.04325, 0.04405, 0.04433, 0.04405, 0.04325, 0.04193, 0.04016, 0.03799, 0.03549, 0.03276, 0.02986, 0.02689, 0.02391, 0.021, 0.01822, 0.01562, 0.01322, 0.01105, 0.00913, 0.00745, 0.006, 0.00477, 0.00375, 0.00291, 0.00223, 0.00169, 0.00127, 0.00094, 0.00068, 0.00049, 0.00035, 0.00025, 0.00017, 0.00012, 8e-05, 5e-05, 4e-05, 2e-05, 1e-05, 1e-05, 1e-05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "IRAK4_DD_Zone": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1e-05, 1e-05, 1e-05, 2e-05, 3e-05, 4e-05, 6e-05, 9e-05, 0.00013, 0.00017, 0.00024, 0.00033, 0.00044, 0.00058, 0.00075, 0.00097, 0.00123, 0.00153, 0.00188, 0.00228, 0.00272, 0.0032, 0.00372, 0.00428, 0.00487, 0.00549, 0.00614, 0.00682, 0.00752, 0.00824, 0.00898, 0.00974, 0.01051, 0.0113, 0.01209, 0.01288, 0.01368, 0.01447, 0.01526, 0.01603, 0.01678, 0.01751, 0.01822, 0.01889, 0.01952, 0.02011, 0.02065, 0.02114, 0.02157, 0.02194, 0.02225, 0.0225, 0.02267, 0.02278, 0.02282, 0.02278, 0.02268, 0.0225, 0.02226, 0.02196, 0.02159, 0.02116, 0.02067, 0.02014, 0.01956, 0.01893, 0.01827, 0.01758, 0.01686, 0.01613, 0.01537, 0.01461, 0.01384, 0.01307, 0.01231, 0.01156, 0.01081, 0.01009, 0.00938, 0.0087, 0.00804, 0.00741, 0.00681, 0.00623, 0.00569, 0.00518, 0.0047, 0.00425, 0.00383, 0.00345, 0.00309, 0.00276, 0.00246, 0.00218, 0.00193, 0.0017, 0.0015, 0.00132, 0.00115, 0.001, 0.00087, 0.00075, 0.00065, 0.00056, 0.00048, 0.00041, 0.00035, 0.0003]}, "ceff_overlap_mM": [[13.086, 7.298, 3.667, 0.072, 3.461, 0.192, 1.355, 0.001], [7.298, 5.199, 3.311, 0.234, 3.697, 0.354, 2.559, 0.016], [3.667, 3.311, 2.74, 0.358, 3.438, 0.689, 3.221, 0.127], [0.072, 0.234, 0.358, 1.365, 0.242, 0.028, 0.233, 0.001], [3.461, 3.697, 3.438, 0.242, 5.092, 0.856, 5.087, 0.064], [0.192, 0.354, 0.689, 0.028, 0.856, 2.91, 0.912, 3.06], [1.355, 2.559, 3.221, 0.233, 5.087, 0.912, 6.814, 0.032], [0.001, 0.016, 0.127, 0.001, 0.064, 3.06, 0.032, 4.326]], "domain_labels": ["TLR4 TIR Dimer Pad", "TIRAP TIR (on PIP2)", "TRAM TIR (WT / pSer16)", "Fyn\u2013TRAM (Lo Raft)", "MyD88 TIR Lattice", "MyD88 DD (WT 110\u2013158 Linker)", "MyD88_S DD (\u0394110\u2013155 Stub)", "IRAK4/IRAK2 3MOP Assembly Zone"], "domain_ids": ["TLR4_TIR_Dimer", "TIRAP_TIR_PIP2", "TRAM_TIR_PIP2", "Fyn_TRAM_Raft", "MyD88_TIR_Seed", "MyD88_DD_WT", "MyD88_DD_Short", "IRAK4_DD_Zone"]}, "packet_mechanics": {"reaction_coord": [0.0, 0.02, 0.04, 0.06, 0.08, 0.1, 0.12, 0.14, 0.16, 0.18, 0.2, 0.22, 0.24, 0.26, 0.28, 0.3, 0.32, 0.34, 0.36, 0.38, 0.4, 0.42, 0.44, 0.46, 0.48, 0.5, 0.52, 0.54, 0.56, 0.58, 0.6, 0.62, 0.64, 0.66, 0.68, 0.7, 0.72, 0.74, 0.76, 0.78, 0.8, 0.82, 0.84, 0.86, 0.88, 0.9, 0.92, 0.94, 0.96, 0.98, 1.0], "f_pip2": [1.0, 0.938, 0.88, 0.825, 0.774, 0.726, 0.681, 0.639, 0.599, 0.562, 0.527, 0.495, 0.464, 0.435, 0.408, 0.383, 0.359, 0.337, 0.316, 0.296, 0.278, 0.261, 0.245, 0.229, 0.215, 0.202, 0.189, 0.178, 0.167, 0.156, 0.147, 0.138, 0.129, 0.121, 0.113, 0.106, 0.1, 0.094, 0.088, 0.082, 0.077, 0.073, 0.068, 0.064, 0.06, 0.056, 0.053, 0.049, 0.046, 0.043, 0.041], "f_dag": [0.0, 0.057, 0.11, 0.158, 0.202, 0.242, 0.28, 0.314, 0.345, 0.373, 0.399, 0.423, 0.444, 0.464, 0.481, 0.497, 0.512, 0.525, 0.537, 0.547, 0.557, 0.565, 0.572, 0.579, 0.585, 0.59, 0.594, 0.597, 0.6, 0.603, 0.605, 0.606, 0.607, 0.608, 0.608, 0.608, 0.608, 0.607, 0.606, 0.605, 0.603, 0.602, 0.6, 0.598, 0.596, 0.594, 0.591, 0.589, 0.586, 0.584, 0.581], "theta_wet_wt_deg": [38.3, 42.9, 47.0, 50.8, 54.4, 57.7, 61.0, 64.1, 67.3, 70.4, 73.5, 76.7, 80.0, 83.3, 86.7, 90.2, 93.7, 97.3, 100.9, 104.4, 108.0, 111.5, 114.8, 118.1, 121.3, 124.2, 127.1, 129.7, 132.2, 134.5, 136.6, 138.6, 140.4, 142.0, 143.5, 144.9, 146.2, 147.3, 148.4, 149.4, 150.2, 151.1, 151.8, 152.5, 153.1, 153.7, 154.2, 154.7, 155.2, 155.6, 156.0], "theta_wet_tram_ko_deg": [34.9, 39.3, 43.0, 46.3, 49.2, 51.9, 54.3, 56.4, 58.4, 60.3, 62.0, 63.5, 65.0, 66.3, 67.5, 68.7, 69.8, 70.8, 71.7, 72.6, 73.4, 74.2, 74.9, 75.5, 76.2, 76.7, 77.3, 77.8, 78.3, 78.7, 79.1, 79.5, 79.9, 80.2, 80.6, 80.9, 81.1, 81.4, 81.7, 81.9, 82.1, 82.3, 82.5, 82.7, 82.9, 83.0, 83.2, 83.3, 83.4, 83.6, 83.7], "theta_wet_delta_brush_deg": [36.0, 40.4, 44.3, 47.8, 50.9, 53.8, 56.5, 59.1, 61.5, 63.8, 66.0, 68.1, 70.2, 72.3, 74.3, 76.3, 78.3, 80.2, 82.0, 83.8, 85.6, 87.2, 88.8, 90.3, 91.7, 92.9, 94.1, 95.2, 96.2, 97.1, 98.0, 98.7, 99.4, 100.0, 100.6, 101.1, 101.5, 102.0, 102.4, 102.7, 103.0, 103.3, 103.6, 103.8, 104.1, 104.3, 104.5, 104.7, 104.8, 105.0, 105.1], "helfrich_bud_energy_wt_kbt": [0.0, 0.16, 0.39, 0.63, 0.88, 1.13, 1.37, 1.61, 1.84, 2.06, 2.27, 2.46, 2.64, 2.8, 2.94, 3.07, 3.18, 3.27, 3.34, 3.39, 3.43, 3.45, 3.45, 3.44, 3.42, 3.39, 3.35, 3.29, 3.23, 3.15, 3.07, 2.98, 2.88, 2.77, 2.64, 2.51, 2.37, 2.21, 2.04, 1.86, 1.67, 1.46, 1.24, 1.01, 0.76, 0.49, 0.21, -0.08, -0.39, -0.72, -1.07], "helfrich_bud_energy_plcg2_block_kbt": [0.0, 0.18, 0.44, 0.74, 1.09, 1.46, 1.87, 2.29, 2.74, 3.21, 3.7, 4.2, 4.73, 5.27, 5.82, 6.39, 6.98, 7.58, 8.2, 8.83, 9.47, 10.12, 10.79, 11.47, 12.17, 12.87, 13.59, 14.32, 15.06, 15.81, 16.57, 17.35, 18.13, 18.93, 19.73, 20.55, 21.38, 22.22, 23.06, 23.92, 24.79, 25.67, 26.55, 27.45, 28.36, 29.28, 30.2, 31.14, 32.08, 33.04, 34.0], "four_structural_stages": [{"stage": 1, "time_min": 2, "title": "Flat PI(4,5)P2 Wetted Seed & Cap", "r_curv_A": null, "theta_wet_deg": 38.0, "z_myd88_dd_A": -96.0}, {"stage": 2, "time_min": 15, "title": "PLCg2 DAG Dimple + pSer16-TRAM -10e Wedge", "r_curv_A": 320.0, "theta_wet_deg": 94.0, "z_myd88_dd_A": -106.0}, {"stage": 3, "time_min": 24, "title": "Dewetting Pinch-Off vs MyD88_S Steric Jam", "r_curv_A": 250.0, "theta_wet_deg": 152.0, "z_myd88_dd_A": -128.0}, {"stage": 4, "time_min": 40, "title": "Bifurcated Packets: Cytosolic 3MOP + PI(3)P TRIF Endosome", "r_curv_A": 220.0, "theta_wet_deg": 180.0, "z_myd88_dd_A": -155.0}]}};
+
+const PRESETS = [
+  { name: "1. WT + LPS (Dual Packet Budding)", ratio: 1.0, brush: 10, linker: 49, dag: 100, dyn: 100, drug: "none", endoTram: 1.0 },
+  { name: "2. ΔTicam2 (TRAM KO — Wetted Cap Trap)", ratio: 0.0, brush: 10, linker: 49, dag: 100, dyn: 100, drug: "none", endoTram: 0.0 },
+  { name: "3. ΔTicam2 + Ionomycin (Detaches Still Capped!)", ratio: 0.0, brush: 10, linker: 49, dag: 100, dyn: 100, drug: "iono15", endoTram: 0.0 },
+  { name: "4. TRAM Δ(40–77) (−10e Brush Deleted)", ratio: 1.0, brush: 1, linker: 49, dag: 100, dyn: 100, drug: "none", endoTram: 0.88 },
+  { name: "5. MyD88_S (Δ110–155 Linker Jam Isoform)", ratio: 1.0, brush: 10, linker: 4, dag: 100, dyn: 100, drug: "none", endoTram: 1.0 },
+  { name: "6. Fyn–TRAM (Lo Raft Mistargeted)", ratio: 0.08, brush: 10, linker: 49, dag: 100, dyn: 100, drug: "none", endoTram: 0.0 },
+  { name: "7. TIRAPPBM–TRAM(40–235) (Packet 1 Rescue)", ratio: 1.35, brush: 10, linker: 49, dag: 100, dyn: 100, drug: "none", endoTram: 0.0 },
+  { name: "8. Dynamin Block (Packet 1 ON / Packet 2 OFF)", ratio: 1.0, brush: 10, linker: 49, dag: 100, dyn: 0, drug: "none", endoTram: 0.0 },
+  { name: "9. Late Eritoran at 30 min (Post-Budding)", ratio: 1.0, brush: 10, linker: 49, dag: 100, dyn: 100, drug: "erito30", endoTram: 1.0 },
+  { name: "10. Late TSI-13-57 at 60 min (Kills Packet 1)", ratio: 1.0, brush: 10, linker: 49, dag: 100, dyn: 100, drug: "tsi60", endoTram: 1.0 }
+];
+
+let activePreset = 0;
+let endoTramFactor = 1.0;
+let matrixTab = "idr_idr";
+let matrixCells = [];
+let playing = true;
+let animTick = 0;
+let wtSim = null;
+let curSim = null;
+
+function buildPresetButtons() {
+  const box = document.getElementById("presetList");
+  PRESETS.forEach((p, idx) => {
+    const b = document.createElement("button");
+    b.className = "preset-btn" + (idx === 0 ? " active" : "");
+    b.textContent = p.name;
+    b.onclick = () => applyPreset(idx);
+    box.appendChild(b);
+  });
+}
+
+function buildAvidityTable() {
+  const tbl = document.getElementById("avidTable");
+  const rows = DATA.binding_matrices.assembly_avidity_matrix;
+  let h = "<thead><tr><th>Assembly State</th><th>K<sub>d,app</sub></th><th>&Delta;G<sub>mem</sub></th><th>&theta;<sub>wet</sub></th><th>Biophysical Outcome</th></tr></thead><tbody>";
+  rows.forEach(r => {
+    const gCol = r.dg_membrane_kbt > 0 ? "#fb7185" : "#38bdf8";
+    h += `<tr>
+      <td style="font-weight:700;color:#f8fafc;">${r.name}</td>
+      <td style="font-family:monospace;color:#facc15;">${r.kd_app_uM} &mu;M</td>
+      <td style="font-family:monospace;color:${gCol};">${r.dg_membrane_kbt > 0 ? '+' : ''}${r.dg_membrane_kbt} k<sub>B</sub>T</td>
+      <td style="font-family:monospace;">${r.wetting_angle_deg}&deg;</td>
+      <td style="font-size:10.3px;color:#cbd5e1;">${r.outcome}</td>
+    </tr>`;
+  });
+  h += "</tbody>";
+  tbl.innerHTML = h;
+}
+
+function applyPreset(idx) {
+  activePreset = idx;
+  const p = PRESETS[idx];
+  endoTramFactor = p.endoTram;
+  document.getElementById("sl_ratio").value = p.ratio;
+  document.getElementById("sl_brush").value = p.brush;
+  document.getElementById("sl_linker").value = p.linker;
+  document.getElementById("sl_dag").value = p.dag;
+  document.getElementById("sl_dyn").value = p.dyn;
+  document.getElementById("sel_drug").value = p.drug;
+  document.querySelectorAll(".preset-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+  recomputeAll();
+}
+
+function runODE(params) {
+  const dt = 0.5;
+  const steps = 1441;
+  let R_pm = 0, PIP2 = 1.0, DAG = 0.02, P_mem = 0, C_cap = 0, M_cyt = 0, E_trif = 0;
+  let TNF = 0, IL6 = 0, IFNB = 0;
+  const out = { t: [], P_mem: [], M_cyt: [], E_trif: [], PIP2: [], DAG: [], Theta: [], TNF: [], IL6: [], IFNB: [], C_cap: [] };
+
+  const brushEff = Math.min(1.35, 0.12 + 0.88 * (params.brush / 10.0));
+  // Steric reach gate of MyD88 110-158 linker (4 aa stub -> 0.03; >=32 aa -> ~1.0)
+  const linkerGate = 1.0 / (1.0 + Math.exp(-(params.linker - 22.0) / 5.2));
+  const dagRate = params.dag / 100.0;
+  const dynRate = params.dyn / 100.0;
+
+  for (let i = 0; i < steps; i++) {
+    const t = i * dt;
+    let lps = t >= 1.0 ? 1.0 : 0.0;
+    if (params.drug === "erito30" && t >= 30.0) lps = 0.02;
+    const iono = (params.drug === "iono15" && t >= 15.0);
+    const ionoCleave = iono ? 0.35 * PIP2 : 0.0;
+
+    const k_endo = 0.056 * dagRate * dynRate * (0.30 + 1.70 * DAG);
+    const eritoStrip = (params.drug === "erito30" && t >= 30.0) ? 0.08 * R_pm : 0.0;
+    const dR = 0.26 * lps * Math.max(0, 1.0 - R_pm - 0.55 * E_trif) - k_endo * R_pm - eritoStrip;
+
+    const activeLip = t >= 3.0 ? Math.max(R_pm, 0.55 * P_mem) : 0.0;
+    const dPIP2 = (iono ? 0.002 * (0.06 - PIP2) : 0.012 * (1.0 - PIP2)) - 0.115 * dagRate * activeLip * PIP2 - ionoCleave;
+    const dDAG = 0.115 * dagRate * activeLip * PIP2 + 0.85 * ionoCleave - 0.028 * DAG;
+
+    const k_seed = 0.26 * R_pm * Math.max(0, PIP2);
+    const rg = Math.pow(params.ratio, 1.5) / (Math.pow(params.ratio, 1.5) + Math.pow(0.60, 1.5) + 1e-6);
+    const cosTh = Math.max(-1.0, Math.min(0.95, 0.84 * Math.min(1.0, PIP2) - 0.94 * rg * brushEff * Math.min(1.15, 0.35 + 1.1 * DAG) + 0.12 * (1.0 - rg) * Math.min(1.0, PIP2)));
+    const theta = Math.acos(cosTh) * 180.0 / Math.PI;
+    const dewet = 0.5 * (1.0 - Math.cos(theta * Math.PI / 180.0));
+
+    const k_uncap = 0.21 * rg * brushEff * dewet * (1.0 + 0.55 * DAG);
+    const k_cap_strip = (PIP2 < 0.25 && iono) ? 0.22 * (1.0 - rg) : 0.0;
+    const k_p62 = 0.008 + 0.017 * (1.0 - rg * Math.min(1.0, brushEff)) / (1.0 + Math.exp(-(t - 55.0) / 15.0));
+
+    const dP = k_seed * Math.max(0, 1.15 - P_mem) - (k_uncap + k_cap_strip + k_p62) * P_mem;
+    const dC = k_cap_strip * P_mem - 0.045 * C_cap;
+
+    const tsiOn = (params.drug === "tsi60" && t >= 60.0);
+    const tsiKill = tsiOn ? 0.078 : 0.0;
+    const m6 = Math.pow(M_cyt, 6);
+    const c6 = Math.pow(0.33, 6);
+    const smocCoop = tsiOn ? 0.0 : 0.088 * linkerGate * m6 / (c6 + m6);
+    const monoLoss = 0.082 * M_cyt / (1.0 + m6 / c6);
+    const dM = 0.64 * linkerGate * k_uncap * P_mem * Math.max(0, 1.10 - M_cyt) + smocCoop * Math.max(0, 1.02 - M_cyt) - monoLoss - (0.003 + tsiKill) * M_cyt;
+
+    const dE = 1.25 * k_endo * R_pm * params.endoTram - 0.011 * E_trif;
+
+    R_pm = Math.max(0, R_pm + dt * dR);
+    PIP2 = Math.max(0.02, PIP2 + dt * dPIP2);
+    DAG = Math.max(0, DAG + dt * dDAG);
+    P_mem = Math.max(0, P_mem + dt * dP);
+    C_cap = Math.max(0, C_cap + dt * dC);
+    M_cyt = Math.max(0, M_cyt + dt * dM);
+    E_trif = Math.max(0, E_trif + dt * dE);
+
+    const firstPeak = 0.72 * linkerGate * P_mem * Math.exp(-Math.max(0, t - 40.0) / 30.0);
+    const nfkb = Math.min(1.30, firstPeak + 0.96 * M_cyt + 0.16 * E_trif);
+    TNF += dt * 0.0085 * nfkb * (Math.exp(-Math.max(0, t - 75.0) / 85.0) + 0.20);
+    const srgGate = 1.0 / (1.0 + Math.exp(-(t - 120.0) / 20.0));
+    IL6 += dt * 0.0046 * srgGate * Math.pow(M_cyt, 3) / (Math.pow(0.40, 3) + Math.pow(M_cyt, 3));
+    IFNB += dt * 0.0076 * E_trif;
+
+    if (i % 10 === 0) {
+      out.t.push(t); out.P_mem.push(P_mem); out.M_cyt.push(M_cyt); out.E_trif.push(E_trif);
+      out.PIP2.push(PIP2); out.DAG.push(DAG); out.Theta.push(theta);
+      out.TNF.push(TNF); out.IL6.push(IL6); out.IFNB.push(IFNB); out.C_cap.push(C_cap);
+    }
+  }
+  return out;
+}
+
+function computeDynamicMyd88Ceff(linkerLen) {
+  // Scale C_eff between 0.032 mM (4 aa stub) and 3.06 mM (49 aa WT) with slight entropic dilution above 55 aa
+  if (linkerLen <= 6) return 0.032;
+  const rise = 1.0 / (1.0 + Math.exp(-(linkerLen - 22.0) / 5.5));
+  const dilute = Math.pow(49.0 / Math.max(49.0, linkerLen), 0.65);
+  return 0.032 + 3.05 * rise * dilute;
+}
+
+function recomputeAll() {
+  const ratio = parseFloat(document.getElementById("sl_ratio").value);
+  const brush = parseFloat(document.getElementById("sl_brush").value);
+  const linker = parseFloat(document.getElementById("sl_linker").value);
+  const dag = parseFloat(document.getElementById("sl_dag").value);
+  const dyn = parseFloat(document.getElementById("sl_dyn").value);
+  const drug = document.getElementById("sel_drug").value;
+
+  document.getElementById("val_ratio").innerHTML = ratio.toFixed(2) + "&times;";
+  document.getElementById("val_brush").textContent = (brush === 0 ? "0 e (Δ40–77)" : `-${brush} e`);
+  document.getElementById("val_linker").textContent = (linker <= 6 ? `${linker} aa (MyD88_S)` : `${linker} aa`);
+  document.getElementById("val_dag").textContent = dag + "%";
+  document.getElementById("val_dyn").textContent = dyn + "%";
+
+  if (!wtSim) {
+    wtSim = runODE({ ratio: 1.0, brush: 10, linker: 49, dag: 100, dyn: 100, drug: "none", endoTram: 1.0 });
+  }
+  const effEndoTram = (ratio < 0.15) ? 0.0 : endoTramFactor;
+  curSim = runODE({ ratio, brush, linker, dag, dyn, drug, endoTram: effEndoTram });
+
+  const ceffMyd = computeDynamicMyd88Ceff(linker);
+  document.getElementById("kpi_ceff_myd").textContent = ceffMyd.toFixed(2) + " mM";
+  document.getElementById("kpi_ceff_myd").style.color = ceffMyd > 1.0 ? "#22c55e" : "#f97316";
+  document.getElementById("kpi_sub_myd").textContent = linker <= 10 ? "DD jammed against TIR!" : `${linker}-aa ID bridge clear`;
+
+  const th30 = curSim.Theta[6];
+  document.getElementById("kpi_theta").innerHTML = th30.toFixed(0) + "&deg;";
+  document.getElementById("kpi_sub_theta").textContent = th30 > 105 ? "Dewetting pinch-off" : (th30 > 82 ? "Partial dewetting" : "Membrane-wetted trap");
+
+  const m3h = curSim.M_cyt[36];
+  document.getElementById("kpi_mcyt").textContent = m3h.toFixed(2);
+  document.getElementById("kpi_ssc").textContent = `488nm SSC: ${(1.0 + 1.48 * m3h).toFixed(2)}×`;
+
+  const e1h = curSim.E_trif[12];
+  const ifnPct = 100.0 * curSim.IFNB[curSim.IFNB.length - 1] / Math.max(1e-6, wtSim.IFNB[wtSim.IFNB.length - 1]);
+  document.getElementById("kpi_endo").textContent = e1h.toFixed(2);
+  document.getElementById("kpi_ifn").textContent = `IFNβ: ${ifnPct.toFixed(0)}% WT`;
+
+  const il6Pct = 100.0 * curSim.IL6[curSim.IL6.length - 1] / Math.max(1e-6, wtSim.IL6[wtSim.IL6.length - 1]);
+  const tnfPct = 100.0 * curSim.TNF[curSim.TNF.length - 1] / Math.max(1e-6, wtSim.TNF[wtSim.TNF.length - 1]);
+  document.getElementById("kpi_il6").textContent = il6Pct.toFixed(0) + "%";
+  document.getElementById("kpi_tnf").textContent = `TNF (PRG): ${tnfPct.toFixed(0)}% WT`;
+
+  drawMatrixOrReach();
+  drawODE();
+  drawArena();
+}
+
+function setMatrixTab(t) {
+  matrixTab = t;
+  document.getElementById("tab_m1").classList.toggle("active", t === "idr_idr");
+  document.getElementById("tab_m2").classList.toggle("active", t === "idr_lipid");
+  document.getElementById("tab_m3").classList.toggle("active", t === "reach_3d");
+  drawMatrixOrReach();
+}
+
+function colorForDeltaG(dg) {
+  // Negative (attractive) -> deep cyan/emerald; Positive (repulsive) -> crimson/rose
+  const cl = Math.max(-6.0, Math.min(6.0, dg));
+  if (cl < 0) {
+    const f = Math.min(1, -cl / 4.5);
+    const r = Math.round(20 * (1 - f) + 6 * f);
+    const g = Math.round(45 * (1 - f) + 182 * f);
+    const b = Math.round(75 * (1 - f) + 212 * f);
+    return `rgb(${r},${g},${b})`;
+  } else {
+    const f = Math.min(1, cl / 5.0);
+    const r = Math.round(30 * (1 - f) + 225 * f);
+    const g = Math.round(41 * (1 - f) + 29 * f);
+    const b = Math.round(65 * (1 - f) + 72 * f);
+    return `rgb(${r},${g},${b})`;
+  }
+}
+
+function drawMatrixOrReach() {
+  const cv = document.getElementById("cvMatrix");
+  const ctx = cv.getContext("2d");
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  matrixCells = [];
+
+  if (matrixTab === "idr_idr") {
+    const m = DATA.binding_matrices.idr_idr_matrix;
+    const shortLbl = ["TLR4 JM", "TIRAP PBM", "TIRAP Pro", "TRAM Hook", "TRAM pS16", "TRAM Brush", "MyD88 ID", "IRAK4 ID", "IRAK2 Arm", "TRIF IDR"];
+    const x0 = 92, y0 = 36, cw = 52, ch = 26.5;
+    ctx.font = "bold 10px sans-serif";
+    ctx.fillStyle = "#94a3b8";
+    ctx.fillText("Net Pairwise ΔG_contact (k_BT): Cyan = Lure / Attraction • Red = Electrostatic Repulsion", 12, 16);
+
+    for (let i = 0; i < 10; i++) {
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "bold 10px sans-serif";
+      ctx.textAlign = "right";
+      ctx.fillText(shortLbl[i], x0 - 6, y0 + i * ch + 17);
+      ctx.save();
+      ctx.translate(x0 + i * cw + 26, y0 - 4);
+      ctx.font = "bold 9.2px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(shortLbl[i].split(" ")[0], 0, 0);
+      ctx.restore();
+
+      for (let j = 0; j < 10; j++) {
+        const dg = m.delta_g_contact_kbt[i][j];
+        const rx = x0 + j * cw, ry = y0 + i * ch;
+        ctx.fillStyle = colorForDeltaG(dg);
+        ctx.fillRect(rx + 1, ry + 1, cw - 2, ch - 2);
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "bold 10px monospace";
+        ctx.textAlign = "center";
+        ctx.fillText((dg > 0 ? "+" : "") + dg.toFixed(1), rx + cw / 2, ry + 17);
+        matrixCells.push({
+          x: rx, y: ry, w: cw, h: ch,
+          info: `<b>${m.labels[i]} &times; ${m.labels[j]}</b>: &Delta;G<sub>net</sub> = <b>${dg > 0 ? '+' : ''}${dg.toFixed(2)} k<sub>B</sub>T</b> (&chi;<sub>ij</sub> = ${m.chi_ij[i][j]} • ${m.dominant_mechanism[i][j]})`
+        });
+      }
+    }
+  } else if (matrixTab === "idr_lipid") {
+    const lm = DATA.binding_matrices.idr_lipid_matrix;
+    const shortR = ["TLR4 JM (+2e)", "TIRAP PBM (+9e)", "TIRAP Pro (-3e)", "TRAM Hook (+1e)", "TRAM pS16 (-1e)", "TRAM Brush (-10e)", "MyD88 ID (-6e)", "IRAK4 ID (-6e)", "IRAK2 Arm (-5e)", "TRIF IDR (-4e)"];
+    const shortC = ["PM PIP2 (-4e)", "PM DAG Cone", "Basal PS (-1e)", "Lo Chol Raft", "Endo PI3P pH6.2", "Cytosol"];
+    const x0 = 122, y0 = 40, cw = 82, ch = 26;
+    ctx.font = "bold 10px sans-serif";
+    ctx.fillStyle = "#94a3b8";
+    ctx.textAlign = "left";
+    ctx.fillText("IDR × Membrane Surface Partitioning ΔG_mem (k_BT): Cyan = Clamps • Red = Ejects", 12, 16);
+
+    for (let j = 0; j < 6; j++) {
+      ctx.fillStyle = "#38bdf8";
+      ctx.font = "bold 9.5px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(shortC[j], x0 + j * cw + cw / 2, y0 - 7);
+    }
+    for (let i = 0; i < 10; i++) {
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "bold 10px sans-serif";
+      ctx.textAlign = "right";
+      ctx.fillText(shortR[i], x0 - 6, y0 + i * ch + 17);
+      for (let j = 0; j < 6; j++) {
+        const dg = lm.delta_g_mem_kbt[i][j];
+        const rx = x0 + j * cw, ry = y0 + i * ch;
+        ctx.fillStyle = colorForDeltaG(dg * 0.65);
+        ctx.fillRect(rx + 1, ry + 1, cw - 2, ch - 2);
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "bold 10.2px monospace";
+        ctx.textAlign = "center";
+        ctx.fillText((dg > 0 ? "+" : "") + dg.toFixed(1), rx + cw / 2, ry + 17);
+        matrixCells.push({
+          x: rx, y: ry, w: cw, h: ch,
+          info: `<b>${lm.idr_labels[i]} on ${lm.surface_labels[j]}</b>: &Delta;G<sub>mem</sub> = <b>${dg > 0 ? '+' : ''}${dg.toFixed(2)} k<sub>B</sub>T</b> (Partition enrichment K<sub>p</sub> = ${lm.partition_kp[i][j]}&times;)`
+        });
+      }
+    }
+  } else {
+    // 3D Cylindrical Axial Reach Curves P(z) from z = -20 to -175 A, dynamically shifting MyD88_DD & TRAM_TIR with sliders!
+    const sp = DATA.binding_space_3d;
+    const zGrid = sp.z_grid_angstrom;
+    const linker = parseFloat(document.getElementById("sl_linker").value);
+    const brush = parseFloat(document.getElementById("sl_brush").value);
+
+    const padL = 62, padR = 20, padT = 34, padB = 36;
+    const W = cv.width - padL - padR, H = cv.height - padT - padB;
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "bold 10.5px sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText("Axial 3D Binding-Space Probability P(z) Below Inner Leaflet (z = −20 → −175 Å)", 12, 18);
+
+    // Draw membrane strip at left
+    ctx.fillStyle = "rgba(244, 114, 182, 0.18)";
+    ctx.fillRect(padL, padT, 22, H);
+    ctx.strokeStyle = "#f472b6";
+    ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + H); ctx.stroke();
+
+    const zToX = z => padL + ((-20.0 - z) / 155.0) * W;
+    const pMax = 0.048;
+    const pToY = p => padT + H - (Math.min(pMax, p) / pMax) * H;
+
+    // Gridlines
+    ctx.strokeStyle = "#1e293b";
+    [-30, -60, -90, -120, -150, -175].forEach(zv => {
+      const x = zToX(zv);
+      ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + H); ctx.stroke();
+      ctx.fillStyle = "#94a3b8"; ctx.font = "10px monospace"; ctx.textAlign = "center";
+      ctx.fillText(zv + " Å", x, padT + H + 15);
+    });
+    ctx.fillText("Distance Below Inner-Leaflet Phosphate Plane (z)", padL + W / 2, padT + H + 30);
+
+    const curves = [
+      { label: "TLR4 TIR Dimer", col: "#3b82f6", arr: sp.axial_probability_per_A.TLR4_TIR_Dimer },
+      { label: "TIRAP TIR (PIP2)", col: "#06b6d4", arr: sp.axial_probability_per_A.TIRAP_TIR_PIP2 },
+      { label: `TRAM TIR (-${brush}e)`, col: "#fb7185", arr: zGrid.map(z => {
+          const zm = -44.0 - 1.2 * brush;
+          const sd = 14.0 + 0.5 * brush;
+          return (1.0 / (Math.sqrt(2 * Math.PI) * sd)) * Math.exp(-0.5 * Math.pow((z - zm) / sd, 2));
+        }) },
+      { label: `Active MyD88 DD (${linker} aa)`, col: linker <= 10 ? "#f97316" : "#22c55e", arr: zGrid.map(z => {
+          const zm = -63.0 - 0.92 * linker;
+          const sd = Math.max(8.5, 5.5 + 0.36 * linker);
+          return (1.0 / (Math.sqrt(2 * Math.PI) * sd)) * Math.exp(-0.5 * Math.pow((z - zm) / sd, 2));
+        }) },
+      { label: "IRAK4/2 3MOP Zone", col: "#f59e0b", arr: sp.axial_probability_per_A.IRAK4_DD_Zone }
+    ];
+
+    curves.forEach((c, idx) => {
+      ctx.strokeStyle = c.col;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      zGrid.forEach((z, k) => {
+        const x = zToX(z), y = pToY(c.arr[k]);
+        if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      // Legend
+      const lx = padL + W - 185, ly = padT + 14 + idx * 18;
+      ctx.fillStyle = c.col;
+      ctx.fillRect(lx, ly - 7, 12, 4);
+      ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 10.2px sans-serif"; ctx.textAlign = "left";
+      ctx.fillText(c.label, lx + 17, ly - 2);
+    });
+
+    document.getElementById("matrixInspector").innerHTML =
+      `<b>Live 3D Binding-Space Overlap:</b> With MyD88 ID linker = <b>${linker} aa</b> and TRAM brush = <b>-${brush}<i>e</i></b>, ` +
+      `MyD88_DD &cap; IRAK4_DD effective molarity is <b>${computeDynamicMyd88Ceff(linker).toFixed(2)} mM</b> ` +
+      `(vs 0.032 mM in MyD88_S &Delta;110&ndash;155).`;
+  }
+}
+
+function drawODE() {
+  const cv = document.getElementById("cvODE");
+  const ctx = cv.getContext("2d");
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  const padL = 48, padR = 18, padT = 24, padB = 30;
+  const W = cv.width - padL - padR, H = cv.height - padT - padB;
+
+  const tMax = 720.0, yMax = 1.45;
+  const tToX = t => padL + (t / tMax) * W;
+  const yToY = y => padT + H - (Math.min(yMax, y) / yMax) * H;
+
+  ctx.strokeStyle = "#1e293b";
+  ctx.lineWidth = 1;
+  [0, 60, 180, 360, 540, 720].forEach(tv => {
+    const x = tToX(tv);
+    ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + H); ctx.stroke();
+    ctx.fillStyle = "#94a3b8"; ctx.font = "10px monospace"; ctx.textAlign = "center";
+    ctx.fillText(tv === 0 ? "0m" : (tv / 60) + "h", x, padT + H + 15);
+  });
+
+  // Time scrubber marker
+  const tNow = parseFloat(document.getElementById("sl_time").value);
+  const xNow = tToX(tNow);
+  ctx.strokeStyle = "rgba(250, 204, 21, 0.55)";
+  ctx.setLineDash([4, 3]);
+  ctx.beginPath(); ctx.moveTo(xNow, padT); ctx.lineTo(xNow, padT + H); ctx.stroke();
+  ctx.setLineDash([]);
+
+  const tracks = [
+    { key: "P_mem", label: "PM Capped Proto-Myddosome", col: "#38bdf8", scale: 1.0 },
+    { key: "M_cyt", label: "Packet 1: Cytosolic 3MOP SMOC", col: "#22c55e", scale: 1.0 },
+    { key: "E_trif", label: "Packet 2: Endosomal TRAM-TRIF", col: "#c084fc", scale: 0.85 },
+    { key: "IL6", label: "Cumulative IL-6 (SRG)", col: "#f59e0b", scale: 0.82 }
+  ];
+
+  // Dashed WT baseline for M_cyt
+  ctx.strokeStyle = "rgba(34, 197, 94, 0.32)";
+  ctx.setLineDash([5, 4]);
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  wtSim.t.forEach((t, i) => {
+    const x = tToX(t), y = yToY(wtSim.M_cyt[i]);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  tracks.forEach((tr, idx) => {
+    ctx.strokeStyle = tr.col;
+    ctx.lineWidth = 2.3;
+    ctx.beginPath();
+    curSim.t.forEach((t, i) => {
+      const x = tToX(t), y = yToY(curSim[tr.key][i] * tr.scale);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+
+    const lx = padL + 10 + idx * 172, ly = 14;
+    ctx.fillStyle = tr.col;
+    ctx.fillRect(lx, ly - 6, 12, 4);
+    ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 10.2px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText(tr.label, lx + 16, ly - 2);
+  });
+}
+
+function drawArena() {
+  const cv = document.getElementById("cvArena");
+  const ctx = cv.getContext("2d");
+  ctx.clearRect(0, 0, cv.width, cv.height);
+
+  const tNow = parseFloat(document.getElementById("sl_time").value);
+  document.getElementById("val_time").textContent = tNow + " min";
+  const idx = Math.min(curSim.t.length - 1, Math.round(tNow / 5.0));
+
+  const pip2 = curSim.PIP2[idx];
+  const dag = curSim.DAG[idx];
+  const pmem = curSim.P_mem[idx];
+  const mcyt = curSim.M_cyt[idx];
+  const etrif = curSim.E_trif[idx];
+  const ccap = curSim.C_cap[idx];
+  const theta = curSim.Theta[idx];
+  const linker = parseFloat(document.getElementById("sl_linker").value);
+  const brush = parseFloat(document.getElementById("sl_brush").value);
+  const dyn = parseFloat(document.getElementById("sl_dyn").value);
+
+  document.getElementById("arenaStageBadge").textContent =
+    `t = ${tNow} min • θ_wet = ${theta.toFixed(0)}° • PIP2 = ${(pip2*100).toFixed(0)}% • DAG = ${(dag*100).toFixed(0)}%`;
+
+  // 1. Draw bending plasma membrane across y = 78 px, with right-side endocytic invagination driven by DAG!
+  const budDepth = Math.min(82, 95 * dag * (tNow / (tNow + 12.0)));
+  const scissioned = (dyn > 25 && etrif > 0.38 && tNow >= 22);
+
+  ctx.lineWidth = 12;
+  ctx.strokeStyle = "#334155";
+  ctx.beginPath();
+  for (let x = 20; x <= 640; x += 6) {
+    let y = 76;
+    if (!scissioned && x > 380 && x < 580) {
+      const u = (x - 480) / 72.0;
+      y += budDepth * Math.exp(-u * u);
+    }
+    if (x === 20) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+
+  // Draw PIP2 (pink) vs DAG cones (orange) along inner leaflet
+  for (let x = 36; x <= 620; x += 22) {
+    if (scissioned && x > 425 && x < 535) continue;
+    let y = 84;
+    if (!scissioned && x > 380 && x < 580) {
+      const u = (x - 480) / 72.0;
+      y += budDepth * Math.exp(-u * u);
+    }
+    const isDag = ((x * 17) % 100) < (dag * 125);
+    ctx.fillStyle = isDag ? "#fb923c" : (pip2 > 0.3 ? "#f472b6" : "#64748b");
+    ctx.beginPath();
+    ctx.arc(x, y, isDag ? 3.2 : 4.2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // 2. Left/Center Site (x = 220): Dimeric TLR4 + TIRAP/TRAM + Wetting/Dewetting Proto-Myddosome -> Packet 1 Pinch-Off!
+  const cx = 220;
+  // Extracellular TLR4 horseshoe dimer
+  ctx.strokeStyle = "#3b82f6"; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.arc(cx - 12, 46, 20, Math.PI * 0.7, Math.PI * 2.1); ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx + 12, 46, 20, Math.PI * 0.9, Math.PI * 2.3); ctx.stroke();
+  // TM + cytoplasmic TIR dimer pad (z = -38 A)
+  ctx.fillStyle = "#2563eb";
+  ctx.fillRect(cx - 18, 66, 12, 34);
+  ctx.fillRect(cx + 6, 66, 12, 34);
+  ctx.fillStyle = "#60a5fa";
+  ctx.beginPath(); ctx.roundRect(cx - 26, 98, 52, 18, 6); ctx.fill();
+  ctx.fillStyle = "#0f172a"; ctx.font = "bold 9px sans-serif"; ctx.textAlign = "center";
+  ctx.fillText("TLR4 TIR₂", cx, 110);
+
+  // TIRAP (+9e cyan) vs TRAM (-10e crimson brush)
+  if (pmem > 0.08 || theta < 105) {
+    ctx.fillStyle = "#00f5d4";
+    ctx.fillRect(cx - 38, 88, 12, 26);
+    ctx.font = "bold 9px sans-serif"; ctx.fillText("TIRAP +9e", cx - 58, 102);
+  }
+  if (parseFloat(document.getElementById("sl_ratio").value) > 0.2 && brush > 0) {
+    ctx.strokeStyle = "#ff2e63"; ctx.lineWidth = 2.5;
+    for (let k = -2; k <= 2; k++) {
+      ctx.beginPath();
+      ctx.moveTo(cx + 32, 88);
+      ctx.quadraticCurveTo(cx + 42 + Math.sin(animTick * 0.15 + k) * 5, 108, cx + 22 + k * 4, 124);
+      ctx.stroke();
+    }
+    ctx.fillStyle = "#fb7185"; ctx.font = "bold 9.5px sans-serif";
+    ctx.fillText(`TRAM -${brush}e Brush`, cx + 76, 108);
+  }
+
+  // Condensate droplet geometry at membrane controlled by Young-Dupre theta_wet!
+  if (pmem > 0.05) {
+    const rad = 18 + 20 * pmem;
+    const flatRatio = Math.max(0.45, Math.cos((theta * Math.PI) / 180.0) + 1.0);
+    const cyDrop = 118 + (1.2 - flatRatio * 0.5) * 14;
+    ctx.fillStyle = linker <= 10 ? "rgba(249, 115, 22, 0.35)" : "rgba(34, 197, 94, 0.28)";
+    ctx.strokeStyle = linker <= 10 ? "#f97316" : "#22c55e";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.ellipse(cx, cyDrop, rad * (0.75 + 0.35 * flatRatio), rad * (1.25 - 0.25 * flatRatio), 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#f8fafc"; ctx.font = "bold 9.5px sans-serif";
+    ctx.fillText(`θ=${theta.toFixed(0)}°`, cx, cyDrop + 3);
+  }
+
+  // Show MyD88 ID linker reach & budded Packet 1 (Cytosolic 3MOP Myddosome Towers)!
+  const linkPx = 6 + 0.72 * linker;
+  ctx.strokeStyle = "#facc15"; ctx.lineWidth = 2.2;
+  ctx.beginPath(); ctx.moveTo(cx - 8, 120); ctx.lineTo(cx - 8, 120 + linkPx); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx + 8, 120); ctx.lineTo(cx + 8, 120 + linkPx); ctx.stroke();
+
+  if (linker <= 10) {
+    ctx.fillStyle = "#f97316";
+    ctx.fillRect(cx - 18, 122 + linkPx, 36, 14);
+    ctx.fillStyle = "#fed7aa"; ctx.font = "bold 9.5px sans-serif";
+    ctx.fillText("MyD88_S DD JAMMED (No IRAK4!)", cx, 152 + linkPx);
+  }
+
+  if (ccap > 0.08) {
+    // Detached STILL-CAPPED oligomers (Ionomycin without TRAM)
+    ctx.fillStyle = "rgba(56, 189, 248, 0.35)";
+    ctx.fillRect(cx - 45, 215, 90, 24);
+    ctx.fillStyle = "#bae6fd"; ctx.font = "bold 9.5px sans-serif";
+    ctx.fillText("Detached STILL-CAPPED (Dispersing)", cx, 231);
+  }
+
+  if (mcyt > 0.12) {
+    const nPkts = mcyt > 0.65 ? 2 : 1;
+    for (let p = 0; p < nPkts; p++) {
+      const px = cx - 35 + p * 82 + Math.sin(animTick * 0.06 + p * 2) * 6;
+      const py = 232 + p * 14 + Math.cos(animTick * 0.05 + p) * 4;
+      // Halo condensate
+      ctx.fillStyle = "rgba(16, 185, 129, 0.18)";
+      ctx.beginPath(); ctx.arc(px, py + 18, 36, 0, Math.PI * 2); ctx.fill();
+      // 3-tier 3MOP helical tower: 6xMyD88 (green), 4xIRAK4 (cyan), 4xIRAK2 (amber)
+      ctx.fillStyle = "#22c55e"; ctx.fillRect(px - 20, py, 40, 12);
+      ctx.fillStyle = "#06b6d4"; ctx.fillRect(px - 17, py + 13, 34, 11);
+      ctx.fillStyle = "#f59e0b"; ctx.fillRect(px - 14, py + 25, 28, 11);
+      ctx.fillStyle = "#ecfdf5"; ctx.font = "bold 9px sans-serif";
+      ctx.fillText("PACKET 1: 3MOP", px, py - 5);
+    }
+  }
+
+  // 3. Right Site (x = 480): Packet 2 — Curved PI(3)P Endosome Budding & TRIF Filament!
+  const ex = 480;
+  if (scissioned) {
+    const ey = 205 + Math.sin(animTick * 0.05) * 4;
+    ctx.strokeStyle = "#c084fc"; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.arc(ex, ey, 38, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = "#ef4444"; ctx.fillRect(ex - 8, ey + 36, 16, 14);
+    ctx.fillStyle = "#06b6d4"; ctx.fillRect(ex - 26, ey + 50, 52, 14);
+    ctx.fillStyle = "#f3e8ff"; ctx.font = "bold 9.5px sans-serif";
+    ctx.fillText("PACKET 2: PI(3)P Endosome", ex, ey - 46);
+    ctx.fillStyle = "#67e8f9";
+    ctx.fillText("TRAM + TRIF (9DK8) → IFNβ", ex, ey + 77);
+  } else {
+    ctx.fillStyle = "#94a3b8"; ctx.font = "bold 9.5px sans-serif";
+    ctx.fillText(dyn <= 25 ? "Dynamin Blocked (Stalled Neck)" : "Endocytic DAG Pit Forming", ex, 185);
+  }
+
+  // Bottom status explanation
+  let msg = "";
+  if (linker <= 10) {
+    msg = "<b>Dominant-Negative MyD88_S (&Delta;110&ndash;155) Active:</b> Deleting the 49-aa disordered linker collapses MyD88_DD against the TIR ring (C<sub>eff</sub> drops 96&times; to 0.032 mM), abolishing Packet 1 (3MOP/IL-6) while Packet 2 (Endosomal TRIF/IFN&beta;) buds normally!";
+  } else if (parseFloat(document.getElementById("sl_ratio").value) < 0.15) {
+    msg = (document.getElementById("sel_drug").value === "iono15")
+      ? "<b>&Delta;Ticam2 + Ionomycin Control (Fisch &amp; Kagan 2026):</b> Stripping PI(4,5)P<sub>2</sub> detaches MyD88&ndash;TIRAP into the cytosol, <b>but without TRAM the TIRAP cap stays bound</b>&mdash;oligomers disperse without forming 3MOP towers!"
+      : "<b>&Delta;Ticam2 / Raft Mistargeting:</b> Without TRAM inside the PI(4,5)P<sub>2</sub> microdomain, TIRAP (+9e) keeps the proto-myddosome membrane-wetted (&theta;<sub>wet</sub> ~ 80&deg;) and capped until p62 autophagy clears it.";
+  } else if (brush <= 2) {
+    msg = "<b>TRAM &Delta;(40&ndash;77) Brush Deletion Falsifier:</b> Removing the &minus;10<i>e</i> EEMFEEEAEEEV polyelectrolyte brush stalls Young-Dupr&eacute; dewetting (&theta;<sub>wet</sub> ~ 84&deg;), trapping uncapped complexes on inner-leaflet PS!";
+  } else {
+    msg = "<b>Dual Packet Budding Active:</b> PLC&gamma;2 cleaves PI(4,5)P<sub>2</sub> &rarr; DAG cones while TRAM (&minus;10<i>e</i> brush) strips TIRAP and repels 6&times; MyD88_ID (&minus;36<i>e</i>), pinching off <b>Packet 1 (Cytosolic 3MOP &rarr; 12-h IL-6)</b> and scissioning <b>Packet 2 (PI(3)P Endosome &rarr; IFN&beta;)</b>.";
+  }
+  document.getElementById("arenaNote").innerHTML = msg;
+}
+
+function togglePlay() {
+  playing = !playing;
+  const b = document.getElementById("btn_play");
+  b.innerHTML = playing ? "&#10074;&#10074; Pause Budding" : "&#9654; Auto-Cycle Budding";
+  b.classList.toggle("active", playing);
+}
+
+document.getElementById("cvMatrix").addEventListener("mousemove", e => {
+  if (matrixTab === "reach_3d") return;
+  const rect = e.target.getBoundingClientRect();
+  const sx = (e.clientX - rect.left) * (e.target.width / rect.width);
+  const sy = (e.clientY - rect.top) * (e.target.height / rect.height);
+  for (const c of matrixCells) {
+    if (sx >= c.x && sx <= c.x + c.w && sy >= c.y && sy <= c.y + c.h) {
+      document.getElementById("matrixInspector").innerHTML = c.info;
+      break;
+    }
+  }
+});
+
+["sl_ratio", "sl_brush", "sl_linker", "sl_dag", "sl_dyn"].forEach(id => {
+  document.getElementById(id).addEventListener("input", recomputeAll);
+});
+document.getElementById("sel_drug").addEventListener("change", recomputeAll);
+document.getElementById("sl_time").addEventListener("input", () => { drawArena(); drawODE(); });
+
+buildPresetButtons();
+buildAvidityTable();
+recomputeAll();
+
+setInterval(() => {
+  animTick++;
+  if (playing) {
+    const sl = document.getElementById("sl_time");
+    let v = parseInt(sl.value, 10) + 1;
+    if (v > 90) v = 2;
+    sl.value = v;
+    drawODE();
+  }
+  drawArena();
+}, 120);
+</script>
+</body>
+</html>

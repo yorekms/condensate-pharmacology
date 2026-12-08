@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TLR4–TIRAP–TRAM–MyD88 Biophysical Studio — Kagan Lab Collaboration Hub</title>
+<style>
+  :root { --bg: #070b14; --panel: #0f172a; --card: #162238; --border: #263859; --text: #e2e8f0; --muted: #94a3b8; --cyan: #38bdf8; --green: #10b981; --amber: #f59e0b; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; padding: 26px 20px 60px; }
+  .wrap { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+  .hero { background: linear-gradient(135deg, #0f172a 0%, #172554 100%); border: 1px solid var(--border); border-radius: 16px; padding: 24px 28px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .hero h1 { font-size: 21px; font-weight: 800; color: #f8fafc; }
+  .hero p { font-size: 13.5px; color: #cbd5e1; max-width: 820px; margin-top: 6px; }
+  .cta-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .btn { text-decoration: none; font-weight: 800; font-size: 12.8px; padding: 10px 16px; border-radius: 9px; border: 1px solid transparent; transition: 0.14s; display: inline-block; }
+  .btn-cyan { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .btn-green { background: #059669; border-color: #34d399; color: #fff; }
+  .btn-amber { background: #b45309; border-color: #f59e0b; color: #fff; }
+  .btn:hover { filter: brightness(1.12); }
+  .sec { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; }
+  .sec h2 { font-size: 15.5px; font-weight: 800; color: var(--cyan); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.6px; }
+  .slides-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 14px; }
+  .slide-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+  .slide-lbl { font-size: 12px; font-weight: 700; color: #f8fafc; margin-bottom: 7px; }
+  .slide-card img { width: 100%; border-radius: 6px; border: 1px solid #1e293b; display: block; }
+  .pdb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 10px; }
+  .pdb-item { background: var(--card); border: 1px solid var(--border); border-radius: 9px; padding: 12px; font-size: 12.2px; }
+  .pdb-item a { color: var(--green); font-weight: 700; text-decoration: none; display: inline-block; margin-top: 6px; }
+  pre.email { background: #090f1d; border: 1px solid var(--border); border-radius: 10px; padding: 16px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12.4px; white-space: pre-wrap; color: #e2e8f0; line-height: 1.55; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>TLR4–TIRAP–TRAM–MyD88 Disordered Linkers, Binding Space &amp; Packet Budding Studio</h1>
+      <p>Quantitative biophysical models built directly around Dr. Jonathan C. Kagan’s Dec 4 questions and <i>Fisch et al., Nature 2026</i>: how dimeric TLR4 achieves 122&times; chelate avidity for TIRAP, how TRAM’s 40–77 (&minus;10<i>e</i>) brush + MyD88’s 110–158 (&minus;6<i>e</i>) linker drive electrostatic dewetting pinch-off, and how PLC&gamma;2 DAG curvature bifurcates the two signaling packets.</p>
+      <div class="cta-row">
+        <a class="btn btn-amber" href="jonathan-kagan-llps-8gaps.html" style="background:linear-gradient(135deg,#0ea5e9,#2563eb);border-color:#7dd3fc;">&#x1F4D8; Open Flagship 8-Gap LLPS Mathematical Site (For Dr. Kagan)</a>
+        <a class="btn btn-amber" href="tlr4_interaction_walkthrough.html" style="background:#7c3aed;border-color:#c084fc;">&#x2728; Launch 8-Step Mapped Interaction Walkthrough</a>
+        <a class="btn btn-cyan" href="tlr4_3d_spacefill_viewer.html">&#x1F9EC; Launch 5-Scene 3D Space-Filling PDB Viewer</a>
+        <a class="btn btn-green" href="tlr4_microdomain_kinetics_cockpit.html">&#x2699;&#xFE0F; Launch Interactive Matrix &amp; Budding Cockpit</a>
+        <a class="btn btn-amber" href="Kagan_TLR4_IDR_BindingSpace_and_Budding_Deck.pdf" target="_blank">&#x1F4C4; Open Updated 10-Slide Vector Deck (.pdf)</a>
+        <a class="btn btn-cyan" href="Residue_By_Residue_Calculator_Proof_Sheet.pdf" target="_blank">&#x1F9EE; 1-Page Calculator Proof Card (.pdf)</a>
+        <a class="btn btn-green" href="Kagan_Neonatal_Sepsis_Peptide_and_Drug_Repurposing_Brief.pdf" target="_blank">&#x1FA7A; 2-Page Neonatal Sepsis &amp; Therapeutics Brief (.pdf)</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>1. Updated 10-Slide 16:9 Vector Deck Preview (Click Any Plate for Full 300-DPI PNG)</h2>
+    <div class="slides-grid">
+        <div class="slide-card">
+          <div class="slide-lbl">Slide 1 — Disordered Regions of TIRAP, TRAM & MyD88</div>
+          <a href="figures/slide_01_disordered_linkers_architecture.png" target="_blank"><img src="figures/slide_01_disordered_linkers_architecture.png" alt="Slide 1 — Disordered Regions of TIRAP, TRAM & MyD88"></a>
+        </div>
+        <div class="slide-card">
+          <div class="slide-lbl">Slide 2 — Physical Premise & Four Worked Sample Calculations</div>
+          <a href="figures/slide_02_premise_and_sample_calculations.png" target="_blank"><img src="figures/slide_02_premise_and_sample_calculations.png" alt="Slide 2 — Physical Premise & Four Worked Sample Calculations"></a>
+        </div>
+        <div class="slide-card">
+          <div class="slide-lbl">Slide 3 — Pairwise IDR–IDR, IDR–Lipid & Window Binding Matrices</div>
+          <a href="figures/slide_03_quantitative_binding_matrices.png" target="_blank"><img src="figures/slide_03_quantitative_binding_matrices.png" alt="Slide 3 — Pairwise IDR–IDR, IDR–Lipid & Window Binding Matrices"></a>
+        </div>
+        <div class="slide-card">
+          <div class="slide-lbl">Slide 4 — 3D Cylindrical Binding-Space Shells & Effective Molarities</div>
+          <a href="figures/slide_04_3d_binding_space_reach_models.png" target="_blank"><img src="figures/slide_04_3d_binding_space_reach_models.png" alt="Slide 4 — 3D Cylindrical Binding-Space Shells & Effective Molarities"></a>
+        </div>
+        <div class="slide-card">
+          <div class="slide-lbl">Slide 5 — Ray-Traced Space-Filling Quaternary Complex & 2.9–3.1 Å Zoom</div>
+          <a href="figures/slide_05_quaternary_handover_pdb_bridges.png" target="_blank"><img src="figures/slide_05_quaternary_handover_pdb_bridges.png" alt="Slide 5 — Ray-Traced Space-Filling Quaternary Complex & 2.9–3.1 Å Zoom"></a>
+        </div>
+        <div class="slide-card">
+          <div class="slide-lbl">Slide 6 — Complete 8-Step Mapped Interaction Network & Ledger</div>
+          <a href="figures/slide_06_mapped_interaction_walkthrough_atlas.png" target="_blank"><img src="figures/slide_06_mapped_interaction_walkthrough_atlas.png" alt="Slide 6 — Complete 8-Step Mapped Interaction Network & Ledger"></a>
+        </div>
+        <div class="slide-card">
+          <div class="slide-lbl">Slide 7 — Ray-Traced 4-Stage Space-Filling Trajectory of Packet Budding</div>
+          <a href="figures/slide_07_spacefill_packet_budding_stages.png" target="_blank"><img src="figures/slide_07_spacefill_packet_budding_stages.png" alt="Slide 7 — Ray-Traced 4-Stage Space-Filling Trajectory of Packet Budding"></a>
+        </div>
+        <div class="slide-card">
+          <div class="slide-lbl">Slide 8 — Accounting for Nature (2026) Tenets, Kinetics & Lab Falsifiers</div>
+          <a href="figures/slide_08_budding_mechanics_and_falsifiers.png" target="_blank"><img src="figures/slide_08_budding_mechanics_and_falsifiers.png" alt="Slide 8 — Accounting for Nature (2026) Tenets, Kinetics & Lab Falsifiers"></a>
+        </div>
+        <div class="slide-card">
+          <div class="slide-lbl">Slide 9 — Packet-1-Selective TRAM (40–77) Decoy Peptide Design</div>
+          <a href="figures/slide_09_tram_decoy_peptide_design.png" target="_blank"><img src="figures/slide_09_tram_decoy_peptide_design.png" alt="Slide 9 — Packet-1-Selective TRAM (40–77) Decoy Peptide Design"></a>
+        </div>
+        <div class="slide-card">
+          <div class="slide-lbl">Slide 10 — Legacy FDA Drugs & Neonatal Sepsis Two-Packet Strategy</div>
+          <a href="figures/slide_10_repurposed_drugs_and_neonatal_sepsis.png" target="_blank"><img src="figures/slide_10_repurposed_drugs_and_neonatal_sepsis.png" alt="Slide 10 — Legacy FDA Drugs & Neonatal Sepsis Two-Packet Strategy"></a>
+        </div></div>
+  </div>
+
+  <div class="sec">
+    <h2>2. Clash-Checked Multi-Chain Space-Filling Atomic Assemblies (.pdb)</h2>
+    <div class="pdb-grid">
+      <div class="pdb-item" style="border-color:#f59e0b;background:#1c263b;"><b>&#x2605; Quaternary Handover Complex + Membrane</b><br>30,508 heavy atoms • Explicit Bridges: TIRAP(1–39)↔TRAM(24–77), TRAM(1–23)↔MyD88(110–158) &amp; TLR4(652–672).<br><a href="structures/0_Quaternary_TLR4_TIRAP_TRAM_MyD88_Membrane_Handover.pdb" download>&#x2B07; Download Quaternary .pdb</a> &nbsp;|&nbsp; <a href="figures/quaternary_handover_spacefill_plate.png" target="_blank" style="color:#38bdf8;">View Bridge Zoom PNG</a></div>
+      <div class="pdb-item"><b>Stage 1 (t = 2 min): Wetted Seed &amp; Cap</b><br>35,775 heavy atoms • Flat PI(4,5)P2 + (TLR4–MD2–LPS)2 + TIRAP (+9e) + Capped MyD88.<br><a href="structures/1_Stage1_PM_PIP2_Wetted_Seed_and_Cap.pdb" download>&#x2B07; Download Stage 1 .pdb</a></div>
+      <div class="pdb-item"><b>Stage 2 (t = 15 min): DAG Dimple &amp; TRAM Wedge</b><br>40,074 heavy atoms • R=310 Å DAG dimple + pSer16-TRAM (40–77 -10e brush) peeling TIRAP.<br><a href="structures/2_Stage2_DAG_Dimple_TRAM_Brush_Wedge.pdb" download>&#x2B07; Download Stage 2 .pdb</a></div>
+      <div class="pdb-item"><b>Stage 3 (t = 24 min): Pinch-Off vs. MyD88_S Jam</b><br>35,470 heavy atoms • WT 110–158 linker recruiting IRAK4 vs. MyD88_S (Δ110–155) steric jam.<br><a href="structures/3_Stage3_Dewetting_PinchOff_vs_MyD88S_Jam.pdb" download>&#x2B07; Download Stage 3 .pdb</a></div>
+      <div class="pdb-item"><b>Stage 4 (t = 40 min): Bifurcated Packets</b><br>41,134 heavy atoms • Curved PI(3)P TLR4–TRAM–TRIF (9DK8) endosome + Cytosolic 3MOP tower.<br><a href="structures/4_Stage4_Bifurcated_Packets_3MOP_and_Endosome.pdb" download>&#x2B07; Download Stage 4 .pdb</a></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>3. Draft Follow-Up Note for Dr. Jonathan C. Kagan (For Your Review Only — Not Sent)</h2>
+    <pre class="email">Subject: Re: Biophysical modeling of the TLR4 dimer cleft, TIRAP/TRAM/MyD88 disordered linkers, and packet budding
+
+Dear Jonathan,
+
+Thank you so much for your thoughtful reply—your framing of TLR4 as a rigid dimerizing scaffold and how the receptor–membrane interface governs TIRAP, TRAM, and receptor-free myddosome release gave me a very concrete set of physical constraints to build out for your group.
+
+Using the experimental cryo-EM/crystal structures (3FXI, 5NAM, 9FQM, 9DKI, 8W8M, 3MOP, 9DK8) together with polymer-electrostatic and membrane-curvature models of the disordered regions of TIRAP (1–83), TRAM (1–77), and the MyD88 intermediate linker (110–158), we put together an interactive 3D space-filling PDB viewer and binding-space simulator that point to four testable mechanisms:
+
+1. Why only dimerized TLR4_TIR engages TIRAP (Chelate Avidity in 3D Binding Space):
+   Because TLR4's juxtamembrane tether (652–672) has an RMS reach of only ~17.5 Å, extracellular LPS dimerization locks the two cytoplasmic TIR domains into a composite cleft at z ≈ −38 Å that directly overlaps the conformational shell of PI(4,5)P2-bound TIRAP (41–83 Pro-spacer; effective overlap molarity C_eff = 7.30 mM), boosting apparent affinity ~122-fold (K_d,app ~ 58 µM monomer -> 0.49 µM dimer).
+
+2. TRAM's "Electrostatic Lure-Then-Repel" Switch (Residues 40–77):
+   Just upstream of TRAM's folded TIR (78–235) sits a strongly polyanionic disordered brush (40–77: ...SVEEMFEEEAEEEV, net charge Q = −10, Flory ν = 0.620) that is retained in your active TIRAPPBM(1–102)–TRAM(40–235) chimera. In pairwise binding matrices, this −10e segment electrostatically homes onto +9e TIRAP (1–40) (ΔG = −4.2 k_BT) to deliver TRAM_TIR to the cap—and once TIRAP dissociates, flips into strong like-charge repulsion against the six −6e MyD88 (110–158) linkers and inner-leaflet PS, driving Young–Dupré condensate dewetting (θ_wet: 38° -> 152°) and cytosolic pinch-off.
+
+3. Why the MyD88 (110–158) Disordered Linker Gates Mature Myddosome Nucleation:
+   In 3D reach calculations, WT MyD88's 49-aa linker (R_e ≈ 44.6 Å, Q = −6) projects the 6× Death Domain ring down to z ≈ −108 Å so IRAK4/IRAK2 (3MOP) can assemble clear of the membrane (C_eff = 3.06 mM). Deleting this linker—as in the natural dominant-negative splice isoform MyD88_S (Δ110–155)—collapses IRAK4 binding-space overlap 96-fold (0.032 mM) due to steric jamming against the TIR ring.
+
+4. Coupled Dual Packet Budding via PLCγ2 (PI(4,5)P2 -> Cone-Shaped DAG):
+   The same local conversion of inverted-cone PI(4,5)P2 (−4e) into cone-shaped DAG simultaneously weakens TIRAP's cationic clamp (enabling cytosolic Myddosome dewetting pinch-off) and lowers the Helfrich bending barrier for Dynamin-mediated scission of the TLR4–TRAM early endosome (where pH 6.2 protonates TRAM His20/His29 to engage PI(3)P and TRIF).
+
+If useful to you and Daniel, I would be delighted to share the standalone interactive 3D space-filling PDB viewer, binding-matrix simulator, and atomic .pdb models—or run specific TRAM Δ(40–77) / charge-swap or MyD88-linker length variants you might want to test.
+
+Warm regards,
+Matthew S. Yorek, M.S.
+Department of Anesthesiology, University of Virginia</pre>
+  </div>
+</div>
+</body>
+</html>

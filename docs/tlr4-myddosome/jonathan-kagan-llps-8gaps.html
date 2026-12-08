@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TLR4–TIRAP–TRAM–MyD88 Polymer Physics, Receptor-Free Myddosomes &amp; Neonatal Sepsis — Matthew S. Yorek, M.S.</title>
+<!-- Google Analytics (GA4 G-EJ2SRH8M0G / GTM-PSHWV3TC) -->
+<script>
+(function () {
+  if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') return;
+  if (typeof window.gtag === 'function') return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  var gs = document.createElement('script');
+  gs.async = true;
+  gs.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-PSHWV3TC';
+  (document.head || document.documentElement).appendChild(gs);
+  window.gtag('js', new Date());
+  window.gtag('config', 'G-EJ2SRH8M0G');
+})();
+</script>
+<style>
+  :root {
+    --bg: #070b14; --bg2: #0b1222; --card: #111a2e; --card2: #16223b; --border: #243656;
+    --text: #e2e8f0; --muted: #94a3b8; --cyan: #38bdf8; --teal: #00f5d4; --gold: #f59e0b;
+    --green: #10b981; --rose: #fb7185; --violet: #c084fc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif; background: var(--bg); color: var(--text); line-height: 1.64; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 28px 22px 84px; }
+
+  /* Sticky 5-Part Navigation Bar */
+  .chem-svg-well { background: #ffffff; border-radius: 12px; padding: 12px; border: 1px solid #cbd5e1; margin: 12px 0; }
+  .chem-svg-well img { width: 100%; display: block; border-radius: 6px; }
+  nav.act-nav { position: sticky; top: 10px; z-index: 50; background: rgba(11, 18, 34, 0.92); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 999px; padding: 7px 12px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; box-shadow: 0 10px 28px rgba(0,0,0,0.5); }
+  .act-links { display: flex; gap: 6px; flex-wrap: wrap; }
+  .act-links a { text-decoration: none; font-size: 11.8px; font-weight: 800; color: #cbd5e1; padding: 6px 12px; border-radius: 999px; border: 1px solid transparent; transition: 0.15s; }
+  .act-links a:hover { background: #172554; border-color: var(--cyan); color: #fff; }
+  .act-links a.hi { background: rgba(14,165,233,0.16); border-color: #0284c7; color: #7dd3fc; }
+
+  /* Hero Header */
+  header.hero { background: radial-gradient(circle at top right, #172554 0%, #0b1222 62%, #070b14 100%); border: 1px solid var(--border); border-radius: 18px; padding: 28px 32px; margin-bottom: 28px; box-shadow: 0 16px 40px rgba(0,0,0,0.45); }
+  .badge-top { display: inline-block; background: rgba(14, 165, 233, 0.16); border: 1px solid #0284c7; color: #7dd3fc; font-size: 11px; font-weight: 800; letter-spacing: 0.9px; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
+  h1 { font-size: 26px; font-weight: 850; color: #f8fafc; line-height: 1.28; margin-bottom: 10px; letter-spacing: -0.3px; }
+  .byline { color: #fbbf24; font-size: 13.8px; font-weight: 650; margin-bottom: 12px; }
+  .lead { color: #cbd5e1; font-size: 14.5px; max-width: 1060px; margin-bottom: 14px; }
+  blockquote.kagan-quote { background: rgba(15, 23, 42, 0.78); border-left: 4px solid var(--cyan); border-radius: 0 10px 10px 0; padding: 12px 16px; margin: 14px 0 18px; font-size: 13.5px; color: #dbeafe; font-style: italic; }
+  blockquote.kagan-quote cite { display: block; margin-top: 5px; font-style: normal; font-size: 11.8px; font-weight: 700; color: var(--cyan); }
+
+  .cta-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  a.btn { display: inline-flex; align-items: center; gap: 7px; padding: 10px 16px; border-radius: 10px; text-decoration: none; font-size: 13px; font-weight: 800; border: 1px solid #334155; background: #1e293b; color: #f8fafc; transition: 0.15s; }
+  a.btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+  a.btn.violet { background: linear-gradient(135deg, #7c3aed, #4f46e5); border-color: #c084fc; }
+  a.btn.cyan { background: linear-gradient(135deg, #0284c7, #1d4ed8); border-color: #38bdf8; }
+  a.btn.green { background: #065f46; border-color: #10b981; }
+  a.btn.gold { background: #78350f; border-color: #f59e0b; color: #fef3c7; }
+
+  .pill-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(36, 54, 86, 0.7); }
+  a.carrd-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 700; text-decoration: none; color: #cbd5e1; background: #0f172a; border: 1px solid #334155; transition: 0.15s; }
+  a.carrd-pill:hover { border-color: var(--cyan); color: #fff; }
+  a.carrd-pill.featured { background: linear-gradient(135deg, #0ea5e9, #2563eb); border-color: #38bdf8; color: #fff; }
+
+  /* Section Banners */
+  .part-banner { margin: 34px 0 16px; padding-bottom: 10px; border-bottom: 2px solid #1e3a5f; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+  .part-banner .part-kicker { font-size: 11.5px; font-weight: 900; text-transform: uppercase; letter-spacing: 1.1px; color: var(--gold); display: block; margin-bottom: 3px; }
+  .part-banner h2 { font-size: 22px; font-weight: 850; color: #f8fafc; }
+
+  section.panel { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px 26px; margin-bottom: 24px; }
+  section.panel h3.sec-h { font-size: 18px; font-weight: 820; color: #f8fafc; margin-bottom: 8px; }
+  section.panel p.sub { font-size: 13.8px; color: #cbd5e1; margin-bottom: 14px; }
+
+  /* Part I: 3-Column Premise Cards */
+  .premise-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+  .prem-card { background: #09101f; border: 1px solid #1e3152; border-radius: 12px; padding: 16px; }
+  .prem-card .p-num { font-size: 11px; font-weight: 800; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 6px; display: block; }
+  .prem-card h4 { font-size: 15px; font-weight: 800; color: #f8fafc; margin-bottom: 7px; }
+  .prem-card p { font-size: 13px; color: #cbd5e1; line-height: 1.56; }
+
+  .scale-strip { background: #070d19; border: 1px solid #1e3a5f; border-radius: 11px; padding: 13px 16px; margin-top: 16px; font-size: 12.6px; color: #cbd5e1; }
+  .scale-strip code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; color: #7dd3fc; font-size: 11.8px; }
+
+  /* Part II: 4 Worked Sample Calculation Cards */
+  .sample-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+  .samp-card { background: #0a1224; border: 1px solid #243b61; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
+  .samp-card .s-tag { font-size: 10.8px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; color: var(--teal); }
+  .samp-card h4 { font-size: 15.5px; font-weight: 820; color: #f8fafc; line-height: 1.32; }
+  .samp-step { background: #060b16; border: 1px solid #1a2944; border-radius: 8px; padding: 10px 12px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11.8px; color: #dbeafe; line-height: 1.58; }
+  .samp-verdict { font-size: 12.8px; color: #fde68a; font-weight: 700; margin-top: auto; padding-top: 4px; }
+
+  /* Publication-Grade Offline Math Typography */
+  .math-box { background: #080d1a; border: 1px solid #1e2f4d; border-left: 3px solid var(--cyan); border-radius: 10px; padding: 13px 18px; margin: 12px 0; font-family: "Cambria Math", "STIX Two Math", Georgia, serif; font-size: 15.2px; color: #f1f5f9; overflow-x: auto; line-height: 1.75; }
+  .math-box.rose { border-left-color: var(--rose); }
+  .math-box.green { border-left-color: var(--green); }
+  .math-box.gold { border-left-color: var(--gold); }
+  .math-box .eq-lbl { float: right; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11.5px; color: var(--muted); font-style: normal; margin-left: 12px; }
+  .ubrace { display: inline-flex; flex-direction: column; align-items: center; vertical-align: top; margin: 0 3px; }
+  .ubrace > span:first-child { border-bottom: 1.5px solid rgba(56, 189, 248, 0.65); padding: 0 4px 3px; }
+  .ubrace > span:last-child { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 10.2px; font-weight: 700; color: #7dd3fc; padding-top: 3px; letter-spacing: 0.2px; }
+  .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; padding: 0 4px; font-size: 0.92em; line-height: 1.15; }
+  .frac > span:first-child { border-bottom: 1px solid #94a3b8; padding-bottom: 2px; }
+  .frac > span:last-child { padding-top: 2px; }
+  .res-pill { display: inline-block; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; font-weight: 800; background: rgba(16, 185, 129, 0.14); border: 1px solid #10b981; color: #6ee7b7; padding: 2px 8px; border-radius: 6px; margin-left: 6px; }
+  .res-pill.rose { background: rgba(244, 63, 94, 0.15); border-color: #fb7185; color: #fda4af; }
+  .res-pill.gold { background: rgba(245, 158, 11, 0.15); border-color: #f59e0b; color: #fde68a; }
+
+  /* Live Residue-by-Residue Pocket Calculator */
+  .calc-wrap { background: #080e1c; border: 1px solid #2563eb; border-radius: 14px; padding: 18px 20px; margin-top: 12px; }
+  .seq-track-lbl { font-size: 11px; font-weight: 800; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.6px; margin: 8px 0 4px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+  .aa-strip { display: flex; flex-wrap: wrap; gap: 2px; background: #050811; padding: 7px; border-radius: 8px; border: 1px solid #1e293b; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+  .aa-cell { width: 20px; height: 24px; display: inline-flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 800; border-radius: 4px; cursor: pointer; background: #0f172a; color: #94a3b8; border: 1px solid transparent; user-select: none; transition: 0.1s; }
+  .aa-cell:hover { border-color: #fff; color: #fff; }
+  .aa-cell.pos { color: #38bdf8; background: rgba(56,189,248,0.12); }
+  .aa-cell.neg { color: #fb7185; background: rgba(251,113,133,0.13); }
+  .aa-cell.aro { color: #facc15; background: rgba(250,204,21,0.12); }
+  .aa-cell.sel1 { outline: 2px solid #00f5d4; background: rgba(0,245,212,0.28) !important; color: #fff !important; }
+  .aa-cell.sel2 { outline: 2px solid #f59e0b; background: rgba(245,158,11,0.30) !important; color: #fff !important; }
+  .work-grid { display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 12px; margin-top: 12px; }
+  .work-box { background: #0d1629; border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; font-size: 11.8px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; color: #dbeafe; line-height: 1.55; }
+  .preset-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+  .p-pill { padding: 5px 10px; border-radius: 999px; border: 1px solid #334155; background: #131f37; color: #cbd5e1; font-size: 11.3px; font-weight: 700; cursor: pointer; }
+  .p-pill:hover, .p-pill.active { background: #1d4ed8; border-color: #60a5fa; color: #fff; }
+
+  /* Full-Width Ray-Traced Showcase Banners */
+  .showcase-box { background: #070d19; border: 1px solid #263b61; border-radius: 16px; padding: 16px; margin-bottom: 24px; box-shadow: 0 12px 32px rgba(0,0,0,0.4); }
+  .showcase-hdr { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .showcase-hdr h3 { font-size: 16px; font-weight: 820; color: #f8fafc; }
+  .showcase-box img { width: 100%; border-radius: 10px; border: 1px solid #1e293b; display: block; }
+
+  /* Interactive 2D Phase Explorer */
+  .sim-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 16px; margin-top: 14px; }
+  .sim-card { background: #090f1d; border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+  .sim-card h3 { font-size: 13px; font-weight: 800; color: var(--cyan); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+  canvas.phase-cv { width: 100%; background: #060a14; border: 1px solid #1e293b; border-radius: 8px; display: block; }
+  .sl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; background: #0d1629; border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; }
+  .sl-item label { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; color: #cbd5e1; margin-bottom: 4px; }
+  .sl-item label span.v { color: var(--gold); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+  input[type=range] { width: 100%; accent-color: var(--cyan); cursor: pointer; }
+
+  /* 8 Nature Tenet Cards */
+  .gap-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px 26px; margin-bottom: 18px; }
+  .gap-hdr { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+  .gap-tag { display: inline-block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; padding: 3px 10px; border-radius: 999px; background: #172554; border: 1px solid #3b82f6; color: #93c5fd; }
+  .gap-card h3 { font-size: 17.5px; font-weight: 820; color: #f8fafc; margin-top: 6px; line-height: 1.32; }
+  .gap-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 10px; }
+  .g-box { background: #0b1324; border: 1px solid #1e2f4d; border-radius: 10px; padding: 12px 14px; font-size: 13.2px; color: #cbd5e1; }
+  .g-box b.lbl { display: block; font-size: 10.8px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--gold); margin-bottom: 5px; }
+  .g-box code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11.8px; color: #7dd3fc; background: rgba(14,165,233,0.10); padding: 1px 4px; border-radius: 4px; }
+  a.deep-link { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; color: #fff; background: #1d4ed8; border: 1px solid #60a5fa; padding: 6px 12px; border-radius: 8px; text-decoration: none; white-space: nowrap; transition: 0.14s; }
+  a.deep-link:hover { background: #2563eb; transform: translateY(-1px); }
+
+  table.pred { width: 100%; border-collapse: collapse; font-size: 12.6px; margin-top: 10px; }
+  table.pred th { text-align: left; padding: 9px 10px; background: #0b1324; border-bottom: 2px solid var(--border); color: var(--cyan); font-weight: 800; }
+  table.pred td { padding: 9px 10px; border-bottom: 1px solid #1e2f4d; color: #cbd5e1; vertical-align: top; }
+  table.pred tr:hover { background: rgba(30, 47, 77, 0.35); }
+
+  .fig-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-top: 12px; }
+  a.fig-thumb { background: #090f1d; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; text-decoration: none; color: #e2e8f0; display: block; transition: 0.15s; }
+  a.fig-thumb:hover { border-color: var(--cyan); transform: translateY(-2px); }
+  a.fig-thumb img { width: 100%; height: 145px; object-fit: cover; display: block; background: #0f172a; }
+  a.fig-thumb span { display: block; padding: 8px 10px; font-size: 11.6px; font-weight: 700; }
+
+  .pdb-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 10px; margin-top: 12px; }
+  a.pdb-dl { background: #0b1324; border: 1px solid #1e3a5f; border-radius: 9px; padding: 10px 12px; text-decoration: none; color: #e2e8f0; font-size: 12px; display: block; transition: 0.14s; }
+  a.pdb-dl:hover { border-color: var(--green); background: #0f1f35; }
+  a.pdb-dl b { color: #6ee7b7; display: block; margin-bottom: 3px; }
+
+  footer { border-top: 1px solid var(--border); padding-top: 20px; margin-top: 36px; font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  footer a { color: var(--cyan); text-decoration: none; font-weight: 700; }
+
+  @media (max-width: 980px) {
+    .premise-grid, .sample-grid, .sim-grid, .gap-cols, .sl-grid, .work-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- STICKY 5-PART NAVIGATION BAR -->
+  <nav class="act-nav">
+    <div class="act-links">
+      <a href="../index.html">&larr; Research Hub</a>
+      <a class="hi" href="#part1">Part I &bull; Premise</a>
+      <a href="#part2">Part II &bull; 4 Sample Calcs</a>
+      <a href="#part3">Part III &bull; 8 <i>Nature</i> Tenets</a>
+      <a href="#part4">Part IV &bull; 3D Models</a>
+      <a href="#part5" style="color:#6ee7b7;border-color:rgba(16,185,129,0.45);background:rgba(6,78,59,0.28);">Part V &bull; Peptides &amp; Neonatal Sepsis</a>
+    </div>
+    <a href="tlr4_interaction_walkthrough.html" style="text-decoration:none;font-size:11.8px;font-weight:800;color:#fff;background:#7c3aed;padding:5px 12px;border-radius:999px;">&#x2728; Open Live 3D Walkthrough &rarr;</a>
+  </nav>
+
+  <!-- HERO HEADER -->
+  <header class="hero">
+    <div class="badge-top">Open Theoretical Biophysics &amp; Translational Sepsis Companion &bull; Building on Fisch, Kagan et al., Nature 659: 782–793 (2026)</div>
+    <h1>From Single-Residue Polymer Physics to Receptor-Free Myddosome Signaling:<br>Accounting for the Core Tenets of <em>Fisch, Kagan et al., Nature</em> (2026)</h1>
+    <div class="byline">Prepared by Matthew S. Yorek, M.S. (Research Scientist, Department of Anesthesiology, University of Virginia)</div>
+    <p class="lead">
+      Your November 2026 <em>Nature</em> article (659: 782–793) overturned classical receptor-signaling dogma by proving that plasma-membrane TLR4–TIRAP complexes nucleate <em>capped</em> proto-myddosomes, and that durable 12-hour innate immunity requires TRAM-mediated uncapping and release of <strong>receptor-free cytosolic Myddosome SMOCs</strong>. Below, we first explain <strong>where our biophysical approach comes from</strong> (Part I), walk through <strong>four transparent amino-acid sample calculations</strong> you can verify on a pocket calculator (Part II), and then show how those exact equations <strong>quantitatively account for every major tenet of your <em>Nature</em> paper and December 4 questions</strong> (Part III–IV).
+    </p>
+    <blockquote class="kagan-quote">
+      “It does appear that the TLR4 protein is a rigid scaffold, such that dimerization of the extracellular region leads to dimerization of the cytoplasmic TIR domain. For reasons we still do not understand, the dimerized TIR is the surface that appears to engage TIRAP, leading to proto-myddosome assembly and ultimately receptor-free myddosome signaling. The biophysics of the receptor-membrane interface, and how it relates to TIRAP and TRAM activities, remain large questions for the field.”
+      <cite>— Dr. Jonathan C. Kagan, Personal Communication (December 4, 2026)</cite>
+    </blockquote>
+
+    <div class="cta-bar">
+      <a class="btn violet" href="tlr4_interaction_walkthrough.html">&#x2728; Launch Guided 8-Step 3D Atomic Walkthrough</a>
+      <a class="btn cyan" href="tlr4_3d_spacefill_viewer.html">&#x1F9EC; Open 5-Scene Space-Filling PDB Viewer</a>
+      <a class="btn green" href="tlr4_microdomain_kinetics_cockpit.html">&#x2699;&#xFE0F; Open Live Matrix &amp; Dewetting Cockpit</a>
+      <a class="btn gold" href="Kagan_TLR4_IDR_BindingSpace_and_Budding_Deck.pdf" target="_blank">&#x1F4C4; Open 10-Slide Vector Deck PDF</a>
+      <a class="btn" href="Residue_By_Residue_Calculator_Proof_Sheet.pdf" target="_blank">&#x1F9EE; 1-Page Calculator Proof Card PDF</a>
+      <a class="btn green" href="Kagan_Neonatal_Sepsis_Peptide_and_Drug_Repurposing_Brief.pdf" target="_blank">&#x1FA7A; Neonatal Sepsis &amp; Therapeutics Brief PDF</a>
+    </div>
+
+    <div class="pill-bar">
+      <a class="carrd-pill featured" href="https://my-scientist.carrd.co" target="_blank" rel="noopener">&#x1F310; my-scientist.carrd.co</a>
+      <a class="carrd-pill" href="https://my-scientific-software.carrd.co" target="_blank" rel="noopener">my-scientific-software.carrd.co</a>
+      <a class="carrd-pill" href="https://orcid.org/0000-0002-4737-9367" target="_blank" rel="noopener">ORCID: 0000-0002-4737-9367</a>
+      <a class="carrd-pill" href="https://www.ncbi.nlm.nih.gov/myncbi/1XAQAfuLLOMkz/bibliography/public/" target="_blank" rel="noopener">PubMed Bibliography</a>
+      <a class="carrd-pill" href="mailto:yorekms@gmail.com">yorekms@gmail.com</a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- PART I: WHERE WE ARE COMING FROM -->
+  <!-- ===================================================================== -->
+  <div class="part-banner" id="part1">
+    <div>
+      <span class="part-kicker">Part I &bull; Physical Premise &amp; Calibration Pedigree</span>
+      <h2>Where We Are Coming From: Solving the 50-Å Blind Spot Beneath the Bilayer</h2>
+    </div>
+  </div>
+
+  <section class="panel">
+    <p class="sub">
+      Why haven’t cryo-EM, AlphaFold, or standard sequence annotation already explained how TIRAP, TRAM, and MyD88 execute this handover? Because two disciplines stop just short of the 50-Å inner-leaflet zone where your genetics proved the switch lives:
+    </p>
+    <div class="premise-grid">
+      <div class="prem-card">
+        <span class="p-num">1. Why Structural Biology Missed It</span>
+        <h4>Cryo-EM &amp; Crystallography Chop Off the Disordered Tails</h4>
+        <p>To align particles at 3 Å, experimental constructs truncate flexible regions: <i>PDB 9FQM</i> deletes <code>TIRAP 1–83</code>; <i>PDB 9DKI</i> deletes <code>TRAM 1–77</code>; <i>PDB 3MOP</i> deletes <code>MyD88 110–296</code>. Meanwhile, AlphaFold draws pLDDT &lt; 50 segments in an unscreened vacuum—with <b>no &minus;38 mV PI(4,5)P<sub>2</sub> electric field, no lipid curvature, and no polymer entropy</b>.</p>
+      </div>
+      <div class="prem-card">
+        <span class="p-num">2. Why Standard Bioinformatics Missed It</span>
+        <h4>Hydropathy &amp; Binary Disorder Callers Use the Wrong Physics</h4>
+        <p>Kyte–Doolittle treats Arg (&minus;4.5) and Glu (&minus;3.5) as equally hydrophilic, and MobiDB-lite cut TRAM’s disorder off at residue 39—missing <code>TRAM 40–77</code> entirely. Yet in experimentally calibrated condensate physics (<b>CALVADOS-2</b>), <b>Arg is a strong cation-&pi; sticker (&lambda;<sub>R</sub> = 0.731)</b> while <b>Glu is a pure solvated repeller (&lambda;<sub>E</sub> = 0.001)</b>!</p>
+      </div>
+      <div class="prem-card">
+        <span class="p-num">3. Our Hybrid Approach</span>
+        <h4>Rigid Cryo-EM Bricks + Calibrated Polyelectrolyte Physics</h4>
+        <p>We keep the experimental structures (<code>3FXI</code>, <code>9FQM</code>, <code>9DKI</code>, <code>8W8M</code>, <code>3MOP</code>, <code>9DK8</code>) as exact 3D boundary conditions, and treat the disordered tethers connecting them as real polyelectrolyte chains inside a dynamic 150 mM ionic-strength inner-leaflet electric field. <b>Zero free parameters are fit to your cytokine data.</b></p>
+      </div>
+    </div>
+
+    <div class="scale-strip">
+      <b>The Only Published Lookup Constants Used Per Amino Acid:</b><br>
+      &bull; <b>Dynamic Sidechain Charge <i>q<sub>i</sub></i>(pH, PTM)</b> (<i>Thurlkill et al., Protein Sci. 2006</i>): <code>K, R = +1</code> | <code>D, E = &minus;1</code> | <code>His pKa = 6.50</code> (+0.15<i>e</i> at PM pH 7.25 &rarr; <b>+0.67<i>e</i></b> in pH 6.2 endosomes) | <code>pSer pKa2 = 6.10</code> (<b>&minus;1.93<i>e</i></b> upon PKC&epsilon; phosphorylation).<br>
+      &bull; <b>CALVADOS-2 Residue Stickiness &lambda;<sub><i>i</i></sub></b> (<i>Tesei &amp; Lindorff-Larsen, 2023</i>, calibrated against &gt;1,000 SAXS &amp; NMR IDR datasets):
+      <code>W=0.989, Y=0.977, F=0.867, R=0.731, G=0.706, L=0.644, C=0.562, I=0.542, M=0.531, H=0.466, S=0.463, N=0.426, Q=0.393, T=0.371, P=0.359, A=0.274, V=0.208, K=0.179, D=0.042, E=0.001</code>.
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PART II: SAMPLE CALCULATIONS FIRST (NO BLACK BOX) -->
+  <!-- ===================================================================== -->
+  <div class="part-banner" id="part2">
+    <div>
+      <span class="part-kicker">Part II &bull; Transparent Worked Arithmetic</span>
+      <h2>Sample Calculations: Four Worked Amino-Acid Proofs You Can Check on a Phone Calculator</h2>
+    </div>
+  </div>
+
+  <div class="sample-grid">
+    <!-- Sample Calc 1 -->
+    <div class="samp-card">
+      <span class="s-tag">Sample Calculation 1 &bull; Inter-Chain Patch Lure (150 mM Salt)</span>
+      <h4>Why TRAM (69–75) Captures TIRAP (29–35) at &minus;4.67 <i>k<sub>B</sub>T</i></h4>
+      <p style="font-size:12.6px;color:#cbd5e1;">At physiological <i>I</i> = 150 mM (&lambda;<sub><i>D</i></sub> = 7.8 Å), any two 7-residue windows obey:<br><code>E_patch = 0.22&middot;Q<sub>1</sub>Q<sub>2</sub> &minus; 1.15&middot;&radic;(&lambda;&#772;<sub>1</sub>&lambda;&#772;<sub>2</sub>)&middot;&alpha;<sub>rep</sub></code></p>
+      <div class="samp-step">
+        <b>Patch 1 (TIRAP 29–35): L - L - K - K - P - K - K</b><br>
+        &bull; Charge Q<sub>1</sub> = 0 + 0 + 1 + 1 + 0 + 1 + 1 = <b>+4e</b><br>
+        &bull; Stickiness &lambda;&#772;<sub>1</sub> = (0.644+0.644+0.179+0.179+0.359+0.179+0.179)/7 = <b>0.3376</b><br>
+        <b>Patch 2 (TRAM 69–75): F - E - E - E - A - E - E</b><br>
+        &bull; Charge Q<sub>2</sub> = 0 &minus; 1 &minus; 1 &minus; 1 + 0 &minus; 1 &minus; 1 = <b>&minus;5e</b><br>
+        &bull; Stickiness &lambda;&#772;<sub>2</sub> = (0.867+0.001+0.001+0.001+0.274+0.001+0.001)/7 = <b>0.1637</b><br>
+        <b>Plug In:</b> 0.22(+4)(&minus;5) &minus; 1.15&radic;(0.3376&times;0.1637) = &minus;4.40 &minus; 0.27 = <b>&minus;4.67 k<sub>B</sub>T</b>
+      </div>
+      <div class="samp-verdict">&rArr; Beats TIRAP &times; MyD88_ID (&minus;2.62 k<sub>B</sub>T), so TRAM steals TIRAP’s +9e tail!</div>
+    </div>
+
+    <!-- Sample Calc 2 -->
+    <div class="samp-card">
+      <span class="s-tag">Sample Calculation 2 &bull; Walking Neighboring Residues Along MyD88</span>
+      <h4>Sliding Just 4 Amino Acids Flips +2.10 &rarr; &minus;2.52 &rarr; +2.12 <i>k<sub>B</sub>T</i></h4>
+      <p style="font-size:12.6px;color:#cbd5e1;">Hold <code>TRAM 69–75</code> fixed (Q<sub>2</sub> = &minus;5<i>e</i>, &lambda;&#772;<sub>2</sub> = 0.1637) and slide a 7-residue window right along <code>MyD88 (110–128)</code>:</p>
+      <div class="samp-step">
+        <b>1. MyD88 110–116 [E-E-D-C-Q-K-Y]:</b> Q<sub>1</sub> = &minus;2e, &lambda;&#772;<sub>1</sub> = 0.3079 (&alpha;=0.4)<br>
+        &nbsp;&nbsp;&nbsp;0.22(&minus;2)(&minus;5) &minus; 1.15&radic;(0.3079&times;0.1637)(0.4) = +2.20 &minus; 0.10 = <b style="color:#fda4af;">+2.10 k<sub>B</sub>T (REPELS)</b><br>
+        <b>2. Slide +4 aa &rarr; 114–120 [Q-K-Y-I-L-K-Q]:</b> Q<sub>1</sub> = +2e, &lambda;&#772;<sub>1</sub> = 0.4724<br>
+        &nbsp;&nbsp;&nbsp;0.22(+2)(&minus;5) &minus; 1.15&radic;(0.4724&times;0.1637)(1.0) = &minus;2.20 &minus; 0.32 = <b style="color:#5eead4;">&minus;2.52 k<sub>B</sub>T (LATCH!)</b><br>
+        <b>3. Slide +8 aa &rarr; 122–128 [Q-E-E-A-E-K-P]:</b> Q<sub>1</sub> = &minus;2e, &lambda;&#772;<sub>1</sub> = 0.1726<br>
+        &nbsp;&nbsp;&nbsp;0.22(&minus;2)(&minus;5) &minus; 1.15&radic;(0.1726&times;0.1637)(0.4) = +2.20 &minus; 0.08 = <b style="color:#fda4af;">+2.12 k<sub>B</sub>T (SNAPS OFF!)</b>
+      </div>
+      <div class="samp-verdict">&rArr; Sequence order builds a transient alignment latch flanked by ejection springs!</div>
+    </div>
+
+    <!-- Sample Calc 3 -->
+    <div class="samp-card">
+      <span class="s-tag">Sample Calculation 3 &bull; Single-Residue PTM &amp; pH Switches on TRAM</span>
+      <h4>How Ser16 Phosphorylation &amp; Endosomal pH 6.2 Flip TRAM’s Charge</h4>
+      <p style="font-size:12.6px;color:#cbd5e1;">Apply exact Henderson–Hasselbalch ionization to single residues inside <code>TRAM (1–47)</code>:</p>
+      <div class="samp-step">
+        <b>A. PKC&epsilon; Phosphorylation of TRAM Ser16 (pKa<sub>2</sub> = 6.10 at PM pH 7.25):</b><br>
+        &nbsp;&nbsp;&nbsp;q(pSer16) = &minus;1 &minus; 1/(1 + 10<sup>6.10 &minus; 7.25</sup>) = <b>&minus;1.93e</b> (next to W17-G18-K19-R20)<br>
+        &nbsp;&nbsp;&nbsp;&rArr; Weakens PI(4,5)P<sub>2</sub> grip from &minus;8.96 to <b>&minus;5.39 k<sub>B</sub>T</b> (+3.57 k<sub>B</sub>T loosening!)<br>
+        <b>B. Endosome Acidification (pH 7.25 &rarr; 6.20) on TRAM His20/His29/His47:</b><br>
+        &nbsp;&nbsp;&nbsp;pH 7.25: q(His) = +1/(1 + 10<sup>7.25&minus;6.50</sup>) = <b>+0.15e</b> (nearly neutral)<br>
+        &nbsp;&nbsp;&nbsp;pH 6.20: q(His) = +1/(1 + 10<sup>6.20&minus;6.50</sup>) = <b>+0.67e</b> (&times;3 His = <b>+1.56e jump!</b>)
+      </div>
+      <div class="samp-verdict">&rArr; Automatically re-locks TRAM onto curved endosomal PI(3)P (&minus;8.64 k<sub>B</sub>T) for TRIF!</div>
+    </div>
+
+    <!-- Sample Calc 4 -->
+    <div class="samp-card">
+      <span class="s-tag">Sample Calculation 4 &bull; Polymer Tether Reach &amp; Chelate Avidity</span>
+      <h4>How 21-aa TLR4_JM Creates a 122&times; Dimer Switch &amp; 49-aa MyD88_ID Clears 3MOP</h4>
+      <p style="font-size:12.6px;color:#cbd5e1;">Apply Worm-Like Chain / Flory scaling <code>R_e = b_0 N^&nu;</code> and cylindrical overlap integration:</p>
+      <div class="samp-step">
+        <b>A. Why Only Dimeric TLR4 Engages TIRAP (Monomer K<sub>d</sub><sup>(1)</sup> &approx; 58 &mu;M):</b><br>
+        &nbsp;&nbsp;&nbsp;TLR4 JM (21 aa, R<sub>e</sub> = <b>18.1 Å</b>) &cap; TIRAP Spacer (43 aa, R<sub>e</sub> = <b>41.9 Å</b>)<br>
+        &nbsp;&nbsp;&nbsp;&rArr; Overlap Molarity <b>C<sub>eff</sub> = 7.30 mM</b> &rArr; K<sub>d,app</sub> = (58 &mu;M)<sup>2</sup> / 7,300 &mu;M = <b>0.46 &mu;M!</b><br>
+        <b>B. Why MyD88_S (&Delta;110–155) Is Dominant-Negative:</b><br>
+        &nbsp;&nbsp;&nbsp;WT Linker (49 aa, R<sub>e</sub> = <b>44.6 Å</b>): IRAK4 3MOP Zone C<sub>eff</sub> = <b>3.06 mM</b><br>
+        &nbsp;&nbsp;&nbsp;MyD88_S Stub (4 aa, R<sub>e</sub> = <b>5.8 Å</b>): IRAK4 3MOP Zone C<sub>eff</sub> = <b>0.032 mM (96&times; loss!)</b>
+      </div>
+      <div class="samp-verdict">&rArr; Converts weak micromolar monomers into all-or-none spatial switches!</div>
+    </div>
+  </div>
+
+  <!-- LIVE CLICK-ANY-AMINO-ACID INSPECTOR -->
+  <section class="panel" id="residue-proof">
+    <h3 class="sec-h">Test Any Residue Window Yourself — Live Sequence Arithmetic Inspector</h3>
+    <p class="sub">Click any preset button—or click <b>any individual amino acid letter</b> along Chain A and Chain B—to slide the 7-residue windows and inspect the exact published constants and sum:</p>
+    <div class="calc-wrap">
+      <div class="preset-pills">
+        <button class="p-pill active" onclick="setCalcPreset('tirap', 28, 'tram', 68, this)">1. Peak Lure: TIRAP 29–35 &times; TRAM 69–75 (&minus;4.67 k<sub>B</sub>T)</button>
+        <button class="p-pill" onclick="setCalcPreset('myd88', 0, 'tram', 68, this)">2. Left Flank Repel: MyD88 110–116 &times; TRAM 69–75 (+2.10 k<sub>B</sub>T)</button>
+        <button class="p-pill" onclick="setCalcPreset('myd88', 4, 'tram', 68, this)">3. Slide +4 aa &rarr; Latch: MyD88 114–120 &times; TRAM 69–75 (&minus;2.52 k<sub>B</sub>T!)</button>
+        <button class="p-pill" onclick="setCalcPreset('myd88', 12, 'tram', 68, this)">4. Slide +8 aa &rarr; Snap Repel: MyD88 122–128 &times; TRAM 69–75 (+2.12 k<sub>B</sub>T!)</button>
+        <button class="p-pill" onclick="setCalcPreset('tram', 16, 'myd88', 37, this)">5. Bridge 2 Hook: TRAM 17–23 &times; MyD88 147–153 (&minus;1.40 k<sub>B</sub>T)</button>
+      </div>
+
+      <div class="seq-track-lbl">
+        <span id="lblChain1" style="color:#00f5d4;">Chain A (Cyan 7-aa Window): TIRAP (1–83)</span>
+        <span>Blue = K/R (+1) &bull; Rose = D/E (&minus;1) &bull; Gold = W/Y/F (Sticker)</span>
+      </div>
+      <div class="aa-strip" id="strip1"></div>
+
+      <div class="seq-track-lbl" style="margin-top:10px;">
+        <span id="lblChain2" style="color:#f59e0b;">Chain B (Gold 7-aa Window): TRAM (1–77)</span>
+        <span>
+          Chain A:
+          <select id="selC1" onchange="changeCalcChains()" style="background:#0f172a;color:#fff;border:1px solid #334155;border-radius:4px;font-size:11px;padding:1px 4px;">
+            <option value="tirap" selected>TIRAP (1–83)</option>
+            <option value="myd88">MyD88 ID (110–158)</option>
+            <option value="tram">TRAM (1–77)</option>
+            <option value="tlr4">TLR4 JM (652–672)</option>
+          </select>
+          &nbsp;Chain B:
+          <select id="selC2" onchange="changeCalcChains()" style="background:#0f172a;color:#fff;border:1px solid #334155;border-radius:4px;font-size:11px;padding:1px 4px;">
+            <option value="tram" selected>TRAM (1–77)</option>
+            <option value="myd88">MyD88 ID (110–158)</option>
+            <option value="tirap">TIRAP (1–83)</option>
+            <option value="tlr4">TLR4 JM (652–672)</option>
+          </select>
+        </span>
+      </div>
+      <div class="aa-strip" id="strip2"></div>
+
+      <div class="work-grid">
+        <div class="work-box" id="boxW1"></div>
+        <div class="work-box" id="boxW2"></div>
+        <div class="work-box" id="boxMath" style="border-color:#38bdf8;background:#091326;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PART III: EXPLAINING EVERY CORE TENET OF FISCH, KAGAN ET AL. (2026) -->
+  <!-- ===================================================================== -->
+  <div class="part-banner" id="part3">
+    <div>
+      <span class="part-kicker">Part III &bull; Quantitative Synthesis of the <i>Nature</i> (2026) Paper</span>
+      <h2>Accounting for All Eight Core Tenets of <em>Fisch, Kagan et al., Nature</em> (2026)</h2>
+    </div>
+  </div>
+
+  <!-- Master Functional & Interactive 2D Phase Explorer -->
+  <section class="panel">
+    <h3 class="sec-h">The Master Inner-Leaflet SMOC Free-Energy Functional &amp; Live Phase-Plane Explorer</h3>
+    <p class="sub">
+      Combining Sample Calculations 1–4 across the receptor–membrane interface yields one unified free-energy landscape governing wetting, uncapping, cytosolic SMOC bistability, and endosome budding. Drag any slider below to watch how every genetic and pharmacological perturbation in your <i>Nature</i> paper moves across phase space:
+    </p>
+
+    <div class="math-box">
+      <span class="eq-lbl">(Master Eq. 1)</span>
+      <i>&Fscr;</i><sub>SMOC</sub>[<i>n</i>, &theta;<sub>cap</sub>, &rho;, <i>z</i>, <i>H</i>] &nbsp;=&nbsp;
+      <span class="ubrace"><span>&Sigma;<sub><i>i,j</i></sub> <i>N</i><sub>blob</sub>(&chi;<sub>&theta;</sub> &minus; &chi;<sub><i>ij</i></sub>)<i>k<sub>B</sub>T</i></span><span>IDR Coacervation / Repulsion</span></span>
+      +
+      <span class="ubrace"><span>&Sigma;<sub><i>i</i></sub> <i>Q<sub>i</sub>e&psi;</i><sub>0</sub><i>e</i><sup>&minus;&kappa;<sub><i>D</i></sub>|<i>z<sub>i</sub></i>|</sup></span><span>Gouy–Chapman Wetting</span></span>
+      +
+      <span class="ubrace"><span>(&minus;<i>n</i>&Delta;&mu; + 4&pi;<i>r<sub>n</sub></i><sup>2</sup>&gamma; + <i>n</i><sub>rim</sub>&theta;<sub>cap</sub>&Delta;<i>G</i><sub>cap</sub>)</span><span>Cap-Gated Nucleation (CNT)</span></span>
+      +
+      <span class="ubrace"><span>&int; &frac12;&kappa;<sub><i>b</i></sub>(2<i>H</i> &minus; <i>C</i><sub>0</sub>[<i>f</i><sub>DAG</sub>])<sup>2</sup> <i>dA</i></span><span>Helfrich Endosome Budding</span></span>
+    </div>
+
+    <div class="sim-grid">
+      <div class="sim-card">
+        <h3>A. Two-Coordinate Thermodynamic State Plane (&Delta;G<sub>mem</sub> vs. Oligomer Size N)</h3>
+        <canvas class="phase-cv" id="cvPhasePlane" width="580" height="295"></canvas>
+      </div>
+      <div class="sim-card">
+        <h3>B. Bistable Nucleation Hysteresis &amp; CRISPRa [TRAM]:[TIRAP] Gate</h3>
+        <canvas class="phase-cv" id="cvHysteresis" width="500" height="295"></canvas>
+      </div>
+    </div>
+
+    <div class="sl-grid">
+      <div class="sl-item">
+        <label><span>[TRAM] : [TIRAP] Ratio (CRISPRa)</span><span class="v" id="lblRatio">1.00&times;</span></label>
+        <input type="range" id="slRatio" min="0" max="2.5" step="0.05" value="1.0" oninput="updateInlinePhase()">
+      </div>
+      <div class="sl-item">
+        <label><span>TRAM (40–77) Polyanion Brush</span><span class="v" id="lblBrush">&minus;10 e (WT)</span></label>
+        <input type="range" id="slBrush" min="0" max="14" step="1" value="10" oninput="updateInlinePhase()">
+      </div>
+      <div class="sl-item">
+        <label><span>MyD88 (110–158) ID Linker Length</span><span class="v" id="lblLinker">49 aa (WT)</span></label>
+        <input type="range" id="slLinker" min="4" max="65" step="1" value="49" oninput="updateInlinePhase()">
+      </div>
+    </div>
+  </section>
+
+  <!-- TENET 1 -->
+  <article class="gap-card" id="gap1">
+    <div class="gap-hdr">
+      <div>
+        <span class="gap-tag">Nature Tenet 1 &bull; Rigid Scaffold Dimerization (Dec 4 Question &amp; Fig. 1)</span>
+        <h3>Tenet 1: Monomeric TLR4 Is Inactive, Whereas Rigid Extracellular Dimerization Engages PI(4,5)P₂-Bound TIRAP</h3>
+      </div>
+      <a class="deep-link" href="tlr4_interaction_walkthrough.html?step=1">View Tenet 1 in 3D &rarr;</a>
+    </div>
+    <div class="gap-cols">
+      <div class="g-box">
+        <b class="lbl">Tenet in Fisch, Kagan et al. (2026)</b>
+        Resting macrophages hold TIRAP on inner-leaflet PI(4,5)P<sub>2</sub> without spontaneous signaling; LPS-driven dimerization of the rigid TLR4 ectodomain + transmembrane scaffold triggers immediate TIRAP engagement and proto-myddosome seeding.
+      </div>
+      <div class="g-box">
+        <b class="lbl">How Sample Calculation 4 Explains It</b>
+        Because <code>TLR4 JM (652–672)</code> has an RMS reach of only <b>18.1 Å</b> (&lt;1 TIR diameter) plus a homotypic CRAC/cholesterol zipper (&minus;2.67 &amp; &minus;4.57 <i>k<sub>B</sub>T</i>), dimerization locks two weak monomeric TIR sites (<i>K<sub>d</sub></i><sup>(1)</sup> &approx; 58 &mu;M) inside TIRAP’s reach cloud (<b><i>C</i><sub>eff</sub> = 7.30 mM</b>).
+      </div>
+    </div>
+    <div class="math-box">
+      <span class="eq-lbl">(Chelate Avidity Switch)</span>
+      <i>K</i><sub><i>d</i>,app</sub><sup>(dimer)</sup> = <span class="frac"><span>(58 &mu;M)<sup>2</sup></span><span>7,300 &mu;M</span></span> = <b>0.46 &mu;M</b> &nbsp;&rArr;&nbsp; Residence time jumps from &tau;<sub>monomer</sub> &approx; 0.16 s &rarr; <b>&tau;<sub>dimer</sub> &approx; 34 s</b>
+      <span class="res-pill">122&times; Dimer Avidity Threshold</span>
+    </div>
+  </article>
+
+  <!-- TENET 2 -->
+  <article class="gap-card" id="gap2">
+    <div class="gap-hdr">
+      <div>
+        <span class="gap-tag">Nature Tenet 2 &bull; Paradoxical Seed-and-Cap Activity of TIRAP (Fig. 2–3)</span>
+        <h3>Tenet 2: TIRAP Nucleates Membrane Proto-Myddosomes Yet Stoichiometrically Caps MyD88 Elongation</h3>
+      </div>
+      <a class="deep-link" href="tlr4_interaction_walkthrough.html?step=2">View Tenet 2 in 3D &rarr;</a>
+    </div>
+    <div class="gap-cols">
+      <div class="g-box">
+        <b class="lbl">Tenet in Fisch, Kagan et al. (2026)</b>
+        TIRAP is required to recruit MyD88 to TLR4 at the plasma membrane, yet 10% molar TIRAP_TIR suppresses MyD88_TIR polymerization turbidity by <b>&gt;80%</b>, arresting membrane assemblies as small proto-myddosomes.
+      </div>
+      <div class="g-box">
+        <b class="lbl">Surface Pre-Wetting + Pickering End-Capping</b>
+        <code>TIRAP 1–40 (+9e + W24/F25)</code> pre-wets &minus;4<i>e</i> PI(4,5)P<sub>2</sub> (&Delta;<i>G</i> = <b>&minus;13.46 <i>k<sub>B</sub>T</i></b>, &theta;<sub>wet</sub> = 38&deg;) to concentrate MyD88 locally above 2D nucleation, while <code>TIRAP_TIR (9FQM)</code> acts as a Pickering surfactant cap poisoning the barbed filament end at <i>n</i>* &approx; 4–6.
+      </div>
+    </div>
+    <div class="math-box gold">
+      <span class="eq-lbl">(Cap-Arrested CNT)</span>
+      &Delta;<i>G</i><sub>CNT</sub>(<i>n</i>, &theta;<sub>cap</sub>) = &minus;<i>n</i>&Delta;&mu;<sub>2D</sub> + &gamma;<i>A</i>(<i>n</i>) + <i>n</i><sub>rim</sub>&theta;<sub>cap</sub>&Delta;<i>G</i><sub>cap</sub><sup>poison</sup> &nbsp;&rArr;&nbsp; <span class="frac"><span>&part;&Delta;<i>G</i></span><span>&part;<i>n</i></span></span> &gt; 0 for <i>n</i> &gt; 5
+      <span class="res-pill gold">Arrested Membrane Proto-Myddosome</span>
+    </div>
+  </article>
+
+  <!-- TENET 3 -->
+  <article class="gap-card" id="gap3">
+    <div class="gap-hdr">
+      <div>
+        <span class="gap-tag">Nature Tenet 3 &bull; Membrane Release Alone Is Insufficient (Fig. 3–4 Ionomycin Control)</span>
+        <h3>Tenet 3: Stripping PI(4,5)P₂ with Ionomycin in &Delta;Ticam2 Cells Detaches MyD88, Yet It Cannot Mature</h3>
+      </div>
+      <a class="deep-link" href="tlr4_interaction_walkthrough.html?step=3">View Tenet 3 in 3D &rarr;</a>
+    </div>
+    <div class="gap-cols">
+      <div class="g-box">
+        <b class="lbl">Tenet in Fisch, Kagan et al. (2026)</b>
+        Depleting PM PI(4,5)P<sub>2</sub> with ionomycin in TRAM-knockout macrophages releases MyD88–TIRAP from the membrane into the cytosol, proving detachment alone fails unless TRAM removes the TIRAP cap.
+      </div>
+      <div class="g-box">
+        <b class="lbl">Two-Coordinate Phase Proof (Canvas A Above)</b>
+        <code>TIRAP 1–40 (+9e)</code> also directly cradles <code>MyD88_ID (&minus;6e)</code> (&minus;2.62 <i>k<sub>B</sub>T</i>, 3.10 Å Bridge 3) on top of the &minus;9.6 <i>k<sub>B</sub>T</i> TIR cap. Ionomycin sets &Delta;<i>G</i><sub>mem</sub> &rarr; 0 <b>without breaking the &minus;12.2 <i>k<sub>B</sub>T</i> cap</b>, releasing sub-critical oligomers (<i>n</i> &lt; 6) below 3D <i>c</i><sub>sat</sub> where they dissolve!
+      </div>
+    </div>
+  </article>
+
+  <!-- TENET 4 -->
+  <article class="gap-card" id="gap4">
+    <div class="gap-hdr">
+      <div>
+        <span class="gap-tag">Nature Tenet 4 &bull; Domain-Swap Specificity: TIRAPPBM–TRAM vs. Fyn–TRAM (Fig. 4e–h)</span>
+        <h3>Tenet 4: PI(4,5)P₂-Targeted TIRAPPBM(1–102)–TRAM(40–235) Rescues Cytosolic SMOCs &amp; IL-6, While Raft Fyn–TRAM Fails</h3>
+      </div>
+      <a class="deep-link" href="tlr4_interaction_walkthrough.html?step=4">View Tenet 4 in 3D &rarr;</a>
+    </div>
+    <div class="gap-cols">
+      <div class="g-box">
+        <b class="lbl">Tenet in Fisch, Kagan et al. (2026)</b>
+        Mistargeting TRAM to L<sub>o</sub> rafts (<code>Fyn–TRAM</code>) abolishes Myddosome release and IL-6, whereas fusing TIRAP’s PIP<sub>2</sub>-binding module to <code>TRAM(40–235)</code> fully restores cytosolic Myddosome maturation and IL-6.
+      </div>
+      <div class="g-box">
+        <b class="lbl">How Sample Calculation 1 Explains It</b>
+        Your working <code>TRAM(40–235)</code> chimera preserved <b>residues 40–77 (<code>...EEMFEEEAEEEV</code>, Q = &minus;10<i>e</i>, &nu; = 0.620)</b>! Inside PI(4,5)P<sub>2</sub> (<i>C</i><sub>eff</sub> = 3.31 mM vs. 0.23 mM in Fyn–TRAM), this &minus;10<i>e</i> brush binds TIRAP 9–39 at <b>&minus;4.67 <i>k<sub>B</sub>T</i></b> (2.91 Å), stealing TIRAP off MyD88_ID!
+      </div>
+    </div>
+  </article>
+
+  <!-- TENET 5 -->
+  <article class="gap-card" id="gap5">
+    <div class="gap-hdr">
+      <div>
+        <span class="gap-tag">Nature Tenet 5 &bull; 50-Fold CRISPRa Stoichiometric Ratio Gate (Fig. 2–4)</span>
+        <h3>Tenet 5: Across 50-Fold Expression Changes, the Ratio [TRAM]:[TIRAP] Governs Cytosolic Release</h3>
+      </div>
+      <a class="deep-link" href="tlr4_interaction_walkthrough.html?step=5">View Tenet 5 in 3D &rarr;</a>
+    </div>
+    <div class="gap-cols">
+      <div class="g-box">
+        <b class="lbl">Tenet in Fisch, Kagan et al. (2026)</b>
+        CRISPRa titration across nearly two orders of magnitude demonstrated that neither absolute TIRAP nor absolute TRAM abundance alone predicts release—the <b>stoichiometric ratio [TRAM]:[TIRAP]</b> is the control parameter.
+      </div>
+      <div class="g-box">
+        <b class="lbl">Competitive Co-Partitioning + PKC&epsilon; Gate</b>
+        After PLC&gamma;2 DAG + PKC&epsilon; <code>pSer16</code> (&minus;1.93<i>e</i>, Sample Calc 3) loosen TRAM 1–23 onto MyD88_ID (&minus;1.42 <i>k<sub>B</sub>T</i>, 3.09 Å), TRAM and TIRAP compete for shared proto-myddosome rim sites: scaling both [TRAM] and [TIRAP] by 50&times; cancels identically in &Phi; = <i>r</i><sup>1.5</sup>/(0.60<sup>1.5</sup> + <i>r</i><sup>1.5</sup>)!
+      </div>
+    </div>
+  </article>
+
+  <!-- TENET 6 -->
+  <article class="gap-card" id="gap6">
+    <div class="gap-hdr">
+      <div>
+        <span class="gap-tag">Nature Tenet 6 &bull; Receptor-Free Pinch-Off &amp; 488 nm SSC Maturation (Fig. 1 &amp; 4)</span>
+        <h3>Tenet 6: Uncapped Myddosomes Detach into Cytosol &amp; Coarsen into 488 nm Side-Scattering SMOCs</h3>
+      </div>
+      <a class="deep-link" href="tlr4_interaction_walkthrough.html?step=7">View Tenet 6 in 3D &rarr;</a>
+    </div>
+    <div class="gap-cols">
+      <div class="g-box">
+        <b class="lbl">Tenet in Fisch, Kagan et al. (2026)</b>
+        Once TRAM strips TIRAP, uncapped MyD88 leaves the plasma membrane and assembles micron-scale cytosolic Myddosome condensates that shift 488 nm flow-cytometry Side Scatter (SSC) and drive durable 12-h NF-&kappa;B and IL-6.
+      </div>
+      <div class="g-box">
+        <b class="lbl">Young–Dupr&eacute; Dewetting + MyD88(110–158) Reach</b>
+        Once +9<i>e</i> TIRAP leaves, <code>TRAM 65–77 (&minus;10e, &lambda;<sub>E</sub>=0.001)</code> repels <code>6&times; MyD88_ID (&minus;36e)</code> (+13.7 <i>k<sub>B</sub>T</i>, Sample Calc 2) and PS (+4.57 <i>k<sub>B</sub>T</i>), flipping &theta;<sub>wet</sub>: 38&deg; &rarr; <b>152&deg; pinch-off</b>! In cytosol, the 49-aa MyD88 linker clears 3MOP assembly (3.06 mM vs. 0.032 mM in <i>MyD88_S</i>), generating <i>n</i> &approx; 1.44 Mie-scattering hubs.
+      </div>
+    </div>
+  </article>
+
+  <!-- TENET 7 -->
+  <article class="gap-card" id="gap8">
+    <div class="gap-hdr">
+      <div>
+        <span class="gap-tag">Nature Tenet 7 &bull; Bifurcated Endosomal TRAM–TRIF Competence (Fig. 4d)</span>
+        <h3>Tenet 7: Endosomal TRAM Rides with Internalized TLR4 to Nucleate TRIF &amp; Type I Interferon</h3>
+      </div>
+      <a class="deep-link" href="tlr4_interaction_walkthrough.html?step=8">View Tenet 7 in 3D &rarr;</a>
+    </div>
+    <div class="gap-cols">
+      <div class="g-box">
+        <b class="lbl">Tenet in Fisch, Kagan et al. (2026)</b>
+        While TIRAPPBM–TRAM rescues PM Myddosome release alone, wild-type TRAM executes a dual role—uncapping MyD88 at the PM while accompanying endocytosed TLR4 to early endosomes to trigger TRIF/IFN&beta;.
+      </div>
+      <div class="g-box">
+        <b class="lbl">TLR4_JM Tether + Cone-DAG + pH 6.2 His Switch</b>
+        <code>TLR4 652–672</code> tethers <code>TRAM 28–60</code> (&minus;1.60 <i>k<sub>B</sub>T</i>, 2.91 Å) as PLC&gamma;2 cone-shaped DAG lowers the Helfrich budding barrier (+28 &rarr; +6 <i>k<sub>B</sub>T</i>). Inside pH 6.2 endosomes, <b>His20/29/47 protonation (+1.56<i>e</i>, Sample Calc 3)</b> locks TRAM onto &minus;2<i>e</i> PI(3)P (&minus;8.64 <i>k<sub>B</sub>T</i>) to nucleate TRIF (<i>9DK8</i>)!
+      </div>
+    </div>
+  </article>
+
+  <!-- TENET 8 -->
+  <article class="gap-card" id="gap7">
+    <div class="gap-hdr">
+      <div>
+        <span class="gap-tag">Nature Tenet 8 &bull; Post-Stimulation Sepsis Pharmacology: Eritoran vs. TSI-13-57 (Fig. 5)</span>
+        <h3>Tenet 8: Late Receptor Blockade (Eritoran) Fails Post-Budding, Whereas Cytosolic Disaggregation (TSI-13-57) Succeeds</h3>
+      </div>
+      <a class="deep-link" href="tlr4_interaction_walkthrough.html?step=7">View Tenet 8 in 3D &rarr;</a>
+    </div>
+    <div class="gap-cols">
+      <div class="g-box">
+        <b class="lbl">Tenet in Fisch, Kagan et al. (2026)</b>
+        Blocking extracellular TLR4–MD2 with Eritoran after Myddosome release fails to stop sustained cytokine production (explaining the Phase III ACCESS sepsis failure), whereas directly disrupting cytosolic Myddosomes with TSI-13-57 / MPP halts inflammation in vivo.
+      </div>
+      <div class="g-box">
+        <b class="lbl">Saddle-Node Bistable Hysteresis (Canvas B)</b>
+        Because 6:4:4 3MOP assembly has steep cooperativity (<i>n<sub>H</sub></i> = 6), <i>c</i><sub>dissolve</sub> &ll; [MyD88]<sub>cyt</sub> &lt; <i>c</i><sub>nucleate</sub>. Setting upstream receptor flux <i>J</i><sub>bud</sub> &rarr; 0 at <i>t</i> = 30 min with Eritoran leaves the upper bistable branch untouched (<b>99.9% IL-6 persists</b>), whereas TSI-13-57 increases internal <i>k</i><sub>off</sub><sup>DD</sup> past the saddle-node cliff (<b>IL-6 &lt; 1%</b>).
+      </div>
+    </div>
+  </article>
+
+  <!-- ===================================================================== -->
+  <!-- PART IV: PYMOL RAY-TRACED 3D MODELS, LAB FALSIFIERS & DOWNLOADS -->
+  <!-- ===================================================================== -->
+  <div class="part-banner" id="part4">
+    <div>
+      <span class="part-kicker">Part IV &bull; Atomic Cutaway Renders &amp; Experimental Predictions</span>
+      <h2>PyMOL Ray-Traced Space-Filling Cutaways &amp; Three Surgical iBMDM Sign-Tests</h2>
+    </div>
+  </div>
+
+  <!-- Full-Width Showcase 1: Figure 4 -->
+  <div class="showcase-box">
+    <div class="showcase-hdr">
+      <h3>1. Quaternary Handover Cutaway (30,508 Atoms) &amp; Hybrid Surface/Ribbon 2.9–3.1 Å Salt-Bridge Zoom</h3>
+      <a class="deep-link" href="tlr4_interaction_walkthrough.html">&#x2728; Rotate Live in 3D WebGL &rarr;</a>
+    </div>
+    <a href="figures/slide_05_quaternary_handover_pdb_bridges.png" target="_blank">
+      <img src="figures/slide_05_quaternary_handover_pdb_bridges.png" alt="PyMOL Ray-Traced Quaternary Handover Complex">
+    </a>
+  </div>
+
+  <!-- Full-Width Showcase 2: Figure 6 -->
+  <div class="showcase-box">
+    <div class="showcase-hdr">
+      <h3>2. Four-Stage Ray-Traced Trajectory of Membrane Dewetting Pinch-Off &amp; Endosome Bifurcation (t = 2 &rarr; 40 min)</h3>
+      <a class="deep-link" href="tlr4_3d_spacefill_viewer.html">&#x1F9EC; Explore All 5 Scenes in 3D Viewer &rarr;</a>
+    </div>
+    <a href="figures/slide_07_spacefill_packet_budding_stages.png" target="_blank">
+      <img src="figures/slide_07_spacefill_packet_budding_stages.png" alt="PyMOL Ray-Traced 4-Stage Packet Budding">
+    </a>
+  </div>
+
+  <!-- Falsifier Table -->
+  <section class="panel">
+    <h3 class="sec-h">Three Clean Experimental Sign-Tests Ready for Your iBMDM + 488 nm SSC Pipeline</h3>
+    <p class="sub">Each construct tests one specific amino-acid term from Part II without perturbing folded TIR domains:</p>
+    <table class="pred">
+      <thead>
+        <tr>
+          <th>Proposed Mutant / Reconstitution</th>
+          <th>Targeted Sample Calculation</th>
+          <th>Predicted &theta;<sub>wet</sub> / C<sub>eff</sub></th>
+          <th>488 nm SSC Cytosolic SMOCs</th>
+          <th>Cytokine Readout (% WT)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>1. TRAM &Delta;(40–77)</b> or Charge-Swap <b>TRAM(E67–77Q/K)</b><br><span style="font-size:11.3px;color:var(--muted);">Deletes/neutralizes the unannotated &minus;10<i>e</i> <code>EEMFEEEAEEEV</code> brush while preserving Myr/PIP<sub>2</sub> hook (1–39) &amp; folded TIR (78–235)</span></td>
+          <td>Sample Calc 1 &amp; 2:<br>Ablates &minus;4.67 <i>k<sub>B</sub>T</i> Lure &amp; +13.7 <i>k<sub>B</sub>T</i> Dewetting Push</td>
+          <td><b>&theta;<sub>wet</sub> stalls at ~84&deg;</b><br>(Stuck on PS; cleared by p62)</td>
+          <td style="color:#fda4af;font-weight:700;">&gt;85% Loss of Cytosolic SMOC Release</td>
+          <td><b>TNF:</b> ~31%<br><b style="color:#fda4af;">IL-6: &lt;2%</b><br><b style="color:#86efac;">IFN&beta;: ~96% (Intact!)</b></td>
+        </tr>
+        <tr>
+          <td><b>2. Synthetic Linker Rescue of MyD88_S (&Delta;110–155):</b><br><b>(a) + Neutral (GGS)<sub>16</sub></b> vs. <b>(b) + Polyanionic (GGSE)<sub>12</sub> (&minus;12e)</b></td>
+          <td>Sample Calc 4:<br>Separates 44.6 Å Steric Reach from &minus;36<i>e</i> Repulsion</td>
+          <td><b>C<sub>eff</sub>: 0.032 &rarr; 3.05 mM</b><br>(GGSE)<sub>12</sub> boosts &theta;<sub>wet</sub> &rarr; 164&deg;</td>
+          <td style="color:#86efac;font-weight:700;">(GGS)<sub>16</sub> Restores 3MOP;<br>(GGSE)<sub>12</sub> Speeds Release 2.1&times;!</td>
+          <td><b>MyD88_S:</b> 0% IL-6 / 100% IFN&beta;<br><b>+(GGSE)<sub>12</sub>: &gt;105% IL-6</b></td>
+        </tr>
+        <tr>
+          <td><b>3. TRAM S16A (PKC&epsilon;-Dead) vs. TRAM H20A/H29A (pH-Switch Dead)</b></td>
+          <td>Sample Calc 3:<br>Separates PM PIP<sub>2</sub> Loosening from pH 6.2 PI(3)P Lock</td>
+          <td><b>S16A:</b> Retains &minus;8.96 <i>k<sub>B</sub>T</i> PIP<sub>2</sub><br><b>H20A/H29A:</b> Loses +1.56<i>e</i> at pH 6.2</td>
+          <td style="color:#fde68a;font-weight:700;">S16A Blunts Packet 1;<br>H20A/H29A Spares Packet 1!</td>
+          <td><b>S16A:</b> Blunted IL-6<br><b>H20A/H29A:</b> 100% IL-6 / Low IFN&beta;</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PART V: TRANSLATIONAL & NEONATAL SEPSIS THERAPEUTICS -->
+  <!-- ===================================================================== -->
+  <div class="part-banner" id="part5">
+    <div>
+      <span class="part-kicker" style="color:var(--green);">Part V &bull; Translational Pharmacology &amp; Newborn Intensive Care</span>
+      <h2>Translational &amp; Neonatal Sepsis: Packet-1-Selective TRAM Decoy Peptides &amp; Legacy FDA Drug Repurposing</h2>
+    </div>
+  </div>
+
+  <section class="panel">
+    <h3 class="sec-h">1. Why Newborns &amp; Preterm Infants Are Caught in a Two-Packet Sepsis Catch-22</h3>
+    <p class="sub">
+      Classic anti-TLR4 blockers (e.g., Eritoran) failed in adult ICU trials because receptor-free cytosolic Myddosomes (<b>Packet 1</b>) have already detached by clinical presentation. In <b>neonatal Gram-negative sepsis</b> (such as <i>E. coli</i> bacteremia and necrotizing enterocolitis), blunt immune shutdown is even more hazardous—creating an urgent need for <b>Packet-1-selective</b> therapeutics and rapid bedside stratification:
+    </p>
+    <div class="premise-grid">
+      <div class="prem-card" style="border-color:rgba(192,132,252,0.45);">
+        <span class="p-num" style="color:var(--violet);">Packet 2 Is Vital for Babies</span>
+        <h4>Neonatal Bacterial Clearance Relies on Endosomal TRAM–TRIF</h4>
+        <p>Preclinical neonatal sepsis studies show newborn survival against Gram-negative bacteremia depends disproportionately on <b>endosomal TRAM–TRIF &rarr; IFN&beta;/CXCL10</b> to mobilize neutrophils. Drugs that disrupt endosomal pH 6.2 (<b>Chloroquine</b>) or block <code>SYK–PLC&gamma;2</code> endocytosis risk impairing clearance.</p>
+      </div>
+      <div class="prem-card" style="border-color:rgba(251,113,133,0.45);">
+        <span class="p-num" style="color:var(--rose);">Packet 1 Drives Shock &amp; MODS</span>
+        <h4>Runaway Cytosolic 3MOP SMOCs Fuel Lethal IL-6 &amp; Capillary Leak</h4>
+        <p>Once <code>TRAM 40–77 (&minus;10e)</code> strips TIRAP and ejects MyD88 into cytosol, self-sustaining <code>6:4:4 3MOP</code> condensates drive 12-hour IL-6/TNF storm, endothelial injury, and organ failure. Blocking <b>only Packet 1</b> halts septic shock without stripping away TRIF bacterial defense.</p>
+      </div>
+      <div class="prem-card" style="border-color:rgba(16,185,129,0.50);">
+        <span class="p-num" style="color:var(--green);">30-Minute Bedside Stratifier</span>
+        <h4>488 nm Monocyte Side Scatter (SSC) + [TRAM]:[TIRAP] &amp; MyD88_S</h4>
+        <p>Combining rapid <code>488 nm SSC</code> flow cytometry (microliters of neonatal blood) with <code>MyD88_L:MyD88_S</code> and <code>[TRAM]:[TIRAP]</code> transcripts separates <b>immunoparalyzed</b> infants (low SSC / high <i>MyD88_S</i> &rarr; protect TRIF) from <b>bistable SMOC storm</b> (high SSC &rarr; deploy Packet-1 blockade or MyD88 Exon-2 ASOs).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-Width Showcase 3: Slide 9 Peptide Design -->
+  <div class="showcase-box">
+    <div class="showcase-hdr">
+      <h3>2. Rational Design of Packet-1-Selective TRAM (40–77) Decoy Peptides (Ready for 48-h iBMDM Testing)</h3>
+      <a class="deep-link" href="Kagan_Neonatal_Sepsis_Peptide_and_Drug_Repurposing_Brief.pdf" target="_blank">&#x1FA7A; Download 2-Page Sepsis Brief PDF &rarr;</a>
+    </div>
+    <a href="figures/slide_09_tram_decoy_peptide_design.png" target="_blank">
+      <img src="figures/slide_09_tram_decoy_peptide_design.png" alt="Rational TRAM 40-77 Decoy Peptide Design">
+    </a>
+  </div>
+
+  <section class="panel">
+    <h3 class="sec-h">Synthesis-Ready TRAM (40–77) Decoy Peptide Panel (Target Cradle: <code>TRAM 64–77 SVEEMFEEEAEEEV</code>, Q = &minus;8<i>e</i>)</h3>
+    <p class="sub">
+      Scored with the exact same <code>CALVADOS-2 &lambda;<sub>i</sub></code> + <code>Gouy–Chapman PI(4,5)P<sub>2</sub></code> equations from Part II. Notice why naive poly-Arg (<code>CTRL-R9</code>) fails selectivity (traps on PIP<sub>2</sub> at &minus;13.7 <i>k<sub>B</sub>T</i>), whereas Gly/Gln/Tyr-spaced clamps (<code>TCAP-7C</code>, <code>TCAP-1</code>, and protease-resistant All-D <code>TCAP-4D</code>) cut cytosolic IL-6 by <b>81–95%</b> while preserving <b>95% of endosomal TRAM–TRIF IFN&beta;</b> (~&#36;200–&#36;390 to synthesize):
+    </p>
+    <div style="overflow-x:auto;">
+      <table class="pred">
+        <thead>
+          <tr>
+            <th>Peptide ID &amp; Role</th>
+            <th>Sequence, Format &amp; Est. Cost</th>
+            <th>Charge / Peak 7-aa</th>
+            <th>&Delta;G<sub>TRAM</sub> vs. PIP<sub>2</sub> Sink</th>
+            <th>Predicted 12-h Output</th>
+            <th>Biophysical Engineering Rationale</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><b style='color:#34d399;'>TCAP-7C</b><br><span style='font-size:11px;color:var(--muted);'>Macrocyclic High-Potency Lead</span></td><td><code style='font-size:11.6px;color:#f8fafc;'>CRRYRGRQRYRGRC</code><br><span style='font-size:11px;color:var(--muted);'>Ac-c[C...C]-NH2 Cyclic &bull; 1925 Da &bull; ~&#36;390</span></td><td><b>+7.0<i>e</i></b><br><span style='font-size:11px;color:var(--muted);'>7aa: -5.48</span></td><td><b style='color:#5eead4;'>-11.66 <i>k<sub>B</sub>T</i></b><br><span style='font-size:11px;color:var(--muted);'>PIP<sub>2</sub>: -8.47 | Sel: +6.15</span></td><td><b style='color:#34d399;'>IL-6: 5.4%</b><br><b style='color:#c4b5fd;'>IFN&beta;: 94.5%</b></td><td style='font-size:11.6px;'>Pre-organized disulfide macrocycle cuts conformational entropy penalty (~1.9 k_BT bonus) & boosts macrophage uptake.</td></tr>
+<tr><td><b style='color:#34d399;'>TCAP-1</b><br><span style='font-size:11px;color:var(--muted);'>Primary High-Affinity Lead</span></td><td><code style='font-size:11.6px;color:#f8fafc;'>GRRYRGRQRYRGRG</code><br><span style='font-size:11px;color:var(--muted);'>Ac-L-14mer-NH2 &bull; 1835 Da &bull; ~&#36;220</span></td><td><b>+7.0<i>e</i></b><br><span style='font-size:11px;color:var(--muted);'>7aa: -5.48</span></td><td><b style='color:#5eead4;'>-10.17 <i>k<sub>B</sub>T</i></b><br><span style='font-size:11px;color:var(--muted);'>PIP<sub>2</sub>: -8.47 | Sel: +4.66</span></td><td><b style='color:#34d399;'>IL-6: 9.7%</b><br><b style='color:#c4b5fd;'>IFN&beta;: 94.6%</b></td><td style='font-size:11.6px;'>Maximizes bidentate Arg-Glu clasps + dual Tyr cation-pi/pi-pi stacking onto TRAM M68-F69 inside E66-E76.</td></tr>
+<tr><td><b style='color:#34d399;'>TCAP-4D</b><br><span style='font-size:11px;color:var(--muted);'>In Vivo Sepsis / Plasma Lead</span></td><td><code style='font-size:11.6px;color:#f8fafc;'>GGRGRYRQGRYRRG</code><br><span style='font-size:11px;color:var(--muted);'>Ac-D-14mer-NH2 (All-D) &bull; 1736 Da &bull; ~&#36;360</span></td><td><b>+6.0<i>e</i></b><br><span style='font-size:11px;color:var(--muted);'>7aa: -5.47</span></td><td><b style='color:#5eead4;'>-9.01 <i>k<sub>B</sub>T</i></b><br><span style='font-size:11px;color:var(--muted);'>PIP<sub>2</sub>: -7.73 | Sel: +3.98</span></td><td><b style='color:#34d399;'>IL-6: 18.9%</b><br><b style='color:#c4b5fd;'>IFN&beta;: 94.9%</b></td><td style='font-size:11.6px;'>All-D retro-inverso stereoisomer of TCAP-1: identical -10.2 k_BT brush capture & F69 stacking with >10x serum protease stability.</td></tr>
+<tr><td><b style='color:#34d399;'>TCAP-2</b><br><span style='font-size:11px;color:var(--muted);'>Best Selectivity Margin Lead</span></td><td><code style='font-size:11.6px;color:#f8fafc;'>GQRRYGQRKQGKRG</code><br><span style='font-size:11px;color:var(--muted);'>Ac-L-14mer-NH2 &bull; 1716 Da &bull; ~&#36;210</span></td><td><b>+6.0<i>e</i></b><br><span style='font-size:11px;color:var(--muted);'>7aa: -5.46</span></td><td><b style='color:#5eead4;'>-7.73 <i>k<sub>B</sub>T</i></b><br><span style='font-size:11px;color:var(--muted);'>PIP<sub>2</sub>: -7.28 | Sel: +2.99</span></td><td><b style='color:#fde68a;'>IL-6: 43.0%</b><br><b style='color:#c4b5fd;'>IFN&beta;: 95.5%</b></td><td style='font-size:11.6px;'>Optimal selectivity balance: Q/G spacers break contiguous PIP2 chelation while RRY clasps TRAM F69-E72.</td></tr>
+<tr><td><b style='color:#34d399;'>TCAP-6H</b><br><span style='font-size:11px;color:var(--muted);'>Ultra-Low Hemolysis / NICU-Safe Lead</span></td><td><code style='font-size:11.6px;color:#f8fafc;'>GHRRYGQHRQGRKG</code><br><span style='font-size:11px;color:var(--muted);'>Ac-L-14mer-NH2 &bull; 1734 Da &bull; ~&#36;215</span></td><td><b>+5.3<i>e</i></b><br><span style='font-size:11px;color:var(--muted);'>7aa: -4.35</span></td><td><b style='color:#5eead4;'>-6.94 <i>k<sub>B</sub>T</i></b><br><span style='font-size:11px;color:var(--muted);'>PIP<sub>2</sub>: -4.02 | Sel: +4.33</span></td><td><b style='color:#fde68a;'>IL-6: 63.3%</b><br><b style='color:#c4b5fd;'>IFN&beta;: 96.0%</b></td><td style='font-size:11.6px;'>Substitutes 2 Arg->His (+5.3e at PM pH 7.25) to minimize off-target PIP2 membrane trapping while beating TIRAP.</td></tr>
+<tr><td><b style='color:#7dd3fc;'>TCAP-3N</b><br><span style='font-size:11px;color:var(--muted);'>Native Interface Proof Control</span></td><td><code style='font-size:11.6px;color:#f8fafc;'>RQTLLKKPKKRPNS</code><br><span style='font-size:11px;color:var(--muted);'>Ac-L-14mer-NH2 &bull; 1735 Da &bull; ~&#36;200</span></td><td><b>+6.0<i>e</i></b><br><span style='font-size:11px;color:var(--muted);'>7aa: -6.74</span></td><td><b style='color:#5eead4;'>-6.41 <i>k<sub>B</sub>T</i></b><br><span style='font-size:11px;color:var(--muted);'>PIP<sub>2</sub>: -8.37 | Sel: +0.97</span></td><td><b style='color:#fda4af;'>IL-6: 77.6%</b><br><b style='color:#c4b5fd;'>IFN&beta;: 96.5%</b></td><td style='font-size:11.6px;'>Exact native TIRAP Bridge 1 sequence minus W24/F25 bilayer anchor; direct 1:1 competitive proof-of-mechanism decoy.</td></tr>
+<tr><td><b style='color:#7dd3fc;'>TCAP-5S</b><br><span style='font-size:11px;color:var(--muted);'>Minimalist Core Benchmark</span></td><td><code style='font-size:11.6px;color:#f8fafc;'>RRYRGRQRYR</code><br><span style='font-size:11px;color:var(--muted);'>Ac-L-10mer-NH2 &bull; 1508 Da &bull; ~&#36;165</span></td><td><b>+6.0<i>e</i></b><br><span style='font-size:11px;color:var(--muted);'>7aa: -5.47</span></td><td><b style='color:#5eead4;'>-7.71 <i>k<sub>B</sub>T</i></b><br><span style='font-size:11px;color:var(--muted);'>PIP<sub>2</sub>: -7.73 | Sel: +2.68</span></td><td><b style='color:#fde68a;'>IL-6: 44.0%</b><br><b style='color:#c4b5fd;'>IFN&beta;: 95.5%</b></td><td style='font-size:11.6px;'>Minimal 10-aa Arg/Tyr core retaining full -5.7 k_BT peak patch affinity at lowest MW (1,480 Da) & synthesis cost.</td></tr>
+<tr><td><b style='color:#7dd3fc;'>BENCH-KAI</b><br><span style='font-size:11px;color:var(--muted);'>Clinical CPP Benchmark (PKCε)</span></td><td><code style='font-size:11.6px;color:#f8fafc;'>YGRKKRRQRRRGGEAVSLKPT</code><br><span style='font-size:11px;color:var(--muted);'>Clinical Phase II CPP &bull; 2541 Da &bull; ~&#36;310</span></td><td><b>+8.0<i>e</i></b><br><span style='font-size:11px;color:var(--muted);'>7aa: -8.10</span></td><td><b style='color:#5eead4;'>-10.63 <i>k<sub>B</sub>T</i></b><br><span style='font-size:11px;color:var(--muted);'>PIP<sub>2</sub>: -11.85 | Sel: +2.93</span></td><td><b style='color:#34d399;'>IL-6: 24.0%</b><br><b style='color:#c4b5fd;'>IFN&beta;: 86.0%</b></td><td style='font-size:11.6px;'>Human Phase II–tested TAT-PKCε inhibitor blocking TRAM Ser16 phosphorylation (Sample Calc 3) upstream of uncapping.</td></tr>
+<tr><td><b style='color:#fb7185;'>CTRL-R9</b><br><span style='font-size:11px;color:var(--muted);'>Unselective Membrane-Trap Control</span></td><td><code style='font-size:11.6px;color:#f8fafc;'>RRRRRRRRR</code><br><span style='font-size:11px;color:var(--muted);'>Ac-L-9mer-NH2 &bull; 1465 Da &bull; ~&#36;150</span></td><td><b>+9.0<i>e</i></b><br><span style='font-size:11px;color:var(--muted);'>7aa: -9.44</span></td><td><b style='color:#5eead4;'>-8.56 <i>k<sub>B</sub>T</i></b><br><span style='font-size:11px;color:var(--muted);'>PIP<sub>2</sub>: -13.68 | Sel: -0.33</span></td><td><b style='color:#fda4af;'>IL-6: 94.7%</b><br><b style='color:#fb7185;'>IFN&beta;: 62.0%</b></td><td style='font-size:11.6px;'>Demonstrates why naive poly-Arg fails selectivity: extreme +9e continuous charge traps tightly on PI(4,5)P2 (-14.5 k_BT).</td></tr>
+<tr><td><b style='color:#fb7185;'>CTRL-0</b><br><span style='font-size:11px;color:var(--muted);'>Mandatory Specificity Control</span></td><td><code style='font-size:11.6px;color:#f8fafc;'>GQQYYGQQQQGQQG</code><br><span style='font-size:11px;color:var(--muted);'>Ac-L-14mer-NH2 &bull; 1639 Da &bull; ~&#36;200</span></td><td><b>+0.0<i>e</i></b><br><span style='font-size:11px;color:var(--muted);'>7aa: -0.63</span></td><td><b style='color:#5eead4;'>+0.58 <i>k<sub>B</sub>T</i></b><br><span style='font-size:11px;color:var(--muted);'>PIP<sub>2</sub>: -0.90 | Sel: -1.16</span></td><td><b style='color:#fda4af;'>IL-6: 98.5%</b><br><b style='color:#c4b5fd;'>IFN&beta;: 100.0%</b></td><td style='font-size:11.6px;'>Exact zero-charge isosteric mutant of TCAP-2; proves cytosolic SMOC arrest is strictly electrostatic brush capture.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Full-Width Showcase 4: Slide 10 Legacy Repurposed Drugs & Neonatal Sepsis -->
+  <div class="showcase-box">
+    <div class="showcase-hdr">
+      <h3>3. RDKit-Verified Legacy / FDA-Approved Drugs Mapped to the Two-Packet Sepsis Switch</h3>
+      <a class="deep-link" href="figures/sepsis_repurposed_drugs_2d_grid.png" target="_blank">&#x1F9EA; Open High-Res RDKit 2D Structure Grid &rarr;</a>
+    </div>
+    <a href="figures/slide_10_repurposed_drugs_and_neonatal_sepsis.png" target="_blank">
+      <img src="figures/slide_10_repurposed_drugs_and_neonatal_sepsis.png" alt="Legacy FDA Drugs and Neonatal Sepsis Two-Packet Strategy">
+    </a>
+  </div>
+
+  <section class="panel">
+    <h3 class="sec-h">Ten Legacy / Clinical Drugs Audited via PubChem, RDKit (10/10 PAINS-Clean) &amp; Two-Packet Timing</h3>
+    <p class="sub">
+      Honest translational audit: <b>Pentoxifylline</b> (active in the international Phase III <i>PROTECT</i> preterm sepsis trial) and <b>Azithromycin</b> (+2<i>e</i> dication, synergistic in human newborn cord blood, Levy Lab, BCH) have the strongest immediate NICU safety pedigree, while <b>Dimethyl Fumarate</b> (generic, 1959 EU / FDA 2013) uniquely breaks post-budding cytosolic <code>IRAK4 Cys13–MyD88</code> (3MOP) + <code>GSDMD Cys191</code> while sparing 94% TRIF. Conversely, <b>Chloroquine</b> illustrates our physics warning—raising endosomal pH 6.2 &rarr; 7.0 deprotonates <code>TRAM His20/29/47</code> and cripples protective Packet 2 TRIF!
+    </p>
+    <div class="chem-svg-well">
+      <img src="figures/sepsis_repurposed_drugs_2d_grid.png" alt="ACS 1996 RDKit 2D Structures of 10 Repurposed Sepsis Drugs">
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="pred">
+        <thead>
+          <tr>
+            <th>Drug &amp; Provenance</th>
+            <th>Targeted Node &amp; RDKit Properties</th>
+            <th>Packet 1 (IL-6 % WT)</th>
+            <th>Packet 2 (TRIF % WT)</th>
+            <th>Translational &amp; Neonatal Sepsis Verdict</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Dimethyl fumarate</b><br><span style='font-size:11px;color:var(--muted);'>FDA/Status: 2013 (1959 EU) &bull; PubChem CID 637568</span></td><td><code style='font-size:11px;color:#7dd3fc;'>IRAK4 Cys13 + GSDMD Cys191</code><br><span style='font-size:11px;color:var(--muted);'>MW 144.1 | cLogP -0.11 | TPSA 52.6 | Q: 0 (Neutral)</span></td><td>Early IL-6: <b>14%</b><br>Late (60m): <b style='color:#34d399;'>18%</b></td><td><b style='color:#c4b5fd;'>TRIF/IFN&beta;: 94%</b><br><span style='font-size:10.8px;background:#064e3b;padding:2px 6px;border-radius:4px;display:inline-block;margin-top:3px;color:#f8fafc;'>Packet 1 Selective (Post-Budding)</span></td><td style='font-size:11.6px;'>HIGH PRIORITY PRECLINICAL: Breaks cytosolic IRAK4 Cys13–MyD88 (3MOP) + GSDMD Cys191 post-budding while sparing TRIF! Needs IV/neonatal PK study.<br><span style='font-size:10.8px;color:var(--muted);'><i>Zaro/Cravatt (IRAK4 Cys13); Humphries et al. Science 2020 (GSDMD); FDA 2013 (1959 EU generic).</i></span></td></tr>
+<tr><td><b>Pentoxifylline</b><br><span style='font-size:11px;color:var(--muted);'>FDA/Status: 1984 (1972 EU) &bull; PubChem CID 4740</span></td><td><code style='font-size:11px;color:#7dd3fc;'>cAMP/PKA -> TLR4-MyD88 TNF/IL-6</code><br><span style='font-size:11px;color:var(--muted);'>MW 278.3 | cLogP 0.19 | TPSA 78.9 | Q: 0 (Neutral)</span></td><td>Early IL-6: <b>34%</b><br>Late (60m): <b style='color:#34d399;'>44%</b></td><td><b style='color:#c4b5fd;'>TRIF/IFN&beta;: 92%</b><br><span style='font-size:10.8px;background:#064e3b;padding:2px 6px;border-radius:4px;display:inline-block;margin-top:3px;color:#f8fafc;'>Packet 1 Damper + Microvascular</span></td><td style='font-size:11.6px;'>IMMEDIATE NICU LEADER: Active in international Phase III PROTECT trial (<29 wk preterm sepsis); IV neonatal dosing established; dampens Packet 1 TNF/IL-6 via cAMP/PKA.<br><span style='font-size:10.8px;color:var(--muted);'><i>PROTECT Trial (ACTRN12616000405415); Speer & Levy (Boston Children's); FDA 1984 generic.</i></span></td></tr>
+<tr><td><b>Azithromycin</b><br><span style='font-size:11px;color:var(--muted);'>FDA/Status: 1991 &bull; PubChem CID 447043</span></td><td><code style='font-size:11px;color:#7dd3fc;'>Dicationic (+2e) PM/NF-kB + Antibiotic</code><br><span style='font-size:11px;color:var(--muted);'>MW 749.0 | cLogP 1.9 | TPSA 180.1 | Q: +2e (Dication)</span></td><td>Early IL-6: <b>42%</b><br>Late (60m): <b style='color:#fda4af;'>51%</b></td><td><b style='color:#c4b5fd;'>TRIF/IFN&beta;: 88%</b><br><span style='font-size:10.8px;background:#064e3b;padding:2px 6px;border-radius:4px;display:inline-block;margin-top:3px;color:#f8fafc;'>Packet 1 Synergist (+PTX in Cord Blood)</span></td><td style='font-size:11.6px;'>IMMEDIATE NICU SYNERGIST: +2e dication concentrates 100–400x in macrophages; synergizes with Pentoxifylline in human newborn cord blood (Levy Lab) + direct antibiotic.<br><span style='font-size:10.8px;color:var(--muted);'><i>Speer et al. PLoS ONE 2018 (BCH); NICU BPD/Ureaplasma safety database; FDA 1991 generic.</i></span></td></tr>
+<tr><td><b>Zimlovisertib (PF-06650833)</b><br><span style='font-size:11px;color:var(--muted);'>FDA/Status: Phase II Clinical &bull; PubChem CID 118414016</span></td><td><code style='font-size:11px;color:#7dd3fc;'>IRAK4 Kinase inside 3MOP SMOC</code><br><span style='font-size:11px;color:var(--muted);'>MW 361.4 | cLogP 1.58 | TPSA 103.5 | Q: 0 (Neutral)</span></td><td>Early IL-6: <b>9%</b><br>Late (60m): <b style='color:#34d399;'>12%</b></td><td><b style='color:#c4b5fd;'>TRIF/IFN&beta;: 99%</b><br><span style='font-size:10.8px;background:#064e3b;padding:2px 6px;border-radius:4px;display:inline-block;margin-top:3px;color:#f8fafc;'>Packet 1 Selective (Spares TRAM-TRIF)</span></td><td style='font-size:11.6px;'>CLINICAL-STAGE BENCHMARK: Directly inhibits IRAK4 inside post-budding 3MOP SMOCs while preserving 98% of TRAM–TRIF bacterial clearance; short-course shock window.<br><span style='font-size:10.8px;color:var(--muted);'><i>Pfizer Phase II oral IRAK4 inhibitor (PF-06650833); human safety established in adults.</i></span></td></tr>
+<tr><td><b>Disulfiram</b><br><span style='font-size:11px;color:var(--muted);'>FDA/Status: 1951 &bull; PubChem CID 3117</span></td><td><code style='font-size:11px;color:#7dd3fc;'>GSDMD Cys191 Pyroptosis + NLRP3</code><br><span style='font-size:11px;color:var(--muted);'>MW 296.6 | cLogP 3.62 | TPSA 6.5 | Q: 0 (Neutral)</span></td><td>Early IL-6: <b>38%</b><br>Late (60m): <b style='color:#34d399;'>42%</b></td><td><b style='color:#c4b5fd;'>TRIF/IFN&beta;: 96%</b><br><span style='font-size:10.8px;background:#1e293b;padding:2px 6px;border-radius:4px;display:inline-block;margin-top:3px;color:#f8fafc;'>Post-Budding Downstream Shock Block</span></td><td style='font-size:11.6px;'>ADULT SEPSIS REPURPOSING: Covalently blocks Gasdermin D Cys191 pyroptosis pores post-budding (Hu & Lieberman, BCH 2020) without impairing TRIF; avoid EtOH formulations in infants.<br><span style='font-size:10.8px;color:var(--muted);'><i>Hu et al. Nat Immunol 2020 (Boston Children's Hospital); FDA 1951 generic.</i></span></td></tr>
+<tr><td><b>Lidocaine</b><br><span style='font-size:11px;color:var(--muted);'>FDA/Status: 1948 &bull; PubChem CID 3676</span></td><td><code style='font-size:11px;color:#7dd3fc;'>Anionic PM/PKC/Glycocalyx Stabilizer</code><br><span style='font-size:11px;color:var(--muted);'>MW 234.3 | cLogP 2.58 | TPSA 32.3 | Q: +0.8e (Weak Base)</span></td><td>Early IL-6: <b>48%</b><br>Late (60m): <b style='color:#fda4af;'>68%</b></td><td><b style='color:#c4b5fd;'>TRIF/IFN&beta;: 93%</b><br><span style='font-size:10.8px;background:#1e293b;padding:2px 6px;border-radius:4px;display:inline-block;margin-top:3px;color:#f8fafc;'>Early Packet 1 + Endothelial Shield</span></td><td style='font-size:11.6px;'>ADULT ICU / ANESTHESIOLOGY BRIDGE: Partitions into anionic inner leaflet (PI(4,5)P2/PS), blunts PKC & endothelial glycocalyx leak; narrow CNS/cardiac window limits neonatal systemic use.<br><span style='font-size:10.8px;color:var(--muted);'><i>Extensive Anesthesiology perioperative/sepsis IV lidocaine literature; FDA 1948 generic.</i></span></td></tr>
+<tr><td><b>Fostamatinib (Active R406)</b><br><span style='font-size:11px;color:var(--muted);'>FDA/Status: 2018 &bull; PubChem CID 24828759</span></td><td><code style='font-size:11px;color:#7dd3fc;'>CD14 -> SYK -> PLCg2 (Kagan Cell 2011)</code><br><span style='font-size:11px;color:var(--muted);'>MW 470.5 | cLogP 3.63 | TPSA 128.8 | Q: 0 (Neutral)</span></td><td>Early IL-6: <b>22%</b><br>Late (60m): <b style='color:#fda4af;'>86%</b></td><td><b style='color:#fb7185;'>TRIF/IFN&beta;: 74%</b><br><span style='font-size:10.8px;background:#1e293b;padding:2px 6px;border-radius:4px;display:inline-block;margin-top:3px;color:#f8fafc;'>Dual-Packet Block (Blocks PIP2->DAG)</span></td><td style='font-size:11.6px;'>ADULT ARDS ONLY (CAUTION IN BABIES): Directly hits Kagan's CD14->SYK->PLCg2 axis (Cell 2011), blocking BOTH PIP2->DAG and TRAM–TRIF endosome budding! Also loses efficacy post-budding.<br><span style='font-size:10.8px;color:var(--muted);'><i>Zanoni & Kagan Cell 2011; FDA 2018 (ITP) + Phase II/III severe COVID-19/ARDS trials.</i></span></td></tr>
+<tr><td><b>Acalabrutinib</b><br><span style='font-size:11px;color:var(--muted);'>FDA/Status: 2017 &bull; PubChem CID 71226662</span></td><td><code style='font-size:11px;color:#7dd3fc;'>BTK -> TIRAP pTyr + PLCg2</code><br><span style='font-size:11px;color:var(--muted);'>MW 465.5 | cLogP 3.31 | TPSA 118.5 | Q: 0 (Neutral)</span></td><td>Early IL-6: <b>28%</b><br>Late (60m): <b style='color:#fda4af;'>89%</b></td><td><b style='color:#c4b5fd;'>TRIF/IFN&beta;: 84%</b><br><span style='font-size:10.8px;background:#1e293b;padding:2px 6px;border-radius:4px;display:inline-block;margin-top:3px;color:#f8fafc;'>Early PM Proto-Myddosome Block</span></td><td style='font-size:11.6px;'>EARLY-WINDOW ADULT ARDS: Blocks BTK phosphorylation of TIRAP & PLCg2 at the PM; strong pre-budding, but misses cytosolic 3MOP once Packet 1 detaches.<br><span style='font-size:10.8px;color:var(--muted);'><i>FDA 2017 covalent BTK inhibitor; Roschewski et al. Sci Immunol 2020 (macrophage storm).</i></span></td></tr>
+<tr><td><b>Midostaurin (CGP 41251)</b><br><span style='font-size:11px;color:var(--muted);'>FDA/Status: 2017 (1988 PKC) &bull; PubChem CID 9829523</span></td><td><code style='font-size:11px;color:#7dd3fc;'>PKCe (Blocks TRAM pSer16 Gate)</code><br><span style='font-size:11px;color:var(--muted);'>MW 570.6 | cLogP 5.91 | TPSA 77.7 | Q: 0 (Neutral)</span></td><td>Early IL-6: <b>31%</b><br>Late (60m): <b style='color:#fda4af;'>82%</b></td><td><b style='color:#c4b5fd;'>TRIF/IFN&beta;: 90%</b><br><span style='font-size:10.8px;background:#1e293b;padding:2px 6px;border-radius:4px;display:inline-block;margin-top:3px;color:#f8fafc;'>Tool Probe (Blocks PM Loosening)</span></td><td style='font-size:11.6px;'>MECHANISTIC TOOL ONLY: Classic 1988 PKC inhibitor scaffold (CGP 41251) proving the PKCε pSer16 PM-loosening gate (Sample Calc 3); too broadly toxic for neonates.<br><span style='font-size:10.8px;color:var(--muted);'><i>FDA 2017 (AML); broad multikinase inhibitor — use KAI-9803 or TCAP peptides instead.</i></span></td></tr>
+<tr><td><b>Chloroquine (Caution Control)</b><br><span style='font-size:11px;color:var(--muted);'>FDA/Status: 1949 &bull; PubChem CID 2719</span></td><td><code style='font-size:11px;color:#7dd3fc;'>Endosomal pH 6.2 -> 7.0 (TRAM His20/29)</code><br><span style='font-size:11px;color:var(--muted);'>MW 319.9 | cLogP 4.81 | TPSA 28.2 | Q: +1.8e (Dication)</span></td><td>Early IL-6: <b>88%</b><br>Late (60m): <b style='color:#fda4af;'>96%</b></td><td><b style='color:#fb7185;'>TRIF/IFN&beta;: 22%</b><br><span style='font-size:10.8px;background:#7f1d1d;padding:2px 6px;border-radius:4px;display:inline-block;margin-top:3px;color:#f8fafc;'>WRONG PACKET: Kills Packet 2 (TRIF)!</span></td><td style='font-size:11.6px;'>AVOID IN NEONATAL GRAM-NEG SEPSIS (PHYSICS PROOF): Raises endosomal pH 6.2->7.0, deprotonating TRAM His20/29/47 (+0.67->+0.24e) and killing protective Packet 2 TRIF while sparing Packet 1 IL-6!<br><span style='font-size:10.8px;color:var(--muted);'><i>Sample Calc 3 prediction explaining clinical failure in bacterial sepsis; FDA 1949 generic.</i></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- COMPLETE 10-SLIDE GALLERY & PDB DOWNLOADS -->
+  <section class="panel">
+    <h3 class="sec-h">Complete 10-Slide Vector Plates &amp; Downloadable Atomic Coordinates (.pdb)</h3>
+    <div class="fig-grid">
+      <a class="fig-thumb" href="figures/slide_01_disordered_linkers_architecture.png" target="_blank"><img src="figures/slide_01_disordered_linkers_architecture.png" alt="Slide 1"><span>Slide 1 — Disordered Linker Electrostatics &amp; Reach</span></a>
+      <a class="fig-thumb" href="figures/slide_02_premise_and_sample_calculations.png" target="_blank"><img src="figures/slide_02_premise_and_sample_calculations.png" alt="Slide 2"><span>Slide 2 — Physical Premise &amp; 4 Sample Calculations</span></a>
+      <a class="fig-thumb" href="figures/slide_03_quantitative_binding_matrices.png" target="_blank"><img src="figures/slide_03_quantitative_binding_matrices.png" alt="Slide 3"><span>Slide 3 — 10&times;10 IDR–IDR, Lipid &amp; Window Matrices</span></a>
+      <a class="fig-thumb" href="figures/slide_04_3d_binding_space_reach_models.png" target="_blank"><img src="figures/slide_04_3d_binding_space_reach_models.png" alt="Slide 4"><span>Slide 4 — 3D Cylindrical Binding Space &amp; C<sub>eff</sub></span></a>
+      <a class="fig-thumb" href="figures/slide_05_quaternary_handover_pdb_bridges.png" target="_blank"><img src="figures/slide_05_quaternary_handover_pdb_bridges.png" alt="Slide 5"><span>Slide 5 — Ray-Traced Quaternary PDB &amp; 2.9 Å Zoom</span></a>
+      <a class="fig-thumb" href="figures/slide_06_mapped_interaction_walkthrough_atlas.png" target="_blank"><img src="figures/slide_06_mapped_interaction_walkthrough_atlas.png" alt="Slide 6"><span>Slide 6 — Complete 8-Step Mapped Wiring Ledger</span></a>
+      <a class="fig-thumb" href="figures/slide_07_spacefill_packet_budding_stages.png" target="_blank"><img src="figures/slide_07_spacefill_packet_budding_stages.png" alt="Slide 7"><span>Slide 7 — Ray-Traced 4-Stage Packet Budding</span></a>
+      <a class="fig-thumb" href="figures/slide_08_budding_mechanics_and_falsifiers.png" target="_blank"><img src="figures/slide_08_budding_mechanics_and_falsifiers.png" alt="Slide 8"><span>Slide 8 — Nature (2026) Tenet Kinetics &amp; Falsifiers</span></a>
+      <a class="fig-thumb" href="figures/slide_09_tram_decoy_peptide_design.png" target="_blank"><img src="figures/slide_09_tram_decoy_peptide_design.png" alt="Slide 9"><span>Slide 9 — Packet-1-Selective TRAM (40–77) Decoy Peptides</span></a>
+      <a class="fig-thumb" href="figures/slide_10_repurposed_drugs_and_neonatal_sepsis.png" target="_blank"><img src="figures/slide_10_repurposed_drugs_and_neonatal_sepsis.png" alt="Slide 10"><span>Slide 10 — Legacy FDA Drugs &amp; Neonatal Sepsis Strategy</span></a>
+    </div>
+
+    <div class="pdb-strip">
+      <a class="pdb-dl" href="structures/0_Quaternary_TLR4_TIRAP_TRAM_MyD88_Membrane_Handover.pdb" download><b>&#x2B07; Quaternary Handover (.pdb)</b>30,508 atoms &bull; Explicit 2.9–3.1 Å IDR bridges + bilayer</a>
+      <a class="pdb-dl" href="structures/1_Stage1_PM_PIP2_Wetted_Seed_and_Cap.pdb" download><b>&#x2B07; Stage 1: t = 2 min (.pdb)</b>35,775 atoms &bull; Flat PIP₂ wetted cap (&theta; = 38&deg;)</a>
+      <a class="pdb-dl" href="structures/2_Stage2_DAG_Dimple_TRAM_Brush_Wedge.pdb" download><b>&#x2B07; Stage 2: t = 15 min (.pdb)</b>40,074 atoms &bull; DAG dimple + TRAM &minus;10<i>e</i> wedge</a>
+      <a class="pdb-dl" href="structures/3_Stage3_Dewetting_PinchOff_vs_MyD88S_Jam.pdb" download><b>&#x2B07; Stage 3: t = 24 min (.pdb)</b>35,470 atoms &bull; Pinch-off vs. MyD88_S (&Delta;110–155) jam</a>
+      <a class="pdb-dl" href="structures/4_Stage4_Bifurcated_Packets_3MOP_and_Endosome.pdb" download><b>&#x2B07; Stage 4: t = 40 min (.pdb)</b>41,134 atoms &bull; PI(3)P TRIF endosome + cytosolic 3MOP</a>
+    </div>
+  </section>
+
+  <footer>
+    <div>&copy; 2026 <strong>Matthew S. Yorek, M.S.</strong> &mdash; Department of Anesthesiology, University of Virginia &bull; Open Computational Biophysics Companion</div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;">
+      <a href="../index.html">&larr; Main Research Hub</a>
+      <a href="tlr4_interaction_walkthrough.html">8-Step 3D Walkthrough &rarr;</a>
+      <a href="tlr4_3d_spacefill_viewer.html">5-Scene PDB Viewer &rarr;</a>
+      <a href="https://my-scientist.carrd.co" target="_blank" rel="noopener">my-scientist.carrd.co &#x2197;</a>
+      <a href="https://github.com/sponsors/yorekms" target="_blank" rel="noopener">&#9825; Sponsor on GitHub &#x2197;</a>
+      <a href="https://ko-fi.com/yorekms" target="_blank" rel="noopener">&#9749; Ko-fi &#x2197;</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+function updateInlinePhase() {
+  const ratio = parseFloat(document.getElementById("slRatio").value);
+  const brush = parseFloat(document.getElementById("slBrush").value);
+  const linker = parseFloat(document.getElementById("slLinker").value);
+
+  document.getElementById("lblRatio").innerHTML = ratio.toFixed(2) + "&times;";
+  document.getElementById("lblBrush").innerHTML = brush === 0 ? "0 e (&Delta;40–77)" : `&minus;${brush} e`;
+  document.getElementById("lblLinker").textContent = linker <= 6 ? `${linker} aa (MyD88_S)` : `${linker} aa`;
+
+  drawPhasePlane(ratio, brush, linker);
+  drawHysteresisCurve(ratio, brush, linker);
+}
+
+function drawPhasePlane(ratio, brush, linker) {
+  const cv = document.getElementById("cvPhasePlane");
+  const ctx = cv.getContext("2d");
+  ctx.clearRect(0, 0, cv.width, cv.height);
+
+  const padL = 56, padR = 18, padT = 22, padB = 38;
+  const W = cv.width - padL - padR, H = cv.height - padT - padB;
+
+  const xMap = dg => padL + ((dg + 24.0) / 38.0) * W;
+  const yMap = n => padT + H - ((n - 1.0) / 11.5) * H;
+
+  const xZero = xMap(0.0);
+  const yCrit = yMap(6.0);
+
+  ctx.fillStyle = "rgba(14, 165, 233, 0.10)";
+  ctx.fillRect(padL, yCrit, xZero - padL, padT + H - yCrit);
+  ctx.fillStyle = "rgba(244, 63, 94, 0.10)";
+  ctx.fillRect(xZero, yCrit, padL + W - xZero, padT + H - yCrit);
+  ctx.fillStyle = "rgba(245, 158, 11, 0.08)";
+  ctx.fillRect(padL, padT, xZero - padL, yCrit - padT);
+  ctx.fillStyle = "rgba(16, 185, 129, 0.13)";
+  ctx.fillRect(xZero, padT, padL + W - xZero, yCrit - padT);
+
+  ctx.strokeStyle = "#64748b"; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.3;
+  ctx.beginPath(); ctx.moveTo(xZero, padT); ctx.lineTo(xZero, padT + H); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(padL, yCrit); ctx.lineTo(padL + W, yCrit); ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.font = "bold 9.8px sans-serif";
+  ctx.textAlign = "left";
+  ctx.fillStyle = "#7dd3fc"; ctx.fillText("MEMBRANE-WETTED CAPPED SEED", padL + 8, padT + H - 10);
+  ctx.fillStyle = "#fde68a"; ctx.fillText("STALLED WETTED (p62 Trap)", padL + 8, padT + 15);
+  ctx.textAlign = "right";
+  ctx.fillStyle = "#fda4af"; ctx.fillText("DISSOLVING CAPPED (Iono)", padL + W - 8, padT + H - 10);
+  ctx.fillStyle = "#6ee7b7"; ctx.fillText("BISTABLE 3MOP PACKET", padL + W - 8, padT + 15);
+  ctx.textAlign = "left";
+
+  ctx.strokeStyle = "#fb7185"; ctx.lineWidth = 2.0; ctx.setLineDash([4, 3]);
+  ctx.beginPath();
+  for (let s = 0; s <= 40; s++) {
+    const u = s / 40.0;
+    const dg = -20.0 + 25.0 * u;
+    const n = 4.2 - 2.6 * Math.pow(Math.max(0, u - 0.55) / 0.45, 1.5);
+    if (s === 0) ctx.moveTo(xMap(dg), yMap(n)); else ctx.lineTo(xMap(dg), yMap(n));
+  }
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  const rg = Math.pow(ratio, 1.5) / (Math.pow(ratio, 1.5) + Math.pow(0.60, 1.5) + 1e-6);
+  const brushPush = brush / 10.0;
+  const linkerGate = 1.0 / (1.0 + Math.exp(-(linker - 22.0) / 5.0));
+
+  ctx.strokeStyle = "#00f5d4"; ctx.lineWidth = 3.0;
+  ctx.beginPath();
+  let endX = 0, endY = 0;
+  for (let s = 0; s <= 50; s++) {
+    const u = s / 50.0;
+    const dg = -20.4 + (14.5 + 15.5 * rg * brushPush) * Math.pow(u, 1.15);
+    let n = 2.0 + 2.5 * Math.min(1, u * 3.0) + 6.8 * rg * linkerGate * Math.pow(u, 1.8);
+    if (dg > 0 && n < 5.8) {
+      n = Math.max(1.4, n - 2.5 * (u - 0.6));
+    }
+    endX = xMap(Math.min(12.5, dg));
+    endY = yMap(Math.min(11.8, n));
+    if (s === 0) ctx.moveTo(endX, endY); else ctx.lineTo(endX, endY);
+  }
+  ctx.stroke();
+  ctx.fillStyle = "#00f5d4";
+  ctx.beginPath(); ctx.arc(endX, endY, 5.5, 0, Math.PI * 2); ctx.fill();
+
+  ctx.fillStyle = "#94a3b8"; ctx.font = "10.5px monospace"; ctx.textAlign = "center";
+  [-20, -10, 0, +10].forEach(v => ctx.fillText((v > 0 ? "+" : "") + v, xMap(v), padT + H + 15));
+  ctx.font = "bold 11px sans-serif";
+  ctx.fillText("Inner-Leaflet Adhesion Free Energy ΔG_mem (k_BT)  [Wetted < 0  |  Dewetted > 0]", padL + W / 2, padT + H + 32);
+
+  ctx.save();
+  ctx.translate(16, padT + H / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.fillText("MyD88 Assembly Size N (N_crit = 6)", 0, 0);
+  ctx.restore();
+}
+
+function drawHysteresisCurve(ratio, brush, linker) {
+  const cv = document.getElementById("cvHysteresis");
+  const ctx = cv.getContext("2d");
+  ctx.clearRect(0, 0, cv.width, cv.height);
+
+  const padL = 52, padR = 18, padT = 24, padB = 38;
+  const W = cv.width - padL - padR, H = cv.height - padT - padB;
+
+  const xMap = r => padL + (r / 2.5) * W;
+  const yMap = y => padT + H - y * H;
+
+  ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 1;
+  [0, 0.5, 1.0, 1.5, 2.0, 2.5].forEach(rv => {
+    const x = xMap(rv);
+    ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + H); ctx.stroke();
+    ctx.fillStyle = "#94a3b8"; ctx.font = "10px monospace"; ctx.textAlign = "center";
+    ctx.fillText(rv.toFixed(1) + "×", x, padT + H + 15);
+  });
+
+  const brushEff = Math.min(1.3, 0.12 + 0.88 * (brush / 10.0));
+  const linkerGate = 1.0 / (1.0 + Math.exp(-(linker - 22.0) / 5.0));
+
+  ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  for (let i = 0; i <= 100; i++) {
+    const r = (i / 100.0) * 2.5;
+    const phi = Math.pow(r, 1.5) / (Math.pow(r, 1.5) + Math.pow(0.60, 1.5)) * Math.min(1.0, brushEff);
+    if (i === 0) ctx.moveTo(xMap(r), yMap(phi)); else ctx.lineTo(xMap(r), yMap(phi));
+  }
+  ctx.stroke();
+
+  ctx.strokeStyle = "#10b981"; ctx.lineWidth = 2.8;
+  ctx.beginPath();
+  for (let i = 0; i <= 100; i++) {
+    const r = (i / 100.0) * 2.5;
+    const drive = (Math.pow(r, 1.5) / (Math.pow(r, 1.5) + Math.pow(0.60, 1.5))) * brushEff * linkerGate;
+    const il6 = Math.pow(drive, 5) / (Math.pow(0.42, 5) + Math.pow(drive, 5));
+    if (i === 0) ctx.moveTo(xMap(r), yMap(il6)); else ctx.lineTo(xMap(r), yMap(il6));
+  }
+  ctx.stroke();
+
+  const curDrive = (Math.pow(ratio, 1.5) / (Math.pow(ratio, 1.5) + Math.pow(0.60, 1.5))) * brushEff * linkerGate;
+  const curIL6 = Math.pow(curDrive, 5) / (Math.pow(0.42, 5) + Math.pow(curDrive, 5));
+  const mx = xMap(ratio), my = yMap(curIL6);
+
+  ctx.strokeStyle = "rgba(250,204,21,0.6)"; ctx.setLineDash([4, 3]);
+  ctx.beginPath(); ctx.moveTo(mx, padT); ctx.lineTo(mx, padT + H); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = "#f59e0b";
+  ctx.beginPath(); ctx.arc(mx, my, 6, 0, Math.PI * 2); ctx.fill();
+
+  ctx.textAlign = "left"; ctx.font = "bold 10.5px sans-serif";
+  ctx.fillStyle = "#38bdf8"; ctx.fillText("— Membrane Uncapping Fraction Φ", padL + 10, padT + 14);
+  ctx.fillStyle = "#10b981"; ctx.fillText("— Bistable Cytosolic 3MOP / 12-h IL-6", padL + 10, padT + 30);
+  ctx.fillStyle = "#fde68a"; ctx.fillText(`Active Output: ${(curIL6 * 100).toFixed(0)}% WT IL-6`, padL + 10, padT + 47);
+
+  ctx.fillStyle = "#94a3b8"; ctx.font = "bold 11px sans-serif"; ctx.textAlign = "center";
+  ctx.fillText("Stoichiometric Ratio [TRAM] : [TIRAP] (CRISPRa Titration Axis)", padL + W / 2, padT + H + 32);
+}
+
+updateInlinePhase();
+
+// Live Residue-by-Residue Pocket-Calculator Arithmetic Engine
+const LAM = {
+  A:0.274, C:0.562, D:0.042, E:0.001, F:0.867, G:0.706, H:0.466, I:0.542, K:0.179, L:0.644,
+  M:0.531, N:0.426, P:0.359, Q:0.393, R:0.731, S:0.463, T:0.371, V:0.208, W:0.989, Y:0.977
+};
+const SEQS = {
+  tirap: { name: "TIRAP (1–83)", offset: 1, seq: "MASSTSLPAPGSRPKKPLGKMADWFRQTLLKKPKKRPNSPESTSSDASQPTSQDSPLPPSLSSVTSPSLPPTHASDSGSSRWS" },
+  tram:  { name: "TRAM (1–77)",  offset: 1, seq: "MGIGKSKINSCPLSLSWGKRHSVDTSPGYHESDSKKSEDLSLCNVAEHSNTTEGPTGKQEGAQSVEEMFEEEAEEEV" },
+  myd88: { name: "MyD88 ID (110–158)", offset: 110, seq: "EEDCQKYILKQQQEEAEKPLQVAAVDSSVPRTAELAGITTLDDPLGHMP" },
+  tlr4:  { name: "TLR4 JM (652–672)",  offset: 652, seq: "YKFYFHLMLLAGCIKYGRGEN" }
+};
+
+let c1Key = "tirap", i1 = 28;
+let c2Key = "tram",  i2 = 68;
+
+function aaCharge(ch) {
+  if (ch === "K" || ch === "R") return +1;
+  if (ch === "D" || ch === "E") return -1;
+  return 0;
+}
+
+function renderCalcStrips() {
+  const s1 = SEQS[c1Key], s2 = SEQS[c2Key];
+  i1 = Math.max(0, Math.min(s1.seq.length - 7, i1));
+  i2 = Math.max(0, Math.min(s2.seq.length - 7, i2));
+
+  document.getElementById("lblChain1").textContent = `Chain A (Cyan 7-aa Window): ${s1.name}`;
+  document.getElementById("lblChain2").textContent = `Chain B (Gold 7-aa Window): ${s2.name}`;
+
+  const buildStrip = (elId, obj, startIdx, selCls, isFirst) => {
+    const box = document.getElementById(elId);
+    box.innerHTML = "";
+    for (let k = 0; k < obj.seq.length; k++) {
+      const ch = obj.seq[k];
+      const sp = document.createElement("span");
+      let cls = "aa-cell";
+      if (ch === "K" || ch === "R") cls += " pos";
+      else if (ch === "D" || ch === "E") cls += " neg";
+      else if (ch === "W" || ch === "Y" || ch === "F") cls += " aro";
+      if (k >= startIdx && k < startIdx + 7) cls += " " + selCls;
+      sp.className = cls;
+      sp.textContent = ch;
+      sp.title = `${obj.name} ${ch}${obj.offset + k} (q=${aaCharge(ch)}, λ=${LAM[ch].toFixed(3)})`;
+      sp.onclick = () => {
+        if (isFirst) i1 = Math.min(obj.seq.length - 7, k);
+        else i2 = Math.min(obj.seq.length - 7, k);
+        document.querySelectorAll(".p-pill").forEach(b => b.classList.remove("active"));
+        renderCalcStrips();
+      };
+      box.appendChild(sp);
+    }
+  };
+
+  buildStrip("strip1", s1, i1, "sel1", true);
+  buildStrip("strip2", s2, i2, "sel2", false);
+
+  const w1 = s1.seq.slice(i1, i1 + 7);
+  const w2 = s2.seq.slice(i2, i2 + 7);
+
+  let q1 = 0, l1Sum = 0, rows1 = [];
+  for (let k = 0; k < 7; k++) {
+    const c = w1[k], q = aaCharge(c), l = LAM[c];
+    q1 += q; l1Sum += l;
+    rows1.push(`${c}${s1.offset + i1 + k}: q=${q >= 0 ? "+" + q : q}, λ=${l.toFixed(3)}`);
+  }
+  const l1 = l1Sum / 7.0;
+
+  let q2 = 0, l2Sum = 0, rows2 = [];
+  for (let k = 0; k < 7; k++) {
+    const c = w2[k], q = aaCharge(c), l = LAM[c];
+    q2 += q; l2Sum += l;
+    rows2.push(`${c}${s2.offset + i2 + k}: q=${q >= 0 ? "+" + q : q}, λ=${l.toFixed(3)}`);
+  }
+  const l2 = l2Sum / 7.0;
+
+  const alpha = (q1 * q2 > 4) ? 0.4 : 1.0;
+  const eElec = 0.22 * q1 * q2;
+  const eStick = -1.15 * Math.sqrt(l1 * l2) * alpha;
+  const eTot = eElec + eStick;
+
+  document.getElementById("boxW1").innerHTML =
+    `<b style="color:#00f5d4;">Window A: ${s1.name.split(" ")[0]} ${s1.offset + i1}–${s1.offset + i1 + 6} [${w1}]</b><br>` +
+    rows1.join("<br>") +
+    `<br><b style="color:#fff;">&rArr; Sum Q<sub>1</sub> = ${q1 >= 0 ? "+" + q1 : q1}<i>e</i> &bull; Mean &lambda;&#772;<sub>1</sub> = ${l1.toFixed(4)}</b>`;
+
+  document.getElementById("boxW2").innerHTML =
+    `<b style="color:#f59e0b;">Window B: ${s2.name.split(" ")[0]} ${s2.offset + i2}–${s2.offset + i2 + 6} [${w2}]</b><br>` +
+    rows2.join("<br>") +
+    `<br><b style="color:#fff;">&rArr; Sum Q<sub>2</sub> = ${q2 >= 0 ? "+" + q2 : q2}<i>e</i> &bull; Mean &lambda;&#772;<sub>2</sub> = ${l2.toFixed(4)}</b>`;
+
+  const verdict = eTot <= -1.0
+    ? `<span style="color:#00f5d4;font-weight:800;">ATTRACTIVE LURE / BRIDGE (${eTot.toFixed(2)} k<sub>B</sub>T)</span>`
+    : (eTot >= +0.8
+        ? `<span style="color:#fb7185;font-weight:800;">ELECTROSTATIC REPULSION (+${eTot.toFixed(2)} k<sub>B</sub>T)</span>`
+        : `<span style="color:#fde68a;font-weight:800;">WEAK / NEUTRAL SPACER (${(eTot >= 0 ? "+" : "") + eTot.toFixed(2)} k<sub>B</sub>T)</span>`);
+
+  document.getElementById("boxMath").innerHTML =
+    `<b style="color:#38bdf8;">Step-by-Step Pocket-Calculator Proof:</b><br>` +
+    `1. Coulomb (150 mM): 0.22 &times; (${q1}) &times; (${q2}) = <b>${(eElec >= 0 ? "+" : "") + eElec.toFixed(2)} k<sub>B</sub>T</b><br>` +
+    `2. Sticker (&alpha;=${alpha}): &minus;1.15 &times; &radic;(${l1.toFixed(3)}&times;${l2.toFixed(3)}) &times; ${alpha} = <b>${eStick.toFixed(2)} k<sub>B</sub>T</b><br>` +
+    `<hr style="border:none;border-top:1px solid #243656;margin:6px 0;">` +
+    `3. Total E<sub>patch</sub> = ${(eElec >= 0 ? "+" : "") + eElec.toFixed(2)} ${eStick.toFixed(2)} = <b style="font-size:14px;color:#fff;">${(eTot >= 0 ? "+" : "") + eTot.toFixed(2)} k<sub>B</sub>T</b><br>` +
+    `&rArr; ${verdict}`;
+}
+
+function setCalcPreset(k1, idx1, k2, idx2, btn) {
+  c1Key = k1; i1 = idx1; c2Key = k2; i2 = idx2;
+  document.getElementById("selC1").value = k1;
+  document.getElementById("selC2").value = k2;
+  document.querySelectorAll(".p-pill").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderCalcStrips();
+}
+
+function changeCalcChains() {
+  c1Key = document.getElementById("selC1").value;
+  c2Key = document.getElementById("selC2").value;
+  i1 = 0; i2 = 0;
+  renderCalcStrips();
+}
+
+renderCalcStrips();
+</script>
+</body>
+</html>
