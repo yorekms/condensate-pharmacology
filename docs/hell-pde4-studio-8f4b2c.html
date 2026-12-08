@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>PKA–PDE4 Bidirectional Firewall &amp; 80 nm Spine Studio — Collaborator Review Hub (Dr. Johannes W. Hell &amp; Colton Kelley)</title>
+<style>
+  :root {
+    --bg: #070d19; --panel: #0f172a; --card: #141f35; --border: #223250;
+    --text: #e2e8f0; --muted: #94a3b8; --sky: #38bdf8; --emerald: #10b981;
+    --amber: #f59e0b; --violet: #a78bfa; --rose: #fb7185;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: radial-gradient(circle at 18% 0%, #0d253d 0%, #0a1426 42%, #070d19 75%);
+    color: var(--text); min-height: 100vh; line-height: 1.56;
+  }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 28px 22px 72px; display: flex; flex-direction: column; gap: 24px; }
+
+  .top-nav { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+  .top-nav a {
+    text-decoration: none; font-size: 12.4px; font-weight: 700; padding: 7px 13px; border-radius: 9px;
+    background: #0f172a; border: 1px solid #334155; color: #cbd5e1; transition: .14s;
+  }
+  .top-nav a:hover { border-color: var(--sky); color: #fff; background: #162440; }
+  .top-nav a.active { background: linear-gradient(135deg, #0284c7, #2563eb); border-color: var(--sky); color: #fff; }
+
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #172554 100%);
+    border: 1px solid #2b416c; border-radius: 18px; padding: 26px 28px;
+    box-shadow: 0 18px 42px rgba(0,0,0,0.42);
+  }
+  .badge {
+    display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 11px; font-weight: 800;
+    letter-spacing: 0.06em; text-transform: uppercase; background: rgba(56,189,248,0.16);
+    color: var(--sky); border: 1px solid rgba(56,189,248,0.38); margin-bottom: 10px;
+  }
+  .hero h1 { font-size: clamp(22px, 2.7vw, 30px); color: #f8fafc; letter-spacing: -0.02em; line-height: 1.22; }
+  .byline { font-size: 14px; color: #fde68a; font-weight: 700; margin-top: 8px; }
+  .hero p { font-size: 13.8px; color: #cbd5e1; max-width: 1040px; margin-top: 8px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  a.btn {
+    display: inline-flex; align-items: center; gap: 7px; padding: 10px 16px; border-radius: 10px;
+    text-decoration: none; font-size: 13px; font-weight: 800; border: 1px solid #334155;
+    background: #1e293b; color: #f8fafc; transition: .15s;
+  }
+  a.btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+  a.btn.sky { background: linear-gradient(135deg, #0284c7, #2563eb); border: none; box-shadow: 0 4px 16px rgba(14,165,233,0.34); }
+  a.btn.emerald { background: linear-gradient(135deg, #059669, #047857); border: none; }
+  a.btn.violet { background: linear-gradient(135deg, #7c3aed, #4f46e5); border: none; }
+  a.btn.amber { background: linear-gradient(135deg, #b45309, #d97706); border: none; }
+
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 13px; padding: 14px 16px; border-top: 3px solid var(--sky); }
+  .kpi .v { font-size: 22px; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; }
+  .kpi .k { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--sky); margin-bottom: 3px; }
+  .kpi .d { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+
+  section.sec { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px; }
+  .sec-hdr { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px; margin-bottom: 16px; }
+  .sec-hdr h2 { font-size: 18.5px; font-weight: 800; color: #f8fafc; }
+  .sec-hdr .note { font-size: 12.4px; color: var(--muted); }
+
+  /* 9-Slide 4K Gallery */
+  .slides-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; }
+  @media (max-width: 500px) { .slides-grid { grid-template-columns: 1fr; } }
+  .slide-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    overflow: hidden; display: flex; flex-direction: column; transition: .16s;
+  }
+  .slide-card:hover { border-color: var(--sky); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0,0,0,0.45); }
+  .slide-img-box { position: relative; background: #fff; cursor: zoom-in; overflow: hidden; }
+  .slide-img-box img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+  .zoom-pill {
+    position: absolute; bottom: 8px; right: 9px; background: rgba(15,23,42,0.88);
+    color: #e2e8f0; padding: 3px 9px; border-radius: 999px; font-size: 10.8px; font-weight: 700;
+  }
+  .slide-meta { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+  .slide-num { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--sky); }
+  .slide-meta h3 { font-size: 14px; color: #f8fafc; line-height: 1.32; }
+  .slide-meta p { font-size: 12.1px; color: #94a3b8; line-height: 1.44; }
+  .slide-actions { margin-top: auto; padding-top: 8px; display: flex; gap: 8px; }
+  .mini-btn {
+    padding: 5px 10px; border-radius: 7px; font-size: 11.2px; font-weight: 700; text-decoration: none;
+    border: 1px solid #334155; background: #1e293b; color: #e2e8f0; cursor: pointer; font-family: inherit;
+  }
+  .mini-btn:hover { border-color: var(--sky); color: #fff; }
+  .mini-btn.pri { background: #0284c7; border-color: #38bdf8; color: #fff; }
+
+  /* Tables */
+  .tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: #091020; }
+  table.dtbl { width: 100%; border-collapse: collapse; font-size: 12.3px; }
+  table.dtbl th { background: #132038; color: #7dd3fc; padding: 9px 11px; text-align: left; font-weight: 800; border-bottom: 1px solid #2b3f66; }
+  table.dtbl td { padding: 8.5px 11px; border-bottom: 1px solid rgba(30,41,59,0.75); color: #cbd5e1; vertical-align: top; line-height: 1.46; }
+  table.dtbl tr:hover { background: rgba(56,189,248,0.06); }
+  .search-in { width: 100%; max-width: 420px; padding: 8px 12px; border-radius: 9px; border: 1px solid #334155; background: #091020; color: #f8fafc; font-size: 12.8px; margin-bottom: 12px; font-family: inherit; }
+  .search-in:focus { outline: none; border-color: var(--sky); }
+
+  /* Interactive Pan & Zoom Full-Screen 4K Lightbox */
+  .lb {
+    position: fixed; inset: 0; z-index: 999; background: rgba(4, 8, 18, 0.96);
+    display: none; flex-direction: column;
+  }
+  .lb.open { display: flex; }
+  .lb-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 18px; background: #0b1222; border-bottom: 1px solid var(--border);
+  }
+  .lb-title { font-size: 13.5px; font-weight: 800; color: #f8fafc; }
+  .lb-ctrls { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+  .lb-btn {
+    padding: 6px 11px; border-radius: 8px; border: 1px solid #334155; background: #162238;
+    color: #e2e8f0; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; font-family: inherit;
+  }
+  .lb-btn:hover { border-color: var(--sky); color: #fff; }
+  .lb-btn.close { background: #991b1b; border-color: #ef4444; color: #fff; }
+  .lb-stage {
+    flex: 1; overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center;
+    cursor: grab; user-select: none;
+  }
+  .lb-stage.dragging { cursor: grabbing; }
+  .lb-stage img {
+    max-width: 96vw; max-height: 86vh; transform-origin: center center; transition: transform 0.06s ease-out;
+    box-shadow: 0 12px 48px rgba(0,0,0,0.7); background: #fff; border-radius: 4px;
+  }
+  .lb-hint { font-size: 11.4px; color: var(--muted); padding: 6px 16px; background: #0b1222; border-top: 1px solid var(--border); text-align: center; }
+
+  footer { border-top: 1px solid var(--border); padding-top: 18px; font-size: 12.2px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  footer a { color: var(--sky); text-decoration: none; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top-nav" aria-label="Studio navigation">
+    <a href="johannes-hell-brief-8f4b2c.html">&larr; Paper #1 Review Brief</a>
+    <a class="active" href="hell-pde4-studio-8f4b2c.html">PKA–PDE4 80 nm Spine Studio (9-Slide Deck)</a>
+    <a href="pka-pde4-3d-viewer.html">Interactive 3D PDB Viewer (Public)</a>
+    <a href="spine-80nm-firewall-cockpit.html">80 nm Spine Firewall Cockpit (Public)</a>
+    <a href="index.html">Research Hub</a>
+  </nav>
+
+  <header class="hero">
+    <div class="badge">Unlisted Collaborator Review Studio • Prepared for Dr. Johannes W. Hell &amp; Colton Kelley (UC Davis)</div>
+    <h1>Postsynaptic PKA–PDE4 Bidirectional cAMP Firewall, Subtype Sorting &amp; 1:1 Substrate Channeling</h1>
+    <div class="byline">Matthew S. Yorek, M.S. — Research Scientist, Department of Anesthesiology, University of Virginia</div>
+    <p>Bridges <strong>Sim_P2</strong> (AKAP5–Ca<sub>V</sub>1.2 perisynaptic Donnan firewall &amp; 3G4G MD), <strong>Sim_P3</strong> (60/60 PSD-95 &times; 22 PDE subtype atlas, single-atom PDE4B Tyr274 gate, GRK5 PDZ3 wedge &amp; 80 nm nanocluster arrest), and active <strong>Sim_P5</strong> (800 ns explicit-water CHARMM36m PME megacomplexes). Click any slide below for full 4K pan-and-zoom inspection, or launch the live browser 3D PDB viewer and interactive spine kinetics cockpit.</p>
+    <div class="cta-row">
+      <a class="btn sky" href="pka-pde4-3d-viewer.html">Launch 6-Scene Interactive 3D Space-Filling PDB Viewer</a>
+      <a class="btn emerald" href="spine-80nm-firewall-cockpit.html">Launch Interactive 80 nm Spine Firewall &amp; Kinetics Cockpit</a>
+      <a class="btn violet" href="assets/hell_studio/Johannes_Hell_PKA_PDE4_Biochemistry_9Slide_Deck.pdf" target="_blank">Download 9-Slide Deck (.pdf, 5.9 MB)</a>
+      <a class="btn amber" href="assets/hell_studio/Johannes_Hell_PKA_PDE4_Biochemistry_9Slide_Deck.pptx" download>Download Editable Slides (.pptx, 5.3 MB)</a>
+      <a class="btn" href="assets/hell_studio/PKA_PDE4_Master_Experimental_Playbook.md" target="_blank">Experimental Playbook (.md)</a>
+    </div>
+  </header>
+
+  <div class="kpi-row">
+    <div class="kpi" style="border-top-color:var(--violet)">
+      <div class="k">Outside-In Firewall (Sim_P2 + P3)</div>
+      <div class="v">0.00–0.05%</div>
+      <div class="d">Off-target GluA1-Ser845 leak (1,667&times;–10,001&times; Ca<sub>V</sub>1.2 selectivity); 42 °C melt spikes leak 482&times; to 24.1% (rescued by PEP_STAB28).</div>
+    </div>
+    <div class="kpi" style="border-top-color:var(--sky)">
+      <div class="k">Inside-Out 1:1 Channeling (Sim_P5)</div>
+      <div class="v">52.6% (~100 ns)</div>
+      <div class="d">Direct cAMP transfer across 1.75 nm CNB-A to PDE4D5 cleft; resolves Sim_P3 P3C_10 uncoupled n=2 leak (50.4% core / 83.7% neck).</div>
+    </div>
+    <div class="kpi" style="border-top-color:var(--amber)">
+      <div class="k">Single-Atom UCR2 Gate (Sim_P3)</div>
+      <div class="v">3.59 vs. 7.52 Å</div>
+      <div class="d">PDE4B1 (3G45) Tyr274 is 97.3% locked at 37 °C; Y274F opens +3.93 Å to 0.0% locked (p = 1.2&times;10<sup>&minus;5</sup>); 42 °C loosens WT to 55.3%.</div>
+    </div>
+    <div class="kpi" style="border-top-color:var(--emerald)">
+      <div class="k">Live Sim_P5 CHARMM36m Readout</div>
+      <div class="v">2.69 Å / 2.64 Å</div>
+      <div class="d">At 14/50 ns unbiased explicit-water MD: active M3 holds Site 1 (2.69 Å) + pSer126 Site 2 (2.64 Å), while resting 3TNP M4 expels Site 2 (10.7–13.1 Å).</div>
+    </div>
+  </div>
+
+  <section class="sec" id="slides">
+    <div class="sec-hdr">
+      <h2>1. Complete 9-Slide Ultra-HD 4K Deck (Click Any Slide for Pan &amp; Scroll-Wheel Zoom)</h2>
+      <div class="note">Keyboard arrows (&larr; / &rarr;) switch slides in lightbox; mouse wheel zooms 1&times;–4&times; on 3840&times;2160 PNG plates.</div>
+    </div>
+    <div class="slides-grid" id="slidesGrid"></div>
+  </section>
+
+  <section class="sec" id="subtypes">
+    <div class="sec-hdr">
+      <h2>2. Resolution-Meaningful Postsynaptic PDE4 Subtype Comparison (Sim_P2 + Sim_P3 + Sim_P5)</h2>
+      <div class="note">Every structural difference resolved in Slides 3, 6, 7 and the live 3D viewer.</div>
+    </div>
+    <div class="tbl-wrap">
+      <table class="dtbl">
+        <thead>
+          <tr>
+            <th>Isoform (PDB)</th>
+            <th>Unique N-Exon &amp; 1:1 Anatomy</th>
+            <th>UCR2 Gate (140 ns MD)</th>
+            <th>Basal PSD-95 Zone (Sim_P3)</th>
+            <th>PKA Phospho-Switch</th>
+            <th>Primary Spine Role &amp; Falsifier</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b style="color:#e879f9">PDE4D9</b> (3G4G)</td>
+            <td>Short 20-aa N-tail; <b>NO RAID1</b>, <b>NO Site 1</b></td>
+            <td>Open Phe196 groove (0% locked; ready)</td>
+            <td>AKAP5 Rim Surfactant (K<sub>p</sub>=3.05, R/C=1.03)</td>
+            <td>pSer60: stays at rim (R/C=0.66); refines PSD-95 pitch to 69.9 nm</td>
+            <td>Outside-In rim moat (Ca<sub>V</sub>1.2 &rarr; GluA1 block); 42 °C melt vs. PEP_STAB28 (E-14)</td>
+          </tr>
+          <tr>
+            <td><b style="color:#c4b5fd">PDE4D5</b> (3G4G + 1E9K)</td>
+            <td>88-aa N-IDR + mint <b>RAID1 helix (1E9K)</b> + Site 1 (64–83)</td>
+            <td>Open Phe196 groove (0% locked; ~100 ns sink)</td>
+            <td>Strong basal wetting (K<sub>p</sub>=10.38, R/C=0.84)</td>
+            <td><b>pSer126: 7&times; inward core pull</b> (R/C 0.84&rarr;0.12, p=3.7&times;10<sup>&minus;5</sup>) + 1.75 nm dock</td>
+            <td>Inside-Out 1:1 PKA channeler (53% direct capture); PDE4D5(64–85), Sp-cAMPS + BS<sup>3</sup> (E-02–E-05)</td>
+          </tr>
+          <tr>
+            <td><b style="color:#a5b4fc">PDE4B1</b> (3G45 / 4WZI)</td>
+            <td>Long N-IDR (pS133) + <b>closed 35-aa gold UCR2 cap</b> (no RAID1)</td>
+            <td><b>97.3% locked (3.59 Å)</b> at 37 °C; 55.3% at 42 °C; Y274F 0% (7.52 Å)</td>
+            <td>Core-excluded basal (K<sub>p</sub>=0.19, &Delta;G=+1.05)</td>
+            <td><b>pSer133: 33&times; core recruitment</b> (K<sub>p</sub>=6.35, &Delta;&Delta;G=&minus;2.19, p=1.3&times;10<sup>&minus;5</sup>)</td>
+            <td>Delayed core brake &amp; dual-layer firewall seal (10,001&times; spec); Y274F, Nerandomilast vs. Zatolmilast (E-15)</td>
+          </tr>
+          <tr>
+            <td><b style="color:#7dd3fc">PDE4D8 / PDE2A3 / PDE4D4</b></td>
+            <td>Specialized PSD modifiers (1TP3 PDZ3, 4HTX N-Myr, 152-aa N-IDR)</td>
+            <td>Open grooves; GRK5 pS475E widens PDZ3 +0.62 Å (p=0.0055)</td>
+            <td>PDE2A3 high core (K<sub>p</sub>=16.0); PDE4D4 K<sub>p</sub>=19.8</td>
+            <td>GRK5 pushes PDE4D8 outward (R/C 0.56&rarr;1.72); PKA <b>evicts</b> PDE4D4 (&Delta;&Delta;G=+1.60) &amp; PDE10A2 (+1.74)</td>
+            <td>Opposite-sign droplet sorting controls (E-16) &amp; PDZ3 wedge test (E-17)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" id="playbook">
+    <div class="sec-hdr">
+      <h2>3. Master Experimental Falsification Catalog (E-01 through E-17)</h2>
+      <div class="note">Filter by keyword (e.g. "Sp-cAMPS", "42", "Tyr274", "RAID1", "STED", "BS3").</div>
+    </div>
+    <input class="search-in" id="expSearch" type="text" placeholder="Search experiments, peptides, mutants, or assays...">
+    <div class="tbl-wrap">
+      <table class="dtbl" id="expTbl">
+        <thead>
+          <tr><th style="width:68px">ID</th><th style="width:270px">Experiment</th><th>Primary Falsifiable Prediction</th><th style="width:165px">Modality / Priority</th></tr>
+        </thead>
+        <tbody id="expBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <div>Matthew S. Yorek, M.S. — University of Virginia Anesthesiology • RCSB PDB Coordinates: 3G45, 3G4G, 1E9K, 3KG2, 2RH1, 2SRC, 3GSL, 5JXB, 1KJW, 1CX4, 3TNP, 2IZX, 4MX3, 1AUI, 1G4M, 1J6Z</div>
+    <div><a href="pka-pde4-3d-viewer.html">3D PDB Viewer &rarr;</a> &nbsp;|&nbsp; <a href="spine-80nm-firewall-cockpit.html">80 nm Spine Cockpit &rarr;</a></div>
+  </footer>
+</div>
+
+<!-- Full-Screen Interactive Pan & Wheel-Zoom 4K Lightbox -->
+<div class="lb" id="lightbox">
+  <div class="lb-bar">
+    <div class="lb-title" id="lbTitle">Slide Preview</div>
+    <div class="lb-ctrls">
+      <button class="lb-btn" onclick="stepSlide(-1)">&larr; Prev</button>
+      <button class="lb-btn" onclick="stepSlide(1)">Next &rarr;</button>
+      <button class="lb-btn" onclick="adjustZoom(1.35)">Zoom +</button>
+      <button class="lb-btn" onclick="adjustZoom(1/1.35)">Zoom &minus;</button>
+      <button class="lb-btn" onclick="resetZoom()">Reset 1&times;</button>
+      <a class="lb-btn" id="lbRawLink" href="#" target="_blank">Open Raw 4K PNG</a>
+      <button class="lb-btn close" onclick="closeLB()">Close (Esc)</button>
+    </div>
+  </div>
+  <div class="lb-stage" id="lbStage"><img id="lbImg" src="" alt="Slide zoom view"></div>
+  <div class="lb-hint">Scroll wheel to zoom (1&times; – 4.5&times;) • Drag image to pan when zoomed • Arrow keys (&larr; / &rarr;) switch slides • Esc closes</div>
+</div>
+
+<script>
+const SLIDES = [
+  { id:"slide_01", n:"Slide 1", title:"Canonical PDE4D vs. Synaptic PDE4D5 AlphaFold DB v6 pLDDT & Peptide Probes", desc:"Exact exon-splice alignment (PDE4D4 Res 153 == PDE4D5 Res 89), Arg/Lys/Aromatic/Acidic barcode ticks, and Site 1 pLDDT trough (min 27.8) vs. PKA-RIIβ acidic linker." },
+  { id:"slide_02", n:"Slide 2", title:"All-Atom 3TNP -> 1CX4 Coincidence Gating & Site 1 / Site 2 Contact Matrices", desc:"1:1 heavy-atom comparison showing PKA-Cα sterically burying CNB-A Arg253–Lys265 at rest vs. cAMP-unmasked 1.75 nm cleft paired with Site 1 & Site 2 energy matrices." },
+  { id:"slide_03", n:"Slide 3 (Updated 1:1 Subtype PDB Spine)", title:"Layered 80 nm Spine: PDE4D9 Rim + 3G45 PDE4B1 Core + 1:1 PDE4D5 vs. Spillover", desc:"All-heavy-atom 0.22 Å SSAO model resolving PDE4D5 (mint RAID1), PDE4D9 (20-aa tail, no RAID1), and PDE4B1 (3G45 closed gold UCR2 Tyr274 cap) inside an 80 nm spine." },
+  { id:"slide_04", n:"Slide 4", title:"Ångström-Scale Helical Interlock (RAID1 -> Site 1/2 -> AKAP5) & CALVADOS-2 Theory", desc:"1 Å sidechain cutaway of the left-spine stack, Edmundson helical wheel (μ_H = 0.42), and explicit AlphaFold pLDDT + CALVADOS-2 + Debye–Hückel equations." },
+  { id:"slide_05", n:"Slide 5", title:"72,000-Trajectory 80 nm Spine Channeling Kinetics & 4-Scaffold Comparison", desc:"Stoichiometric confinement (0.004 free cAMP vs. 198 µM CNB-bound), smooth Green's-function residence density, and quantitative AKAP vs. PSD-95 vs. RIα LLPS kinetics." },
+  { id:"slide_06", n:"Slide 6 (Updated 4-Scaffold Atlas)", title:"True 1:1 All-Atom PDB Atlas of the Four Cellular cAMP/PKA–PDE Architectures", desc:"Identical 108×65 nm 1:1 windows comparing AKAP-only sarcolemma, PSD-95 LTD dead-zone (PDE4D5 + 3G45 PDE4B1), hybrid LTP core, and somatic 1,000 nm PKA-RIα droplet." },
+  { id:"slide_07", n:"Slide 7 (Unified Synthesis)", title:"Sim_P2 + Sim_P3 + Sim_P5: Outside-In PDE4D9/PDE4B1 Firewall vs. Inside-Out Channeling", desc:"Unites Sim_P2 42 °C fever melt (24.1% leak) & PEP_STAB28 rescue (0.00%), Sim_P3 P3C_10 stoichiometric rescue, opposite-sign PKA sorting, and 140 ns Tyr274 gate MD." },
+  { id:"slide_08", n:"Slide 8", title:"Chemical Reagent Toolkit (Sp-cAMPS, BS³, [³H]-cAMP, pSer126) & Wet-Lab Plan", desc:"ACS-1996 chemical structures paired with the four Tier 1 UC Davis biochemical falsification assays eliminating lysis-induced cAMP hydrolysis and C-subunit re-masking." },
+  { id:"slide_09", n:"Slide 9 (Supplemental)", title:"Calibration & Predicted Contact Matrix Atlas (2IZX, RAID1–RACK1, Site 1, PSD-95 SH3)", desc:"Six 18×20 CALVADOS-2 matrices calibrated against solved nanomolar complexes (2IZX X-ray contacts, 1E9K RAID1–RACK1) vs. predicted Site 1/PSD-95 interfaces and repulsive controls." },
+];
+
+const EXPS = [
+  ["E-01","Sim_P5 (800 ns Explicit CHARMM36m PME)","Tests Site 1/2 lifetimes, uncaged cAMP shuttling, 3TNP coincidence gate, Stab25 vs. PDE4D5(64–85), and AKAP5-only vs. Hybrid LTP.","GPU MD (Active: M3/M4 @ 14 ns)"],
+  ["E-02","Sp-cAMPS (50 µM) + Mg-ATP Pull-Down","PDE-resistant agonist stops lysis hydrolysis & Cα re-masking -> predicted ~5× surge in RIIβ–PDE4D5 pull-down.","Co-IP / Tier 1"],
+  ["E-03","BS³ (11.4 Å) Zero-Wash Covalent Trap","Cross-links PKA-RIIβ K265 to PDE4D5 K140 (Cα–Cα 11.8 Å) into a ~138 kDa covalent adduct prior to washing.","Western / Tier 1"],
+  ["E-04","Bulk Scavenger [³H]-cAMP Channeling","Intact pSer126-PDE4D5 + RIIβ maintains 50–70% scavenger-immune 5'-AMP plateau vs. 0% for PDE4D2/PDE4D9.","Enzymology / Tier 1"],
+  ["E-05","Fluorescence Polarization (FP) 60× Avidity","Measures Site 1 (~2.8 µM), Site 2 (~0.65 µM), and bivalent PDE4D5(1–160) (~42 nM) Kd + PDE4D5(64–85) displacement.","FP / ITC / Tier 1"],
+  ["E-06","pH 5.0–8.2 Dianionic pSer126 Titration","Sharp Henderson–Hasselbalch transition at pKa2 = 5.9 (−1e -> −2e) separating WT pSer126 from flat −1e S126E.","FP / Pull-Down / Tier 2"],
+  ["E-07","NaCl (50–500 mM) Zipper Salt Test","Separates salt-resistant Site 1 hydrophobic zipper (Leu65/66/70/Phe80) from salt-screened Site 2 electrostatic bridge.","FP / Pull-Down / Tier 2"],
+  ["E-08","RAID1 (L29A/V30A) & RACK1 Competition","Tests whether endogenous RACK1 sequesters PDE4D5 via RAID1 away from PKA-RIIβ or permits ternary assembly.","Co-IP / Tier 2"],
+  ["E-09","S100/P100 & PS/PIP₂ Liposome Partitioning","Tests whether unbound polybasic PDE4D5 (aa 42–88, +12/4 Phe) binds anionic membranes and transfers onto PKA-RIIβ.","Liposomes / Tier 2"],
+  ["E-10","Stab25 vs. PDE4D5(42–62)-Bind21 Hook Test","Resolves low-dose ternary ordering vs. high-dose Site 1 masking across polyanionic peptide lengths.","FP + Sim_P5 / Tier 2"],
+  ["E-11","2-Photon Uncaging + cAMPFIRE-L Spillover","TAT-PDE4D5(64–85) induces 27 nm spine-neck cAMP spillover into neighbor spines without catalytic inhibition.","Live Slice / Tier 3"],
+  ["E-12","GluA1-pS845 vs. CaV1.2-pS1928 & LTD Eviction","Disrupting Site 1 disproportionately elevates rim CaV1.2-pS1928; cLTD evicts AKAP5 while retaining PDE4D5/PDE4B1.","Slice Western / Tier 3"],
+  ["E-13","Cellulose SPOT 25-mer & Ala-Scan Arrays","Parallel far-Western footprinting of PDE4D5(1–160), PDE4D9, and PDE4B1 against RACK1, RIIβ, PSD-95 SH3, RIα, AKAP5.","SPOT Blot / Tier 1–2"],
+  ["E-14","42 °C Febrile Melt vs. PEP_STAB28 Rescue","Tests Sim_P2 prediction of 482× GluA1-pS845 leak surge at 42 °C (24.1%) and full 0.00% rescue by TAT-PEP_STAB28.","Slice FRET / Tier 1–2"],
+  ["E-15","PDE4B1 Tyr274Phe & Selective Inhibitors","Tests 3G45 single-atom cap opening (+3.93 Å, 97.3%->0%) and Zatolmilast (4D) vs. Nerandomilast (4B) selectivity.","HDX-MS / Slice / Tier 1–2"],
+  ["E-16","Opposite-Sign PKA Droplet Sorting Assay","Reconstituted PSD-95+Stargazin+AKAP5 droplets: PKA recruits PDE4B1 (33×) & pulls PDE4D5 (7×) while evicting PDE4D4/10A2.","Confocal / Tier 1–2"],
+  ["E-17","GRK5 PDZ3 Wedge & STED 80 nm Pitch","Tests β1AR pS475E opening PDZ3 (+0.62 Å) to release PDE4D8 outward & STED pitch shift (79.9 / 69.9 nm vs. 128.8 nm No-AKAP5).","FP + STED / Tier 2–3"],
+];
+
+const grid = document.getElementById("slidesGrid");
+SLIDES.forEach((s, idx) => {
+  const card = document.createElement("article");
+  card.className = "slide-card";
+  card.innerHTML = `
+    <div class="slide-img-box" onclick="openLB(${idx})">
+      <img src="assets/hell_studio/thumbs/${s.id}.jpg" loading="lazy" alt="${s.title}">
+      <span class="zoom-pill">Click to Zoom 4K</span>
+    </div>
+    <div class="slide-meta">
+      <div class="slide-num">${s.n}</div>
+      <h3>${s.title}</h3>
+      <p>${s.desc}</p>
+      <div class="slide-actions">
+        <button class="mini-btn pri" onclick="openLB(${idx})">Interactive 4K Zoom</button>
+        <a class="mini-btn" href="assets/hell_studio/slides/${s.id}.png" target="_blank">Raw 4K PNG</a>
+      </div>
+    </div>`;
+  grid.appendChild(card);
+});
+
+function renderExps(q="") {
+  const ql = q.trim().toLowerCase();
+  const rows = EXPS.filter(r => !ql || r.join(" ").toLowerCase().includes(ql));
+  document.getElementById("expBody").innerHTML = rows.map(r =>
+    `<tr><td><b style="color:#38bdf8">${r[0]}</b></td><td><b>${r[1]}</b></td><td>${r[2]}</td><td>${r[3]}</td></tr>`
+  ).join("");
+}
+renderExps();
+document.getElementById("expSearch").addEventListener("input", e => renderExps(e.target.value));
+
+// Interactive Pan & Wheel-Zoom Lightbox
+let lbIdx = 0, zoom = 1.0, panX = 0, panY = 0, dragging = false, sx = 0, sy = 0;
+const lb = document.getElementById("lightbox"), lbImg = document.getElementById("lbImg"), lbStage = document.getElementById("lbStage");
+
+function applyTransform() {
+  lbImg.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
+}
+function openLB(idx) {
+  lbIdx = idx;
+  const s = SLIDES[lbIdx];
+  lbImg.src = `assets/hell_studio/slides/${s.id}.png`;
+  document.getElementById("lbTitle").textContent = `${s.n} — ${s.title}`;
+  document.getElementById("lbRawLink").href = `assets/hell_studio/slides/${s.id}.png`;
+  resetZoom();
+  lb.classList.add("open");
+}
+function closeLB() { lb.classList.remove("open"); }
+function stepSlide(d) { openLB((lbIdx + d + SLIDES.length) % SLIDES.length); }
+function adjustZoom(f) { zoom = Math.max(1.0, Math.min(4.5, zoom * f)); if (zoom <= 1.01) { panX = 0; panY = 0; } applyTransform(); }
+function resetZoom() { zoom = 1.0; panX = 0; panY = 0; applyTransform(); }
+
+lbStage.addEventListener("wheel", e => {
+  e.preventDefault();
+  adjustZoom(e.deltaY < 0 ? 1.22 : 1 / 1.22);
+}, { passive: false });
+lbStage.addEventListener("mousedown", e => { if (zoom <= 1.01) return; dragging = true; sx = e.clientX - panX; sy = e.clientY - panY; lbStage.classList.add("dragging"); });
+window.addEventListener("mousemove", e => { if (!dragging) return; panX = e.clientX - sx; panY = e.clientY - sy; applyTransform(); });
+window.addEventListener("mouseup", () => { dragging = false; lbStage.classList.remove("dragging"); });
+window.addEventListener("keydown", e => {
+  if (!lb.classList.contains("open")) return;
+  if (e.key === "Escape") closeLB();
+  if (e.key === "ArrowRight") stepSlide(1);
+  if (e.key === "ArrowLeft") stepSlide(-1);
+});
+</script>
+</body>
+</html>
