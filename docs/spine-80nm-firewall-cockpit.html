@@ -3,161 +3,286 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>80 nm Spine Bidirectional cAMP Firewall &amp; PKA–PDE4 Kinetics Cockpit (Sim_P2 + Sim_P3 + Sim_P5)</title>
+<title>80 nm Spine Bidirectional cAMP Firewall &amp; PKA–PDE4 All-Atom PDB Cockpit (Sim_P2 + Sim_P3 + Sim_P5)</title>
 <style>
   :root {
-    --bg: #070b14; --panel: #0f172a; --card: #152036; --border: #243554;
+    --bg: #070c17; --panel: #0f172a; --card: #152138; --border: #243554;
     --text: #e2e8f0; --muted: #94a3b8; --cyan: #38bdf8; --amber: #f59e0b;
     --green: #10b981; --rose: #fb7185; --violet: #c084fc; --indigo: #818cf8;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
-  header { padding: 11px 18px; background: #0b1222; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-  header h1 { font-size: 15.5px; font-weight: 800; color: #f8fafc; }
-  header .sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
-  .nav-pills { display: flex; gap: 8px; flex-wrap: wrap; }
-  .nav-pills a { text-decoration: none; font-size: 11.5px; font-weight: 700; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: #131f36; color: #cbd5e1; transition: .14s; }
+
+  /* Compact Single-Row Top Header */
+  header { padding: 6px 14px; background: #0b1222; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  header h1 { font-size: 14px; font-weight: 800; color: #f8fafc; letter-spacing: -0.01em; }
+  header .sub { font-size: 10.6px; color: var(--muted); }
+  .nav-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .nav-pills a { text-decoration: none; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: #131f36; color: #cbd5e1; transition: .14s; }
   .nav-pills a:hover { border-color: var(--cyan); color: #fff; }
   .nav-pills a.hi { background: linear-gradient(135deg, #0284c7, #2563eb); border-color: var(--cyan); color: #fff; }
 
-  .layout { flex: 1; display: grid; grid-template-columns: 335px 1fr; gap: 12px; padding: 12px; max-width: 1840px; width: 100%; margin: 0 auto; }
-  aside { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 13px; display: flex; flex-direction: column; gap: 11px; }
-  .sec-title { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: var(--cyan); margin-bottom: 5px; }
-  .preset-list { display: flex; flex-direction: column; gap: 5px; }
-  .preset-btn { padding: 7px 9px; font-size: 11.2px; font-weight: 700; text-align: left; border-radius: 7px; border: 1px solid var(--border); background: var(--card); color: #e2e8f0; cursor: pointer; transition: 0.12s; font-family: inherit; }
-  .preset-btn:hover { border-color: var(--cyan); background: #1c2c48; }
-  .preset-btn.active { border-color: var(--amber); background: rgba(245,158,11,0.14); color: #fef3c7; box-shadow: inset 3px 0 0 var(--amber); }
+  .page { max-width: 1620px; width: 100%; margin: 0 auto; padding: 6px 12px 22px; display: flex; flex-direction: column; gap: 6px; }
 
-  .slider-row { display: flex; flex-direction: column; gap: 3px; margin-bottom: 7px; }
-  .slider-lbl { display: flex; justify-content: space-between; font-size: 11.2px; color: #cbd5e1; font-weight: 600; }
-  .slider-lbl span.val { color: var(--amber); font-weight: 800; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
-  input[type=range] { width: 100%; accent-color: var(--cyan); cursor: pointer; }
-  select { width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: #f8fafc; font-size: 11.5px; font-weight: 600; font-family: inherit; }
-
-  .workspace { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-  .kpi-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
-  .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; border-top: 2px solid var(--border); }
-  .kpi .k-lbl { font-size: 10.0px; text-transform: uppercase; letter-spacing: 0.45px; color: var(--muted); font-weight: 700; }
-  .kpi .k-val { font-size: 18px; font-weight: 800; margin-top: 3px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
-  .kpi .k-sub { font-size: 10.2px; color: #94a3b8; margin-top: 2px; line-height: 1.3; }
-
-  .top-grid { display: grid; grid-template-columns: 1.12fr 1fr; gap: 12px; }
-  .bot-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 12px; }
-  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-  .card-hdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .card-hdr h2 { font-size: 13px; font-weight: 800; color: #f8fafc; }
-  .tabs { display: flex; gap: 5px; flex-wrap: wrap; }
-  .tab-btn { padding: 4.5px 8.5px; font-size: 10.8px; font-weight: 700; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: #cbd5e1; cursor: pointer; font-family: inherit; }
-  .tab-btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
-  canvas { width: 100%; border-radius: 8px; background: #080e1c; border: 1px solid #1e293b; display: block; }
-  .inspector { background: #0b1324; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 11.4px; line-height: 1.45; color: #cbd5e1; min-height: 52px; }
-  .eq-pill { background: #0b1324; border: 1px solid #1e3a5f; border-radius: 8px; padding: 7px 10px; font-size: 11.1px; color: #bae6fd; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
-
-  table.subtbl { width: 100%; border-collapse: collapse; font-size: 11.1px; }
-  table.subtbl th { text-align: left; padding: 6px 7px; border-bottom: 1px solid var(--border); color: var(--cyan); font-weight: 800; background: #132038; }
-  table.subtbl td { padding: 6px 7px; border-bottom: 1px solid #1a263d; color: #cbd5e1; vertical-align: top; line-height: 1.38; }
-  table.subtbl tr:hover { background: #162238; }
-  .pill-tag { display: inline-block; padding: 1.5px 6px; border-radius: 999px; font-size: 10px; font-weight: 800; }
-
-  @media (max-width: 1200px) {
-    .layout, .top-grid, .bot-grid { grid-template-columns: 1fr; }
-    .kpi-strip { grid-template-columns: repeat(3, 1fr); }
+  /* Compact Single-Row One-Click Preset Bar */
+  .preset-bar {
+    display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 9px; padding: 5px 9px;
   }
+  .preset-lbl { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; color: var(--cyan); margin-right: 2px; }
+  .preset-btn {
+    padding: 3.5px 8.5px; font-size: 10.6px; font-weight: 700; border-radius: 999px;
+    border: 1px solid #2b3f66; background: var(--card); color: #cbd5e1; cursor: pointer; transition: 0.12s; font-family: inherit;
+  }
+  .preset-btn:hover { border-color: var(--cyan); color: #fff; background: #1c2d4b; }
+  .preset-btn.active { border-color: var(--amber); background: linear-gradient(135deg, #b45309, #d97706); color: #fff; box-shadow: 0 2px 10px rgba(245,158,11,0.28); }
+
+  /* Above-the-Fold Zero-Scroll Hero Stage: Huge All-Atom PDB Spine (Left) + Docked Live Sliders (Right) */
+  .hero-cockpit {
+    display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 10px; align-items: stretch;
+  }
+  @media (max-width: 1060px) { .hero-cockpit { grid-template-columns: 1fr; } }
+
+  .stage-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 9px 10px; display: flex; flex-direction: column; gap: 7px; min-width: 0;
+  }
+  .stage-hdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .stage-hdr h2 { font-size: 12.6px; font-weight: 800; color: #f8fafc; }
+  .tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+  .tab-btn { padding: 3.5px 8.5px; font-size: 10.6px; font-weight: 700; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: #cbd5e1; cursor: pointer; font-family: inherit; transition: .12s; }
+  .tab-btn:hover { border-color: var(--cyan); color: #fff; }
+  .tab-btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+
+  /* Compact Inline 6-KPI Bar Right Above the Spine Canvas */
+  .kpi-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  @media (max-width: 820px) { .kpi-strip { grid-template-columns: repeat(3, 1fr); } }
+  .kpi {
+    background: #0b1324; border: 1px solid #1e2f4d; border-radius: 8px; padding: 5px 8px;
+    border-top: 2px solid var(--border);
+  }
+  .kpi .k-lbl { font-size: 9.2px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kpi .k-val-row { display: flex; align-items: baseline; gap: 5px; margin-top: 1px; }
+  .kpi .k-val { font-size: 15.5px; font-weight: 900; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+  .kpi .k-delta { font-size: 9.5px; font-weight: 800; padding: 0.5px 4.5px; border-radius: 4px; }
+  .kpi .k-sub { font-size: 9.5px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .canvas-frame {
+    position: relative; width: 100%; border-radius: 9px; overflow: hidden;
+    border: 1px solid #334155; background: #e2e8f0;
+    box-shadow: inset 0 0 24px rgba(15, 23, 42, 0.12);
+    display: flex; justify-content: center;
+  }
+  #cvSpine { width: 100%; height: auto; max-height: calc(100vh - 235px); object-fit: contain; display: block; }
+
+  .stage-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    font-size: 10.6px; color: #cbd5e1; background: #0b1324; border: 1px solid #1e2f4d; border-radius: 7px; padding: 4.5px 9px;
+  }
+
+  /* Right Docked Live Controls (Always Visible Next to Spine — Zero Scrolling!) */
+  .ctrl-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 8px 11px; display: flex; flex-direction: column; gap: 5px;
+  }
+  .sec-title { font-size: 9.8px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.75px; color: var(--cyan); }
+  .slider-row { display: flex; flex-direction: column; gap: 1px; padding: 2px 0; border-bottom: 1px solid rgba(36,53,84,0.45); }
+  .slider-row:last-of-type { border-bottom: none; }
+  .slider-lbl { display: flex; justify-content: space-between; align-items: center; font-size: 10.9px; color: #e2e8f0; font-weight: 700; }
+  .slider-lbl span.val { color: var(--amber); font-weight: 800; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11px; }
+  .slider-hint { font-size: 9.3px; color: #94a3b8; line-height: 1.25; }
+  input[type=range] { width: 100%; height: 14px; accent-color: var(--cyan); cursor: pointer; }
+  select {
+    width: 100%; padding: 6px 8px; border-radius: 7px; border: 1px solid #334155;
+    background: var(--card); color: #f8fafc; font-size: 11.2px; font-weight: 700; font-family: inherit;
+  }
+
+  /* Live 3-Subtype Chips Right Inside Control Dock */
+  .sub-chips { display: flex; flex-direction: column; gap: 5px; margin-top: 2px; }
+  .sub-chip {
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    background: #0b1324; border: 1px solid #1e2f4d; border-radius: 7px; padding: 5.5px 8px; font-size: 10.8px;
+  }
+  .pill-tag { display: inline-block; padding: 1.5px 6px; border-radius: 999px; font-size: 9.6px; font-weight: 800; white-space: nowrap; }
+  .reset-row { display: flex; gap: 6px; margin-top: auto; padding-top: 4px; }
+  .btn-sm {
+    flex: 1; padding: 6px 8px; font-size: 11px; font-weight: 800; border-radius: 7px;
+    border: 1px solid #334155; background: #1e293b; color: #f8fafc; cursor: pointer; font-family: inherit; text-align: center; text-decoration: none;
+  }
+  .btn-sm:hover { border-color: var(--cyan); background: #263652; }
+  .btn-sm.pri { background: linear-gradient(135deg, #0284c7, #2563eb); border: none; }
+
+  /* Compact Tabbed Deep-Dive Panel Below the Main Cockpit */
+  .drawer-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 11px 13px; display: flex; flex-direction: column; gap: 9px;
+  }
+  .drawer-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 12px; align-items: start; }
+  @media (max-width: 980px) { .drawer-grid { grid-template-columns: 1fr; } }
+  canvas.sub-cv { width: 100%; border-radius: 8px; background: #080e1c; border: 1px solid #1e293b; display: block; }
+  .inspector { background: #0b1324; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 11.4px; line-height: 1.46; color: #cbd5e1; }
+
+  table.subtbl { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  table.subtbl th { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); color: var(--cyan); font-weight: 800; background: #132038; }
+  table.subtbl td { padding: 7px 8px; border-bottom: 1px solid #1a263d; color: #cbd5e1; vertical-align: top; line-height: 1.42; }
+  .hidden { display: none !important; }
 </style>
 </head>
 <body>
 <header>
   <div>
-    <h1>80 nm Spine Bidirectional cAMP Firewall &amp; PKA–PDE4 Kinetics Cockpit (Sim_P2 + Sim_P3 + Sim_P5)</h1>
-    <div class="sub">Live Donnan-Crowding Firewall (η_cond) + PDE4D9/PDE4B1 Outside-In Insulation + 1:1 pSer126-PDE4D5 Inside-Out Channeling + CALVADOS-2 Contact Matrix</div>
+    <h1>80 nm Spine Bidirectional cAMP Firewall &amp; PKA–PDE4 All-Atom PDB Cockpit</h1>
+    <div class="sub">True 1:1 Crystallographic PDB Sprites (3KG2, 2RH1, 2SRC, 1CX4, 3TNP, 3G4G, 1E9K, 3G45, 1AUI, 1J6Z) • Zero-Scroll Live Sliders Directly Beside Spine</div>
   </div>
   <div class="nav-pills">
     <a href="index.html">Research Hub</a>
-    <a href="preprints.html">Preprints Portal</a>
-    <a class="hi" href="pka-pde4-3d-viewer.html">Launch 3D Space-Filling PDB Viewer &rarr;</a>
+    <a href="preprints.html">Preprints</a>
+    <a class="hi" href="pka-pde4-3d-viewer.html">Open 3Dmol.js 3D PDB Viewer &rarr;</a>
   </div>
 </header>
 
-<div class="layout">
-  <aside>
-    <div>
-      <div class="sec-title">1. Experimental &amp; Genetic Presets</div>
-      <div class="preset-list" id="presetList"></div>
+<div class="page">
+  <!-- Compact One-Click Experimental Preset Bar -->
+  <div class="preset-bar" id="presetBar">
+    <span class="preset-lbl">Presets:</span>
+  </div>
+
+  <!-- ABOVE-THE-FOLD HERO COCKPIT: HUGE 1:1 ALL-ATOM PDB SPINE (LEFT) + STICKY SLIDERS (RIGHT) -->
+  <div class="hero-cockpit">
+    <div class="stage-card">
+      <div class="stage-hdr">
+        <h2>Live 1:1 All-Atom PDB 80 nm Spine</h2>
+        <div class="tabs">
+          <button class="tab-btn active" id="flow_both" onclick="setFlowMode('both')">Both Flows</button>
+          <button class="tab-btn" id="flow_out" onclick="setFlowMode('out')">Outside-In Only</button>
+          <button class="tab-btn" id="flow_in" onclick="setFlowMode('in')">Inside-Out Only</button>
+          <button class="tab-btn active" id="btn_ghost" onclick="toggleGhost()">WT Ghost: ON</button>
+        </div>
+      </div>
+
+      <!-- Inline 6-KPI Strip Directly Above Canvas -->
+      <div class="kpi-strip">
+        <div class="kpi" style="border-top-color:var(--cyan)">
+          <div class="k-lbl">Donnan η_cond</div>
+          <div class="k-val-row"><span class="k-val" id="k_eta" style="color:var(--cyan)">1.94</span></div>
+          <div class="k-sub" id="k_eta_sub">φ=0.24 • +31 mV</div>
+        </div>
+        <div class="kpi" style="border-top-color:var(--violet)">
+          <div class="k-lbl">GluA1 Leak (Out-In)</div>
+          <div class="k-val-row"><span class="k-val" id="k_leak" style="color:var(--green)">0.05%</span><span class="k-delta" id="d_leak"></span></div>
+          <div class="k-sub" id="k_leak_sub">1,667× Spec.</div>
+        </div>
+        <div class="kpi" style="border-top-color:var(--green)">
+          <div class="k-lbl">Direct Channeling</div>
+          <div class="k-val-row"><span class="k-val" id="k_chan" style="color:var(--green)">52.6%</span><span class="k-delta" id="d_chan"></span></div>
+          <div class="k-sub" id="k_chan_sub">1.75 nm (~100 ns)</div>
+        </div>
+        <div class="kpi" style="border-top-color:var(--rose)">
+          <div class="k-lbl">27 nm Neck Escape</div>
+          <div class="k-val-row"><span class="k-val" id="k_neck" style="color:var(--cyan)">17.0%</span><span class="k-delta" id="d_neck"></span></div>
+          <div class="k-sub" id="k_neck_sub">Rim Flood 17.7%</div>
+        </div>
+        <div class="kpi" style="border-top-color:var(--amber)">
+          <div class="k-lbl">PDE4B1 Tyr274 Cap</div>
+          <div class="k-val-row"><span class="k-val" id="k_y274" style="color:var(--amber)">97.3%</span></div>
+          <div class="k-sub" id="k_y274_sub">3.59 Å Locked</div>
+        </div>
+        <div class="kpi" style="border-top-color:var(--indigo)">
+          <div class="k-lbl">Site 1+2 Docked</div>
+          <div class="k-val-row"><span class="k-val" id="k_biv" style="color:var(--indigo)">96.6%</span></div>
+          <div class="k-sub" id="k_biv_sub">pS126 q=−1.97e</div>
+        </div>
+      </div>
+
+      <!-- 1:1 All-Heavy-Atom PDB Spine Canvas (1125 x 762 internal resolution!) -->
+      <div class="canvas-frame">
+        <canvas id="cvSpine" width="1125" height="762"></canvas>
+      </div>
+
+      <div class="stage-foot" id="spineLegendFoot">
+        <span><b style="color:#d946ef">● Pink</b> = Outside-In β₂AR–CaV1.2 burst &nbsp;|&nbsp; <b style="color:#14b8a6">● Teal</b> = Channeled 1:1 cAMP (~100 ns) &nbsp;|&nbsp; <b style="color:#f97316">● Orange</b> = Uncoupled spillover</span>
+        <span id="footDeltaSummary" style="font-weight:800;color:#38bdf8">Baseline WT 37 °C Physiological State</span>
+      </div>
     </div>
 
-    <div>
-      <div class="sec-title">2. Biophysical &amp; Pharmacological Sliders</div>
+    <!-- RIGHT DOCKED SLIDER CONTROLS (ZERO SCROLLING NEEDED!) -->
+    <aside class="ctrl-card">
+      <div class="sec-title">Live Perturbation Sliders (Watch Spine Left)</div>
+
       <div class="slider-row">
         <div class="slider-lbl"><span>Temperature (T)</span><span class="val" id="v_temp">37.0 °C</span></div>
         <input type="range" id="sl_temp" min="35.0" max="43.0" step="0.2" value="37.0">
+        <div class="slider-hint">37 °C condensed rim moat &rarr; 42 °C melts PDE4D9 &amp; loosens PDE4B1</div>
       </div>
-      <div class="slider-row">
-        <div class="slider-lbl"><span>Buffer pH (pSer126 pKa2 = 5.9)</span><span class="val" id="v_ph">7.40</span></div>
-        <input type="range" id="sl_ph" min="5.0" max="8.2" step="0.05" value="7.40">
-      </div>
-      <div class="slider-row">
-        <div class="slider-lbl"><span>Ionic Strength [NaCl]</span><span class="val" id="v_nacl">150 mM</span></div>
-        <input type="range" id="sl_nacl" min="50" max="500" step="10" value="150">
-      </div>
+
       <div class="slider-row">
         <div class="slider-lbl"><span>PEP_STAB28 Rim Stabilizer</span><span class="val" id="v_stab">0.0 µM</span></div>
         <input type="range" id="sl_stab" min="0" max="20" step="0.5" value="0">
+        <div class="slider-hint">Condenses PDE4D9 moat (φ 0.24&rarr;0.36); rescues 42 °C melt to 0.00%</div>
       </div>
+
       <div class="slider-row">
-        <div class="slider-lbl"><span>PDE4D5(64–85) Site 1 Disruptor</span><span class="val" id="v_disr">0.0 µM</span></div>
+        <div class="slider-lbl"><span>PDE4D5(64–85) Disruptor</span><span class="val" id="v_disr">0 µM</span></div>
         <input type="range" id="sl_disr" min="0" max="40" step="1" value="0">
+        <div class="slider-hint">Peels PDE4D5 off PKA-RIIβ₂ (~20 nm drift &rarr; 52% neck / 53% rim flood)</div>
       </div>
+
+      <div class="slider-row">
+        <div class="slider-lbl"><span>Buffer pH (pSer126 pKa2 = 5.9)</span><span class="val" id="v_ph">7.40</span></div>
+        <input type="range" id="sl_ph" min="5.0" max="8.2" step="0.05" value="7.40">
+        <div class="slider-hint">Protonating pSer126 (−2e &rarr; −1e) unlocks Site 2 clasp on CNB-A</div>
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-lbl"><span>Ionic Strength [NaCl]</span><span class="val" id="v_nacl">150 mM</span></div>
+        <input type="range" id="sl_nacl" min="50" max="500" step="10" value="150">
+        <div class="slider-hint">Screens Site 2 salt bridge while Site 1 hydrophobic zipper resists</div>
+      </div>
+
       <div class="slider-row">
         <div class="slider-lbl"><span>Rolipram Catalytic Block</span><span class="val" id="v_roli">0%</span></div>
         <input type="range" id="sl_roli" min="0" max="100" step="5" value="0">
+        <div class="slider-hint">Blocks catalytic Zn²⁺/Mg²⁺ pocket across all 3 PDE4 isoforms</div>
       </div>
+
       <div class="slider-row">
-        <div class="slider-lbl"><span>Scaffold &amp; Mutant State</span></div>
+        <div class="slider-lbl" style="margin-bottom:3px"><span>Scaffold / Genetic State</span></div>
         <select id="sel_mode">
           <option value="hybrid_wt">Hybrid AKAP5 + PSD-95 (80 nm LTP, WT pS126)</option>
           <option value="s126e">Hybrid 80 nm LTP + Phosphomimetic S126E (−1e)</option>
           <option value="s126a">Hybrid 80 nm LTP + Phospho-Null S126A (0e)</option>
-          <option value="s190a">ClinVar S190A Hypo-Condensed Rim (Sim_P2)</option>
-          <option value="y274f">PDE4B1-Y274F Single-Atom Gate Open (Sim_P3)</option>
+          <option value="s190a">ClinVar S190A Acrodysostosis (Hypo-Condensed Rim)</option>
+          <option value="y274f">PDE4B1-Y274F (Single-Atom UCR2 Gate Open)</option>
           <option value="akap_only">AKAP-Only Open Membrane (&gt;300 nm Sarcolemma)</option>
           <option value="psd95_ltd">PSD-95 Only LTD (Calcineurin Evicts AKAP5–PKA)</option>
         </select>
       </div>
-    </div>
 
-    <div class="eq-pill" id="eqBox">
-      η_cond = exp(+e·ψ_D / k_BT) · (1 − φ)/(1 + φ)<br>
-      f(pS126²⁻) = 1 / (1 + 10^(5.9 − pH))
-    </div>
-  </aside>
+      <!-- Compact Live Subtype Status Chips (Always visible while dragging!) -->
+      <div class="sec-title" style="margin-top:2px">Live 3-Isoform Molecular State</div>
+      <div class="sub-chips" id="subChips"></div>
 
-  <div class="workspace">
-    <div class="kpi-strip">
-      <div class="kpi" style="border-top-color:var(--cyan)"><div class="k-lbl">Donnan Factor η_cond</div><div class="k-val" id="k_eta" style="color:var(--cyan)">1.94</div><div class="k-sub" id="k_eta_sub">Branch A Facilitated Sink</div></div>
-      <div class="kpi" style="border-top-color:var(--violet)"><div class="k-lbl">Outside-In GluA1 Leak</div><div class="k-val" id="k_leak" style="color:var(--green)">0.05%</div><div class="k-sub" id="k_leak_sub">1,667× CaV1.2 Specificity</div></div>
-      <div class="kpi" style="border-top-color:var(--green)"><div class="k-lbl">Inside-Out Channeling</div><div class="k-val" id="k_chan" style="color:var(--green)">52.6%</div><div class="k-sub" id="k_chan_sub">Direct 1.75 nm (~100 ns)</div></div>
-      <div class="kpi" style="border-top-color:var(--rose)"><div class="k-lbl">27 nm Spine-Neck Escape</div><div class="k-val" id="k_neck" style="color:var(--cyan)">17.0%</div><div class="k-sub" id="k_neck_sub">Neighbor Spine Spillover</div></div>
-      <div class="kpi" style="border-top-color:var(--amber)"><div class="k-lbl">PDE4B1 Tyr274 Lock</div><div class="k-val" id="k_y274" style="color:var(--amber)">97.3%</div><div class="k-sub" id="k_y274_sub">3.59 Å Closed Cap (3G45)</div></div>
-      <div class="kpi" style="border-top-color:var(--indigo)"><div class="k-lbl">Bivalent Site 1+2 Occ.</div><div class="k-val" id="k_biv" style="color:var(--indigo)">96.6%</div><div class="k-sub" id="k_biv_sub">pSer126 q = −1.97e</div></div>
-    </div>
-
-    <div class="top-grid">
-      <div class="card">
-        <div class="card-hdr">
-          <h2>Live 80 nm Spine Bidirectional cAMP Particle Simulator</h2>
-          <div class="tabs">
-            <button class="tab-btn active" id="flow_both" onclick="setFlowMode('both')">Both Flows</button>
-            <button class="tab-btn" id="flow_out" onclick="setFlowMode('out')">Outside-In (Rim)</button>
-            <button class="tab-btn" id="flow_in" onclick="setFlowMode('in')">Inside-Out (Core)</button>
-          </div>
-        </div>
-        <canvas id="cvSpine" width="660" height="350"></canvas>
-        <div class="inspector" id="spineStatus"></div>
+      <div class="reset-row">
+        <button class="btn-sm" onclick="applyPreset('wt37')">Reset WT 37 °C</button>
+        <a class="btn-sm pri" href="#deepDive">Matrix &amp; Titrations &darr;</a>
       </div>
+    </aside>
+  </div>
 
-      <div class="card">
-        <div class="card-hdr">
-          <h2>Live CALVADOS-2 + Debye–Hückel Contact Matrix (Hover Any Residue Pair)</h2>
+  <!-- BELOW-THE-FOLD TABBED ANALYTICAL DRAWER (Zero Clutter Above!) -->
+  <section class="drawer-card" id="deepDive">
+    <div class="stage-hdr">
+      <h2>Deep-Dive Biochemistry &amp; Wet-Lab Falsification Analytics (Synced Live to Your Sliders Above)</h2>
+      <div class="tabs">
+        <button class="tab-btn active" id="dr_both" onclick="setDrawerTab('both')">Matrix + Titration Curves</button>
+        <button class="tab-btn" id="dr_sub" onclick="setDrawerTab('sub')">3-Isoform Table &amp; Diagnostic Falsifier</button>
+      </div>
+    </div>
+
+    <div class="drawer-grid" id="drawerPlots">
+      <div style="display:flex;flex-direction:column;gap:7px">
+        <div class="stage-hdr">
+          <span class="sec-title">CALVADOS-2 + Debye–Hückel Contact Matrix (Hover Any Cell)</span>
           <div class="tabs">
             <button class="tab-btn active" id="mx_site1" onclick="setMatrix('site1')">Site 1 (64–83)</button>
             <button class="tab-btn" id="mx_site2" onclick="setMatrix('site2')">Site 2 (pS126)</button>
@@ -166,75 +291,94 @@
             <button class="tab-btn" id="mx_ria" onclick="setMatrix('ria')">PKA-RIα Ctrl</button>
           </div>
         </div>
-        <canvas id="cvMatrix" width="580" height="350"></canvas>
-        <div class="inspector" id="mxInspect">Hover over any square in the residue-pair matrix to inspect exact CALVADOS-2 stickiness (λ_ij) and Debye–Hückel electrostatic energy U_ij (kcal/mol) at your active pH &amp; [NaCl].</div>
+        <canvas class="sub-cv" id="cvMatrix" width="580" height="315"></canvas>
+        <div class="inspector" id="mxInspect">Hover any square to inspect CALVADOS-2 stickiness (λ_ij) and Debye–Hückel electrostatic energy U_ij (kcal/mol) at your active pH &amp; [NaCl].</div>
       </div>
-    </div>
 
-    <div class="bot-grid">
-      <div class="card">
-        <div class="card-hdr">
-          <h2>Interactive Wet-Lab Titration &amp; Falsification Curves</h2>
+      <div style="display:flex;flex-direction:column;gap:7px">
+        <div class="stage-hdr">
+          <span class="sec-title">Live Wet-Lab Titration &amp; Falsification Curves</span>
           <div class="tabs">
-            <button class="tab-btn active" id="tr_ph" onclick="setTitration('ph')">pH 5.0–8.2 (pS126 vs S126E)</button>
-            <button class="tab-btn" id="tr_nacl" onclick="setTitration('nacl')">[NaCl] 50–500 mM</button>
-            <button class="tab-btn" id="tr_scav" onclick="setTitration('scav')">Bulk Scavenger Channeling</button>
-            <button class="tab-btn" id="tr_temp" onclick="setTitration('temp')">35–43 °C Thermal Melt</button>
+            <button class="tab-btn active" id="tr_ph" onclick="setTitration('ph')">pH 5–8.2</button>
+            <button class="tab-btn" id="tr_nacl" onclick="setTitration('nacl')">[NaCl]</button>
+            <button class="tab-btn" id="tr_scav" onclick="setTitration('scav')">Scavenger</button>
+            <button class="tab-btn" id="tr_temp" onclick="setTitration('temp')">35–43 °C Melt</button>
           </div>
         </div>
-        <canvas id="cvTitrate" width="620" height="255"></canvas>
-      </div>
-
-      <div class="card">
-        <div class="card-hdr">
-          <h2>Active Regime Readout: PDE4D9 vs. PDE4D5 vs. PDE4B1 Subtype Matrix</h2>
-        </div>
-        <table class="subtbl">
-          <thead>
-            <tr>
-              <th>Isoform (PDB)</th>
-              <th>N-Exon &amp; Gate</th>
-              <th>Active Spine Zone</th>
-              <th>Current State &amp; Role</th>
-            </tr>
-          </thead>
-          <tbody id="subBody"></tbody>
-        </table>
-        <div class="inspector" id="regimeNote" style="margin-top:auto"></div>
+        <canvas class="sub-cv" id="cvTitrate" width="580" height="315"></canvas>
+        <div class="inspector" id="regimeNote"></div>
       </div>
     </div>
-  </div>
+
+    <div id="drawerSub" class="hidden">
+      <table class="subtbl">
+        <thead>
+          <tr><th>Isoform (PDB)</th><th>1:1 Structural Signature</th><th>Active Spine Zone</th><th>Current Dynamic State</th><th>Diagnostic Falsifier</th></tr>
+        </thead>
+        <tbody id="subBody"></tbody>
+      </table>
+    </div>
+  </section>
 </div>
 
 <script>
 // =========================================================================
-// 1. Physics & Calibration Model (Anchored to Sim_P2 Table 2, Sim_P3 T1-4, Sim_P5)
+// 1. Load True 1:1 Crystallographic All-Heavy-Atom SSAO PDB Sprites (12.5 px/nm)
+// =========================================================================
+const SPR_BASE = "assets/hell_studio/sprites/";
+const SPR_NAMES = ["spine_shell_bg", "spr_akap_pka", "spr_pkaca", "spr_pde4d5", "spr_pde4d9", "spr_pde4b1_closed", "spr_pde4b1_open", "spr_calcineurin", "spr_akap_rim"];
+const SPR = {};
+let sprLoaded = 0;
+SPR_NAMES.forEach(nm => {
+  const img = new Image();
+  img.onload = () => { sprLoaded++; };
+  img.src = SPR_BASE + nm + ".png";
+  SPR[nm] = img;
+});
+
+// Exact 1:1 Coordinate Mapper matching render_cockpit_pdb_sprites.py (XLIM=[-45,+45], ZLIM=[-15,+46], 12.5 px/nm)
+const PX_PER_NM = 12.5;
+const X_MIN = -45.0, Z_MAX = 46.0;
+function nmToPx(x_nm, z_nm) {
+  return [(x_nm - X_MIN) * PX_PER_NM, (Z_MAX - z_nm) * PX_PER_NM];
+}
+function drawSpriteNm(ctx, name, x_nm, z_nm, alpha=1.0, rotRad=0.0) {
+  const im = SPR[name];
+  if (!im || !im.complete || !im.naturalWidth) return;
+  const [px, py] = nmToPx(x_nm, z_nm);
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.translate(px, py);
+  if (rotRad) ctx.rotate(rotRad);
+  ctx.drawImage(im, -im.naturalWidth / 2, -im.naturalHeight / 2);
+  ctx.restore();
+}
+
+// =========================================================================
+// 2. Quantitative Biophysics Engine (Anchored to Sim_P2 Table 2, Sim_P3 T1-4, Sim_P5)
 // =========================================================================
 const PRESETS = [
-  { id:"wt37", name:"WT 37 °C Layered Bidirectional Firewall", T:37.0, pH:7.40, nacl:150, stab:0, disr:0, roli:0, mode:"hybrid_wt" },
-  { id:"fever42", name:"42 °C Febrile Melt (Sim_P2: 482× Leak)", T:42.0, pH:7.40, nacl:150, stab:0, disr:0, roli:0, mode:"hybrid_wt" },
-  { id:"pepstab", name:"42 °C + 10 µM PEP_STAB28 Rescue (0.00% Leak)", T:42.0, pH:7.40, nacl:150, stab:10, disr:0, roli:0, mode:"hybrid_wt" },
-  { id:"disruptor", name:"+20 µM PDE4D5(64–85) Disruptor (Spillover)", T:37.0, pH:7.40, nacl:150, stab:0, disr:20, roli:0, mode:"hybrid_wt" },
-  { id:"rolipram", name:"+10 µM Rolipram (Catalytic Block)", T:37.0, pH:7.40, nacl:150, stab:0, disr:0, roli:85, mode:"hybrid_wt" },
-  { id:"s190a", name:"ClinVar S190A Acrodysostosis (Hypo-Cond)", T:37.0, pH:7.40, nacl:150, stab:0, disr:0, roli:0, mode:"s190a" },
-  { id:"y274f", name:"PDE4B1-Y274F (Single-Atom Gate Blown Open)", T:37.0, pH:7.40, nacl:150, stab:0, disr:0, roli:0, mode:"y274f" },
-  { id:"ltd", name:"PSD-95 Only LTD (Calcineurin Evicts AKAP5)", T:37.0, pH:7.40, nacl:150, stab:0, disr:0, roli:0, mode:"psd95_ltd" },
+  { id:"wt37",      name:"WT 37 °C",                T:37.0, pH:7.40, nacl:150, stab:0,  disr:0,  roli:0,  mode:"hybrid_wt" },
+  { id:"fever42",   name:"42 °C Melt (482×)",       T:42.0, pH:7.40, nacl:150, stab:0,  disr:0,  roli:0,  mode:"hybrid_wt" },
+  { id:"pepstab",   name:"42 °C + PEP_STAB28",      T:42.0, pH:7.40, nacl:150, stab:10, disr:0,  roli:0,  mode:"hybrid_wt" },
+  { id:"disruptor", name:"+PDE4D5(64–85)",          T:37.0, pH:7.40, nacl:150, stab:0,  disr:20, roli:0,  mode:"hybrid_wt" },
+  { id:"rolipram",  name:"+Rolipram Block",         T:37.0, pH:7.40, nacl:150, stab:0,  disr:0,  roli:85, mode:"hybrid_wt" },
+  { id:"s190a",     name:"ClinVar S190A",           T:37.0, pH:7.40, nacl:150, stab:0,  disr:0,  roli:0,  mode:"s190a" },
+  { id:"y274f",     name:"PDE4B1-Y274F",            T:37.0, pH:7.40, nacl:150, stab:0,  disr:0,  roli:0,  mode:"y274f" },
+  { id:"ltd",       name:"PSD-95 LTD (Evict)",      T:37.0, pH:7.40, nacl:150, stab:0,  disr:0,  roli:0,  mode:"psd95_ltd" },
 ];
 
-const state = { T:37.0, pH:7.40, nacl:150, stab:0, disr:0, roli:0, mode:"hybrid_wt", flow:"both", mx:"site1", titr:"ph", activePreset:"wt37" };
+const state = { T:37.0, pH:7.40, nacl:150, stab:0, disr:0, roli:0, mode:"hybrid_wt", flow:"both", showGhost:true, mx:"site1", titr:"ph", activePreset:"wt37" };
 
 function computeBiophysics(s = state) {
-  // 1. Dianionic pSer126 charge (pKa2 = 5.9) vs S126E (-1e) vs S126A (0e)
   const f2 = 1.0 / (1.0 + Math.pow(10, 5.9 - s.pH));
   let q_s126 = -(1.0 + f2);
   if (s.mode === "s126e") q_s126 = -1.0 / (1.0 + Math.pow(10, 4.25 - s.pH));
   if (s.mode === "s126a") q_s126 = 0.0;
 
-  // 2. Debye screening length & salt attenuation
   const kappa_rel = Math.sqrt(s.nacl / 150.0);
   const elec_scale = Math.exp(-0.55 * (kappa_rel - 1.0));
 
-  // 3. Sim_P2 Perisynaptic Donnan Firewall (phi, psi_D, eta_cond — exact 37 C WT=0.05%, 42 C=24.08%)
   const melt_frac = Math.min(1.0, 1.0 / (1.0 + Math.exp(-(s.T - 39.8) / 0.42)));
   const stab_boost = s.stab / (s.stab + 3.5);
   let phi_base = 0.24;
@@ -247,7 +391,6 @@ function computeBiophysics(s = state) {
   const psi_mV = psi_kbt * 26.7;
   const eta_cond = Math.exp(psi_kbt) * (1.0 - phi) / (1.0 + phi);
 
-  // Outside-In GluA1 leak anchored directly to Sim_P2 Table 2!
   const cat_eff = 1.0 - 0.88 * (s.roli / 100.0);
   let leak_pct = 0.05;
   if (s.mode === "psd95_ltd") {
@@ -263,15 +406,13 @@ function computeBiophysics(s = state) {
   leak_pct = Math.min(65.0, leak_pct);
   const spec_ratio = leak_pct < 0.015 ? 10001 : Math.round(98.0 / Math.max(0.01, leak_pct));
 
-  // 4. PDE4B1 UCR2 Tyr274 Lock (Sim_P3 P3B: 97.3% at 37 C -> 55.3% at 42 C -> 0.0% Y274F)
   let y274_lock = 97.3 - 42.0 * Math.max(0, Math.min(1.25, (s.T - 37.0) / 5.0));
   if (s.mode === "y274f") y274_lock = 0.0;
   y274_lock = Math.max(0.0, Math.min(99.0, y274_lock));
   const y274_dist = (s.mode === "y274f") ? 7.52 : (3.59 + 0.66 * Math.max(0, (s.T - 37.0) / 5.0));
 
-  // 5. Inside-Out Bivalent Site 1 + Site 2 Occupancy & Direct Channeling (Sim_P5)
   const site1_comp = 1.0 / (1.0 + Math.pow(s.disr / 3.0, 1.6));
-  const site1_salt = 0.52 + 0.48 * elec_scale; // hydrophobic zipper resists high salt!
+  const site1_salt = 0.52 + 0.48 * elec_scale;
   const site1_eff = (s.mode === "akap_only") ? 0.08 : site1_comp * site1_salt;
   const site2_eff = Math.pow(Math.abs(q_s126) / 1.97, 1.7) * Math.min(1.15, elec_scale);
   let biv_occ = (s.mode === "psd95_ltd") ? 0.0 : 100.0 * (site1_eff * (0.092 + 0.874 * site2_eff));
@@ -280,20 +421,324 @@ function computeBiophysics(s = state) {
   const neck_esc = (s.mode === "psd95_ltd") ? 3.5 : Math.min(84.0, 17.0 + 35.0 * (1.0 - biv_occ / 96.6) + 28.0 * (1.0 - cat_eff));
   const rim_flood = (s.mode === "psd95_ltd") ? 2.0 : Math.min(72.0, 17.7 + 35.6 * (1.0 - biv_occ / 96.6) + 18.0 * (1.0 - cat_eff));
 
-  return { phi, psi_kbt, psi_mV, eta_cond, leak_pct, spec_ratio, y274_lock, y274_dist, q_s126, biv_occ, direct_chan, neck_esc, rim_flood, cat_eff };
+  return { phi, psi_kbt, psi_mV, eta_cond, leak_pct, spec_ratio, y274_lock, y274_dist, q_s126, biv_occ, direct_chan, neck_esc, rim_flood, cat_eff, melt_frac, stab_boost };
+}
+
+// Smooth animation interpolation so PDB sprites glide smoothly as sliders move!
+const anim = { drift4d5: 0, meltSpread: 0, ltdLift: 0, t: 0 };
+const particles = [];
+
+function spawnParticles(bp) {
+  if (particles.length > 130) return;
+  if (state.flow === "both" || state.flow === "out") {
+    if (Math.random() < 0.46) {
+      const leaks = (Math.random() * 100) < Math.max(2.5, bp.leak_pct * 2.2);
+      particles.push({
+        kind: "out", x: -30.5 + (Math.random()-0.5)*4.0, z: 3.5 + Math.random()*3.0,
+        vx: (leaks ? 0.34 : 0.22) + Math.random()*0.14, vz: (leaks ? 0.06 : 0.14) + (Math.random()-0.5)*0.12,
+        life: leaks ? 120 : 48, leaks
+      });
+    }
+  }
+  if ((state.flow === "both" || state.flow === "in") && state.mode !== "psd95_ltd") {
+    if (Math.random() < 0.46) {
+      const channeled = (Math.random() * 100) < bp.direct_chan;
+      const toNeck = !channeled && (Math.random() < 0.52);
+      particles.push({
+        kind: "in", x: 11.2 + (Math.random()-0.5)*2.0, z: 16.5 + (Math.random()-0.5)*2.0,
+        vx: channeled ? 0.34 : (toNeck ? -0.18 + (Math.random()-0.5)*0.14 : 0.36 + Math.random()*0.15),
+        vz: channeled ? 0.04 : (toNeck ? 0.42 + Math.random()*0.12 : -0.11 + (Math.random()-0.5)*0.10),
+        life: channeled ? 22 : 115, channeled, toNeck
+      });
+    }
+  }
+}
+
+function drawPillTag(ctx, x_nm, z_nm, text, bg, fg, border) {
+  const [px, py] = nmToPx(x_nm, z_nm);
+  ctx.save();
+  ctx.font = "bold 13.5px -apple-system, BlinkMacSystemFont, sans-serif";
+  const w = ctx.measureText(text).width + 16;
+  const h = 23;
+  ctx.fillStyle = bg;
+  ctx.strokeStyle = border;
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.roundRect(px - w/2, py - h/2, w, h, 7);
+  ctx.fill(); ctx.stroke();
+  ctx.fillStyle = fg; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(text, px, py + 0.5);
+  ctx.restore();
+}
+
+function drawInhibitShield(ctx, x_nm, z_nm, frac) {
+  if (frac < 0.08) return;
+  const [px, py] = nmToPx(x_nm, z_nm);
+  ctx.save();
+  ctx.globalAlpha = Math.min(0.92, frac);
+  ctx.strokeStyle = "#dc2626"; ctx.lineWidth = 4.2;
+  ctx.fillStyle = "rgba(254, 226, 226, 0.45)";
+  ctx.beginPath(); ctx.arc(px, py, 24, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(px - 16, py - 16); ctx.lineTo(px + 16, py + 16); ctx.stroke();
+  ctx.restore();
+}
+
+function animateSpine() {
+  const cv = document.getElementById("cvSpine"), ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+  const bp = computeBiophysics();
+  anim.t += 0.05;
+
+  // Smooth spring targets for physical macromolecular motions!
+  const targetDrift = (state.mode === "psd95_ltd") ? 0.0 : (1.0 - bp.biv_occ / 96.6);
+  const targetMelt  = Math.max(0, Math.min(1.0, (0.24 - bp.phi) / 0.20));
+  const targetLtd   = (state.mode === "psd95_ltd") ? 1.0 : 0.0;
+  anim.drift4d5  += (targetDrift - anim.drift4d5) * 0.14;
+  anim.meltSpread += (targetMelt  - anim.meltSpread) * 0.14;
+  anim.ltdLift   += (targetLtd   - anim.ltdLift) * 0.14;
+
+  // 1. Crisp Scientific Clinical Spine Backdrop (Same high-contrast studio palette as Slides 3 & 6!)
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = "#e2e8f0"; ctx.fillRect(0, 0, W, H); // exterior margin
+  const [cx0, cy0] = nmToPx(0, 0);
+  const rPx = 40.0 * PX_PER_NM;
+
+  // Synaptic cleft below PSD membrane
+  const [, yCleft] = nmToPx(0, -4.4);
+  ctx.fillStyle = "#dbe4ee"; ctx.fillRect(0, yCleft, W, H - yCleft);
+
+  // Spine interior dome & 27 nm neck fill (shifts subtle tint for LTD dead-zone vs. active spillover!)
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx0, cy0, rPx, Math.PI, 0);
+  ctx.rect(cx0 - 13.5 * PX_PER_NM, 0, 27.0 * PX_PER_NM, cy0 - rPx * 0.90);
+  ctx.fillStyle = (state.mode === "psd95_ltd") ? "#e0f2fe" : (bp.leak_pct > 5 || bp.neck_esc > 35 ? "#fffbeb" : "#f8fafc");
+  ctx.fill();
+  ctx.clip(); // Clip all diffusion heatmaps strictly inside the 80 nm spine!
+
+  // 2. Dynamic Diffusive Concentration Plumes (Dramatically show Outside-In Leak vs. Inside-Out Spillover!)
+  // A. Left Perisynaptic Outside-In Rim Plume (confined at 37 C -> floods GluA1 core at 42 C / Rolipram!)
+  if (state.flow === "both" || state.flow === "out") {
+    const leakStrength = Math.min(1.0, Math.pow(bp.leak_pct / 24.0, 0.55));
+    const [rx, rz] = nmToPx(-30.0 + leakStrength * 20.0, 9.0 + leakStrength * 5.0);
+    const radOut = (11.0 + leakStrength * 26.0) * PX_PER_NM;
+    const gOut = ctx.createRadialGradient(rx, rz, 10, rx, rz, radOut);
+    if (leakStrength > 0.25) {
+      gOut.addColorStop(0, `rgba(225, 29, 72, ${0.42 * leakStrength})`);
+      gOut.addColorStop(0.55, `rgba(244, 63, 94, ${0.24 * leakStrength})`);
+      gOut.addColorStop(1, "rgba(244, 63, 94, 0)");
+    } else {
+      gOut.addColorStop(0, "rgba(217, 70, 239, 0.30)");
+      gOut.addColorStop(0.65, "rgba(217, 70, 239, 0.12)");
+      gOut.addColorStop(1, "rgba(217, 70, 239, 0)");
+    }
+    ctx.fillStyle = gOut; ctx.fillRect(0, 0, W, H);
+  }
+
+  // B. Right Core Inside-Out Plume (tight cyan cleft when docked -> orange-red flood up 27 nm neck & right CaV1.2 when uncoupled!)
+  if ((state.flow === "both" || state.flow === "in") && state.mode !== "psd95_ltd") {
+    if (anim.drift4d5 < 0.25 && state.roli < 30) {
+      const [kx, kz] = nmToPx(14.0, 17.0);
+      const gIn = ctx.createRadialGradient(kx, kz, 6, kx, kz, 8.5 * PX_PER_NM);
+      gIn.addColorStop(0, "rgba(20, 184, 166, 0.42)");
+      gIn.addColorStop(1, "rgba(20, 184, 166, 0)");
+      ctx.fillStyle = gIn; ctx.fillRect(0, 0, W, H);
+    } else {
+      const spill = Math.max(anim.drift4d5, state.roli / 100.0);
+      const [kx, kz] = nmToPx(14.0, 19.0);
+      const gSp = ctx.createRadialGradient(kx, kz, 12, kx, kz, (16.0 + spill * 22.0) * PX_PER_NM);
+      gSp.addColorStop(0, `rgba(234, 88, 12, ${0.42 * spill})`);
+      gSp.addColorStop(0.6, `rgba(249, 115, 22, ${0.22 * spill})`);
+      gSp.addColorStop(1, "rgba(249, 115, 22, 0)");
+      ctx.fillStyle = gSp; ctx.fillRect(0, 0, W, H);
+
+      // Neck escape glow
+      const [nx, nz] = nmToPx(4.0, 40.0);
+      const gNk = ctx.createRadialGradient(nx, nz, 8, nx, nz, 14.0 * PX_PER_NM);
+      gNk.addColorStop(0, `rgba(220, 38, 38, ${0.38 * spill})`);
+      gNk.addColorStop(1, "rgba(220, 38, 38, 0)");
+      ctx.fillStyle = gNk; ctx.fillRect(0, 0, W, H);
+    }
+  }
+
+  // C. PDE4D9 Condensed Rim Moat Halo (glows lush magenta/emerald when intact or PEP_STAB28-stabilized; vanishes at 42 C!)
+  if (anim.meltSpread < 0.85) {
+    const moatA = (1.0 - anim.meltSpread) * (0.28 + 0.24 * bp.stab_boost);
+    const [mx, mz] = nmToPx(-28.0, 13.5);
+    const gM = ctx.createRadialGradient(mx, mz, 12, mx, mz, (10.5 + 3.0 * bp.stab_boost) * PX_PER_NM);
+    const cM = bp.stab_boost > 0.35 ? `rgba(16, 185, 129, ${moatA})` : `rgba(192, 38, 211, ${moatA})`;
+    gM.addColorStop(0, cM); gM.addColorStop(1, "rgba(192,38,211,0)");
+    ctx.fillStyle = gM; ctx.fillRect(0, 0, W, H);
+  }
+  ctx.restore();
+
+  // 3. Composite Static All-Heavy-Atom PDB Spine Shell (Bilayers + F-Actin + GluA1 + PSD-95 + beta2AR + CaV1.2 + c-Src)
+  if (SPR.spine_shell_bg && SPR.spine_shell_bg.complete) {
+    ctx.drawImage(SPR.spine_shell_bg, 0, 0, W, H);
+  }
+
+  // 4. Optional WT Ghost Outlines (Shows exact displacement when sliders move PDE4D5, PDE4D9, or AKAP-PKA!)
+  if (state.showGhost && (anim.drift4d5 > 0.15 || anim.meltSpread > 0.25 || anim.ltdLift > 0.2)) {
+    if (anim.drift4d5 > 0.15) {
+      drawSpriteNm(ctx, "spr_pde4d5", 17.5, 19.0, 0.24);
+      const [gx1, gy1] = nmToPx(17.5, 19.0);
+      ctx.save(); ctx.strokeStyle = "#7c3aed"; ctx.setLineDash([5,4]); ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.arc(gx1, gy1, 36, 0, Math.PI*2); ctx.stroke(); ctx.restore();
+    }
+    if (anim.meltSpread > 0.25) {
+      drawSpriteNm(ctx, "spr_pde4d9", -29.5, 14.2, 0.22);
+    }
+  }
+
+  // 5. Dynamic All-Heavy-Atom PDB Protein Sprites!
+  // A. Rim AKAP5 + 3x PDE4D9 (Condense tightly with PEP_STAB28; scatter & melt at 42 C!)
+  drawSpriteNm(ctx, "spr_akap_rim", -28.0, 8.2);
+  const tight = 1.0 - 0.30 * bp.stab_boost;
+  const sM = anim.meltSpread;
+  const wob = Math.sin(anim.t) * (0.4 + 1.1 * sM);
+  const p4d9_pos = [
+    [-29.2 - 1.5*tight + sM*14.0 + wob, 14.8 + sM*13.5],
+    [-24.2 - 1.0*tight + sM*17.5 - wob, 18.8 + sM*11.0],
+    [-33.0 + 1.2*tight + sM*9.5  + wob*0.6, 11.4 + sM*16.0],
+  ];
+  p4d9_pos.forEach(([x9, z9], idx) => {
+    drawSpriteNm(ctx, "spr_pde4d9", x9, z9, 1.0, (idx - 1) * 0.25 + sM * (idx - 1) * 0.55);
+    drawInhibitShield(ctx, x9, z9, state.roli / 100.0);
+  });
+
+  // B. PDE4B1 (3G45 Gold Closed Cap vs. Open Lid Sprite!) — Core-flank PSD-95 barrier
+  const b1Sprite = (bp.y274_lock < 60) ? "spr_pde4b1_open" : "spr_pde4b1_closed";
+  const b1x = -13.2 - (state.mode === "s190a" ? 3.5 : 0);
+  const b1z = 13.8;
+  drawSpriteNm(ctx, b1Sprite, b1x, b1z);
+  drawInhibitShield(ctx, b1x, b1z, state.roli / 100.0);
+
+  // C. Right Core: AKAP5 + PKA-RIIb2 + PKA-Ca (lifts out 27 nm neck in LTD!) + Calcineurin (1AUI in LTD!)
+  const pkaX = 8.2 * (1 - anim.ltdLift) + 0.0 * anim.ltdLift;
+  const pkaZ = 16.0 * (1 - anim.ltdLift) + 39.5 * anim.ltdLift;
+  drawSpriteNm(ctx, "spr_akap_pka", pkaX, pkaZ);
+
+  if (anim.ltdLift > 0.25) {
+    drawSpriteNm(ctx, "spr_calcineurin", -2.5, 11.2, anim.ltdLift);
+    drawSpriteNm(ctx, "spr_pkaca", 3.8, 39.8, anim.ltdLift);
+  } else {
+    // Active PKA-Ca firing "First Bite" on GluA1-Ser845!
+    drawSpriteNm(ctx, "spr_pkaca", 4.5, 10.2, 1.0 - anim.ltdLift);
+    // Second PKA-Ca activating right CaV1.2 rim when Inside-Out channeling breaks!
+    if (bp.rim_flood > 28) {
+      const fA = Math.min(1.0, (bp.rim_flood - 25) / 25);
+      drawSpriteNm(ctx, "spr_pkaca", 31.8, 12.2, fA);
+    }
+  }
+
+  // D. PDE4D5 (3G4G + Mint RAID1 1E9K) — Physically glides from 1.75 nm lock cleanly inside the cytosol!
+  const p4d5X = (state.mode === "psd95_ltd") ? 14.0 : (17.5 + anim.drift4d5 * 4.5);
+  const p4d5Z = (state.mode === "psd95_ltd") ? 14.5 : (19.0 + anim.drift4d5 * 9.2);
+  drawSpriteNm(ctx, "spr_pde4d5", p4d5X, p4d5Z, 1.0, anim.drift4d5 * 0.35);
+  drawInhibitShield(ctx, p4d5X, p4d5Z - 1.2, state.roli / 100.0);
+
+  // Glowing Bivalent Site 1+2 Lock Bridge between PKA-RIIb2 and PDE4D5 when docked!
+  if (state.mode !== "psd95_ltd" && anim.drift4d5 < 0.35) {
+    const [bx1, by1] = nmToPx(11.4, 17.5);
+    const [bx2, by2] = nmToPx(p4d5X - 2.4, p4d5Z - 1.2);
+    ctx.save();
+    ctx.strokeStyle = "#0ea5e9"; ctx.lineWidth = 4.2; ctx.globalAlpha = 1.0 - anim.drift4d5 * 2.4;
+    ctx.beginPath(); ctx.moveTo(bx1, by1); ctx.lineTo(bx2, by2); ctx.stroke();
+    ctx.fillStyle = "#ef4444"; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.arc((bx1+bx2)/2, (by1+by2)/2, 6.2, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+
+  // 6. Live Animated cAMP Particles
+  spawnParticles(bp);
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.x += p.vx; p.z += p.vz; p.life--;
+    if (p.kind === "out" && !p.leaks && p.x > -28.0 && p.x < -12.0 && p.z > 8.0 && p.z < 24.0) {
+      if (Math.random() < 0.14 * bp.cat_eff) { particles.splice(i, 1); continue; }
+    }
+    const [px, py] = nmToPx(p.x, p.z);
+    ctx.save();
+    ctx.fillStyle = p.kind === "out" ? (p.leaks ? "#e11d48" : "#d946ef") : (p.channeled ? "#0d9488" : "#ea580c");
+    ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.arc(px, py, p.channeled ? 4.4 : 5.2, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.restore();
+    const rNow = Math.hypot(p.x, p.z);
+    if (p.life <= 0 || p.z > 45.5 || p.z < 0.8 || (rNow > 39.2 && Math.abs(p.x) > 13.0)) particles.splice(i, 1);
+  }
+
+  // 7. Crisp Live On-Spine Diagnostic Badges (So EVERY Change is Unmistakably Visible Directly on the Spine!)
+  // Top-Left: Outside-In Firewall Status
+  const outBad = bp.leak_pct >= 0.5;
+  drawPillTag(ctx, -27.5, 41.2,
+    outBad ? `OUTSIDE-IN BREACH: ${bp.leak_pct.toFixed(1)}% LEAK` : `OUTSIDE-IN INTACT: ${bp.leak_pct.toFixed(2)}% LEAK`,
+    outBad ? "rgba(185,28,28,0.94)" : "rgba(112,26,117,0.92)", "#ffffff", outBad ? "#fca5a5" : "#f0abfc");
+
+  // Top-Right: Inside-Out Channeling Status
+  const inBad = bp.direct_chan < 25 && state.mode !== "psd95_ltd";
+  drawPillTag(ctx, +27.5, 41.2,
+    state.mode === "psd95_ltd" ? "LTD DEAD-ZONE: AKAP5–PKA EVICTED" :
+    (inBad ? `UNCOUPLED: ${bp.neck_esc.toFixed(0)}% NECK / ${bp.rim_flood.toFixed(0)}% RIM` : `1:1 CHANNELED: ${bp.direct_chan.toFixed(1)}% (~100 ns)`),
+    state.mode === "psd95_ltd" ? "rgba(30,58,138,0.94)" : (inBad ? "rgba(194,65,12,0.95)" : "rgba(15,118,110,0.94)"),
+    "#ffffff", inBad ? "#fdba74" : "#5eead4");
+
+  // Direct Spine-Neck Escape Counter (when elevated!)
+  if (bp.neck_esc > 28 && state.mode !== "psd95_ltd") {
+    drawPillTag(ctx, 0.0, 42.2, `↑ ${bp.neck_esc.toFixed(0)}% NECK ESCAPE`, "rgba(220,38,38,0.94)", "#ffffff", "#fecaca");
+  } else {
+    drawPillTag(ctx, 0.0, 42.5, "27 nm Spine Neck", "rgba(255,255,255,0.90)", "#334155", "#94a3b8");
+  }
+
+  // Receptor Target Gauges & Key Isoform Tags
+  drawPillTag(ctx, -29.0, 22.8 + anim.meltSpread * 8.0,
+    anim.meltSpread > 0.55 ? "PDE4D9 MELTED (φ=0.04)" : (bp.stab_boost > 0.35 ? "PDE4D9 + PEP_STAB28" : "PDE4D9 Rim Moat"),
+    anim.meltSpread > 0.55 ? "#fef2f2" : "#fdf4ff", anim.meltSpread > 0.55 ? "#991b1b" : "#701a75", anim.meltSpread > 0.55 ? "#ef4444" : "#c026d3");
+
+  drawPillTag(ctx, b1x, b1z + 5.8,
+    bp.y274_lock < 10 ? "PDE4B1 Y274F (OPEN)" : (bp.y274_lock < 70 ? "PDE4B1 42°C (55%)" : "PDE4B1 (3G45 Gold Cap)"),
+    "#eef2ff", "#1e1b4b", bp.y274_lock < 60 ? "#f97316" : "#4338ca");
+
+  drawPillTag(ctx, p4d5X + 0.5, p4d5Z + 8.6,
+    anim.drift4d5 > 0.35 ? `PDE4D5 Uncoupled (+${(anim.drift4d5*18).toFixed(0)} nm)` : "PDE4D5 + RAID1 (1.75 nm)",
+    "#f5f3ff", "#4c1d95", "#7c3aed");
+
+  // Central GluA1 Receptor Meter (Bottom Center)
+  drawPillTag(ctx, +1.0, -9.8,
+    bp.leak_pct >= 1.0 ? `GluA1-Ser845 OFF-TARGET LEAK (${bp.leak_pct.toFixed(1)}%)` :
+    (state.mode === "psd95_ltd" ? "GluA1-Ser845 Dephosphorylated (LTD)" : "GluA1 AMPA (3KG2) • Localized 'First-Bite'"),
+    bp.leak_pct >= 1.0 ? "#dc2626" : (state.mode === "psd95_ltd" ? "#1e3a8a" : "#0f766e"), "#ffffff", "#ffffff");
+
+  // Left & Right CaV1.2 Labels
+  drawPillTag(ctx, -35.8, -8.5, "CaV1.2 (100% Hit)", "#fff1f2", "#9f1239", "#e11d48");
+  drawPillTag(ctx, +35.5, -8.5,
+    bp.rim_flood > 28 ? `CaV1.2 FLOOD (${bp.rim_flood.toFixed(0)}%)` : "CaV1.2 (Insulated)",
+    bp.rim_flood > 28 ? "#dc2626" : "#f8fafc", bp.rim_flood > 28 ? "#ffffff" : "#9f1239", "#e11d48");
+
+  // 10 nm Crystallographic Scale Bar (cleanly spaced left of GluA1 pill)
+  const [sx1, sy1] = nmToPx(-25.8, -10.8);
+  const [sx2]      = nmToPx(-15.8, -10.8);
+  ctx.save();
+  ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 4.0;
+  ctx.beginPath(); ctx.moveTo(sx1, sy1); ctx.lineTo(sx2, sy1);
+  ctx.moveTo(sx1, sy1-6); ctx.lineTo(sx1, sy1+6); ctx.moveTo(sx2, sy1-6); ctx.lineTo(sx2, sy1+6); ctx.stroke();
+  ctx.fillStyle = "#0f172a"; ctx.font = "bold 13px sans-serif"; ctx.textAlign = "center";
+  ctx.fillText("10 nm (1:1 PDB Scale)", (sx1+sx2)/2, sy1 - 10);
+  ctx.restore();
+
+  requestAnimationFrame(animateSpine);
 }
 
 // =========================================================================
-// 2. Live CALVADOS-2 + Debye-Huckel Residue-Pair Matrix Engine
+// 3. CALVADOS-2 Contact Matrix & Titration Curves (Synced to Live Sliders)
 // =========================================================================
 const LAM = { A:.338, C:.561, D:.093, E:.000, F:.891, G:.754, H:.466, I:.513, K:.138, L:.555, M:.517, N:.371, P:.347, Q:.393, R:.741, S:.447, T:.371, V:.294, W:1.033, Y:.951, Z:.040 };
 const CHG_BASE = { R:+1, K:+1, D:-1, E:-1, H:+0.1 };
 const MX_DATA = {
   site1: { title:"PDE4D5 Site 1 (P64–T83) × PKA-RIIβ Linker (F76–P95)", seqA:"PRLLRRMLSSNIPKQRRFTV", numA:64, lblA:"PDE4D5 Site 1", seqB:"FAEEPLQSDSEDGEEEEAAP", numB:76, lblB:"PKA-RIIβ Linker" },
-  site2: { title:"PDE4D5 Site 2 (Q122–S141, pS126=Z) × PKA-RIIβ CNB-A (D248–Y267)", seqA:"QRESZLYQRSDSQDYFKYKS", numA:122, lblA:"PDE4D5 Site 2 (Z=pS126)", seqB:"DMYETLRNKYERTRKVIKNY", numB:248, lblB:"RIIβ CNB-A αB–αC" },
+  site2: { title:"PDE4D5 Site 2 (Q122–S141, pS126=Z) × PKA-RIIβ CNB-A (D248–Y267)", seqA:"QRESZLYQRSDSQDYFKYKS", numA:122, lblA:"PDE4D5 Site 2", seqB:"DMYETLRNKYERTRKVIKNY", numB:248, lblB:"RIIβ CNB-A" },
   "2izx": { title:"Benchmark PDB 2IZX: AKAP Helix × PKA-RII D/D (Kd ~ 2 nM)", seqA:"LIEEAASRIVDAVIEQVKAA", numA:1, lblA:"AKAP (2IZX)", seqB:"SHIQIPPGLTELLQGYTVEV", numB:1, lblB:"PKA-RII D/D" },
-  psd95: { title:"PDE4D5 Upstream (R42–S61) × PSD-95 SH3 Loop (1KJW, E464–P483)", seqA:"RKVPKLSPVISKQRFVKGAS", numA:42, lblA:"PDE4D5 (42–61)", seqB:"ETKLDDEEWWDARRLSGYVP", numB:464, lblB:"PSD-95 SH3 (1KJW)" },
-  ria:   { title:"Repulsive Control: PDE4D5 Site 1 × PKA-RIα Linker (P80–A99)", seqA:"PRLLRRMLSSNIPKQRRFTV", numA:64, lblA:"PDE4D5 Site 1", seqB:"PPPPNPKGRRRRGAI SAEVY".replace(" ",""), numB:80, lblB:"PKA-RIα Linker" },
+  psd95: { title:"PDE4D5 Upstream (R42–S61) × PSD-95 SH3 Loop (1KJW, E464–P483)", seqA:"RKVPKLSPVISKQRFVKGAS", numA:42, lblA:"PDE4D5 (42–61)", seqB:"ETKLDDEEWWDARRLSGYVP", numB:464, lblB:"PSD-95 SH3" },
+  ria:   { title:"Repulsive Control: PDE4D5 Site 1 × PKA-RIα Linker (P80–A99)", seqA:"PRLLRRMLSSNIPKQRRFTV", numA:64, lblA:"PDE4D5 Site 1", seqB:"PPPPNPKGRRRRGAISAEVY", numB:80, lblB:"PKA-RIα Linker" },
 };
 let lastMxGrid = null;
 
@@ -302,32 +747,22 @@ function aaCharge(aa, pH) {
   if (aa === "H") return 1.0 / (1.0 + Math.pow(10, pH - 6.0));
   return CHG_BASE[aa] || 0;
 }
-
 function pairEnergy(aa1, aa2, nacl, pH) {
   const l1 = LAM[aa1] ?? 0.4, l2 = LAM[aa2] ?? 0.4;
   const u_hyd = -0.82 * Math.sqrt(l1 * l2);
   const q1 = aaCharge(aa1, pH), q2 = aaCharge(aa2, pH);
-  const lD = 0.785 / Math.sqrt(nacl / 150.0); // nm Debye length
+  const lD = 0.785 / Math.sqrt(nacl / 150.0);
   const u_dh = (q1 * q2) * 1.15 * Math.exp(-0.55 / lD) / Math.exp(-0.55 / 0.785);
   return { u: u_hyd + u_dh, u_hyd, u_dh, q1, q2, l1, l2 };
 }
-
 function energyToColor(u) {
-  // Blue (-) attraction -> white (0) -> Red (+) repulsion
   const t = Math.max(-1, Math.min(1, u / 1.45));
   if (t < 0) {
     const a = -t;
-    const r = Math.round(248 * (1 - a) + 29 * a);
-    const g = Math.round(250 * (1 - a) + 78 * a);
-    const b = Math.round(252 * (1 - a) + 216 * a);
-    return `rgb(${r},${g},${b})`;
-  } else {
-    const a = t;
-    const r = Math.round(248 * (1 - a) + 220 * a);
-    const g = Math.round(250 * (1 - a) + 38 * a);
-    const b = Math.round(252 * (1 - a) + 38 * a);
-    return `rgb(${r},${g},${b})`;
+    return `rgb(${Math.round(248*(1-a)+29*a)},${Math.round(250*(1-a)+78*a)},${Math.round(252*(1-a)+216*a)})`;
   }
+  const a = t;
+  return `rgb(${Math.round(248*(1-a)+220*a)},${Math.round(250*(1-a)+38*a)},${Math.round(252*(1-a)+38*a)})`;
 }
 
 function drawMatrix() {
@@ -336,43 +771,37 @@ function drawMatrix() {
   ctx.clearRect(0, 0, W, H);
   const md = MX_DATA[state.mx];
   const nA = md.seqA.length, nB = md.seqB.length;
-  const x0 = 66, y0 = 36, cw = (W - 145) / nB, ch = (H - 76) / nA;
+  const x0 = 62, y0 = 32, cw = (W - 140) / nB, ch = (H - 68) / nA;
   lastMxGrid = { x0, y0, cw, ch, nA, nB, md };
 
-  ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 11.5px sans-serif"; ctx.textAlign = "left";
-  ctx.fillText(md.title + `  (pH ${state.pH.toFixed(2)}, ${state.nacl} mM NaCl)`, 12, 18);
+  ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 11px sans-serif"; ctx.textAlign = "left";
+  ctx.fillText(md.title + ` (pH ${state.pH.toFixed(2)}, ${state.nacl} mM)`, 10, 17);
 
   for (let i = 0; i < nA; i++) {
     for (let j = 0; j < nB; j++) {
-      const res = pairEnergy(md.seqA[i], md.seqB[j], state.nacl, state.pH);
-      ctx.fillStyle = energyToColor(res.u);
+      ctx.fillStyle = energyToColor(pairEnergy(md.seqA[i], md.seqB[j], state.nacl, state.pH).u);
       ctx.fillRect(x0 + j * cw, y0 + i * ch, cw - 0.8, ch - 0.8);
     }
-    ctx.fillStyle = "#cbd5e1"; ctx.font = "bold 9.5px monospace"; ctx.textAlign = "right";
-    ctx.fillText((md.seqA[i]==="Z"?"pS":md.seqA[i]) + (md.numA + i), x0 - 5, y0 + i * ch + ch * 0.72);
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "bold 9px monospace"; ctx.textAlign = "right";
+    ctx.fillText((md.seqA[i]==="Z"?"pS":md.seqA[i]) + (md.numA + i), x0 - 4, y0 + i * ch + ch * 0.72);
   }
   for (let j = 0; j < nB; j++) {
-    ctx.fillStyle = "#cbd5e1"; ctx.font = "bold 9.5px monospace"; ctx.textAlign = "center";
-    ctx.fillText(md.seqB[j], x0 + j * cw + cw * 0.5, y0 + nA * ch + 13);
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "bold 9px monospace"; ctx.textAlign = "center";
+    ctx.fillText(md.seqB[j], x0 + j * cw + cw * 0.5, y0 + nA * ch + 12);
     if (j % 3 === 0) {
       ctx.fillStyle = "#94a3b8"; ctx.font = "8.5px monospace";
-      ctx.fillText(md.numB + j, x0 + j * cw + cw * 0.5, y0 + nA * ch + 25);
+      ctx.fillText(md.numB + j, x0 + j * cw + cw * 0.5, y0 + nA * ch + 23);
     }
   }
-
-  // Colorbar with explicit RED (+) REPULSION / BLUE (-) ATTRACTION badges!
-  const bx = W - 56, by = y0 + 24, bw = 16, bh = nA * ch - 48;
+  const bx = W - 54, by = y0 + 22, bw = 15, bh = nA * ch - 44;
   for (let k = 0; k <= bh; k++) {
-    const u = 1.45 - 2.90 * (k / bh);
-    ctx.fillStyle = energyToColor(u);
+    ctx.fillStyle = energyToColor(1.45 - 2.90 * (k / bh));
     ctx.fillRect(bx, by + k, bw, 1.5);
   }
   ctx.strokeStyle = "#475569"; ctx.strokeRect(bx, by, bw, bh);
-  ctx.textAlign = "center"; ctx.font = "bold 9.5px sans-serif";
-  ctx.fillStyle = "#fca5a5"; ctx.fillText("RED (+)", bx + bw/2, by - 14);
-  ctx.fillText("REPULSION", bx + bw/2, by - 4);
-  ctx.fillStyle = "#93c5fd"; ctx.fillText("BLUE (−)", bx + bw/2, by + bh + 13);
-  ctx.fillText("ATTRACTION", bx + bw/2, by + bh + 23);
+  ctx.textAlign = "center"; ctx.font = "bold 9px sans-serif";
+  ctx.fillStyle = "#fca5a5"; ctx.fillText("RED (+)", bx + bw/2, by - 13); ctx.fillText("REPULSION", bx + bw/2, by - 3);
+  ctx.fillStyle = "#93c5fd"; ctx.fillText("BLUE (−)", bx + bw/2, by + bh + 12); ctx.fillText("ATTRACTION", bx + bw/2, by + bh + 22);
 }
 
 document.getElementById("cvMatrix").addEventListener("mousemove", (ev) => {
@@ -385,33 +814,26 @@ document.getElementById("cvMatrix").addEventListener("mousemove", (ev) => {
   if (i >= 0 && i < nA && j >= 0 && j < nB) {
     const a1 = md.seqA[i], a2 = md.seqB[j];
     const e = pairEnergy(a1, a2, state.nacl, state.pH);
-    const n1 = (a1==="Z"?"pSer":a1) + (md.numA + i), n2 = a2 + (md.numB + j);
     const col = e.u < -0.35 ? "#60a5fa" : (e.u > 0.35 ? "#fb7185" : "#e2e8f0");
     document.getElementById("mxInspect").innerHTML =
-      `<b>${md.lblA} ${n1}</b> (q=${e.q1.toFixed(2)}e, λ=${e.l1.toFixed(2)}) &harr; <b>${md.lblB} ${n2}</b> (q=${e.q2.toFixed(2)}e, λ=${e.l2.toFixed(2)}) &nbsp;|&nbsp; ` +
-      `<span style="color:${col};font-weight:800">U_total = ${e.u.toFixed(2)} kcal/mol</span> (Hydrophobic/Stickiness: ${e.u_hyd.toFixed(2)}, Debye–Hückel: ${e.u_dh>=0?"+":""}${e.u_dh.toFixed(2)})`;
+      `<b>${md.lblA} ${(a1==="Z"?"pSer":a1)+(md.numA+i)}</b> (q=${e.q1.toFixed(2)}e, λ=${e.l1.toFixed(2)}) &harr; ` +
+      `<b>${md.lblB} ${a2+(md.numB+j)}</b> (q=${e.q2.toFixed(2)}e, λ=${e.l2.toFixed(2)}) &nbsp;|&nbsp; ` +
+      `<span style="color:${col};font-weight:800">U_ij = ${e.u.toFixed(2)} kcal/mol</span> (Hyd: ${e.u_hyd.toFixed(2)}, Elec: ${e.u_dh>=0?"+":""}${e.u_dh.toFixed(2)})`;
   }
 });
 
-// =========================================================================
-// 3. Live Titration Curves Panel
-// =========================================================================
 function drawTitration() {
   const cv = document.getElementById("cvTitrate"), ctx = cv.getContext("2d");
   const W = cv.width, H = cv.height;
   ctx.clearRect(0, 0, W, H);
-  const pL = 56, pR = 24, pT = 30, pB = 38, pw = W - pL - pR, ph = H - pT - pB;
+  const pL = 52, pR = 22, pT = 30, pB = 36, pw = W - pL - pR, ph = H - pT - pB;
 
   ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 1;
-  for (let g = 0; g <= 4; g++) {
-    const gy = pT + ph * (g / 4);
-    ctx.beginPath(); ctx.moveTo(pL, gy); ctx.lineTo(W - pR, gy); ctx.stroke();
-  }
-  ctx.strokeStyle = "#475569"; ctx.beginPath(); ctx.moveTo(pL, pT); ctx.lineTo(pL, H - pB); ctx.lineTo(W - pR, H - pB); ctx.stroke();
+  for (let g = 0; g <= 4; g++) { const gy = pT + ph * (g/4); ctx.beginPath(); ctx.moveTo(pL, gy); ctx.lineTo(W-pR, gy); ctx.stroke(); }
+  ctx.strokeStyle = "#475569"; ctx.beginPath(); ctx.moveTo(pL, pT); ctx.lineTo(pL, H-pB); ctx.lineTo(W-pR, H-pB); ctx.stroke();
 
   function plotCurve(xs, ys, xMin, xMax, yMin, yMax, col, dash=[]) {
-    ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 2.6; ctx.setLineDash(dash);
-    ctx.beginPath();
+    ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 2.6; ctx.setLineDash(dash); ctx.beginPath();
     xs.forEach((x, idx) => {
       const px = pL + ((x - xMin) / (xMax - xMin)) * pw;
       const py = pT + ph - ((ys[idx] - yMin) / (yMax - yMin)) * ph;
@@ -419,210 +841,67 @@ function drawTitration() {
     });
     ctx.stroke(); ctx.restore();
   }
-
   function vMarker(xVal, xMin, xMax, lbl) {
     const px = pL + ((xVal - xMin) / (xMax - xMin)) * pw;
-    ctx.save(); ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 1.6; ctx.setLineDash([4,4]);
-    ctx.beginPath(); ctx.moveTo(px, pT); ctx.lineTo(px, H - pB); ctx.stroke();
+    ctx.save(); ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 1.8; ctx.setLineDash([4,4]);
+    ctx.beginPath(); ctx.moveTo(px, pT); ctx.lineTo(px, H-pB); ctx.stroke();
     ctx.fillStyle = "#fde68a"; ctx.font = "bold 10.5px sans-serif"; ctx.textAlign = "center";
-    ctx.fillText(lbl, Math.max(pL+30, Math.min(W-pR-30, px)), pT - 6);
-    ctx.restore();
+    ctx.fillText(lbl, Math.max(pL+34, Math.min(W-pR-34, px)), pT - 6); ctx.restore();
   }
 
-  ctx.fillStyle = "#94a3b8"; ctx.font = "bold 10.5px sans-serif"; ctx.textAlign = "right";
+  ctx.font = "bold 10.5px sans-serif";
   if (state.titr === "ph") {
     const xs = [], yWT = [], ySE = [];
-    for (let p = 5.0; p <= 8.21; p += 0.08) {
-      xs.push(p);
-      yWT.push(computeBiophysics({...state, pH:p, mode:"hybrid_wt"}).biv_occ);
-      ySE.push(computeBiophysics({...state, pH:p, mode:"s126e"}).biv_occ);
-    }
-    plotCurve(xs, yWT, 5.0, 8.2, 0, 105, "#38bdf8");
-    plotCurve(xs, ySE, 5.0, 8.2, 0, 105, "#fb7185", [6,4]);
+    for (let p = 5.0; p <= 8.21; p += 0.08) { xs.push(p); yWT.push(computeBiophysics({...state, pH:p, mode:"hybrid_wt"}).biv_occ); ySE.push(computeBiophysics({...state, pH:p, mode:"s126e"}).biv_occ); }
+    plotCurve(xs, yWT, 5.0, 8.2, 0, 105, "#38bdf8"); plotCurve(xs, ySE, 5.0, 8.2, 0, 105, "#fb7185", [6,4]);
     vMarker(state.pH, 5.0, 8.2, `Active pH ${state.pH.toFixed(2)}`);
-    ctx.fillStyle = "#38bdf8"; ctx.textAlign = "left"; ctx.fillText("— WT pSer126 (−2e, pKa2=5.9)", pL + 10, pT + 16);
-    ctx.fillStyle = "#fb7185"; ctx.fillText("-- S126E (−1e Mimetic)", pL + 10, pT + 31);
-    ctx.fillStyle = "#cbd5e1"; ctx.textAlign = "center"; ctx.fillText("Buffer pH (5.0 – 8.2)", pL + pw/2, H - 10);
-    [0, 50, 100].forEach(v => { ctx.textAlign="right"; ctx.fillText(v+"%", pL-6, pT+ph*(1-v/105)+4); });
+    ctx.fillStyle = "#38bdf8"; ctx.textAlign = "left"; ctx.fillText("— WT pSer126 (−2e, pKa2=5.9)", pL+10, pT+16);
+    ctx.fillStyle = "#fb7185"; ctx.fillText("-- S126E (−1e Mimetic)", pL+10, pT+32);
+    ctx.fillStyle = "#cbd5e1"; ctx.textAlign = "center"; ctx.fillText("Buffer pH (5.0 – 8.2)", pL+pw/2, H-9);
+    [0,50,100].forEach(v => { ctx.textAlign="right"; ctx.fillText(v+"%", pL-6, pT+ph*(1-v/105)+4); });
   } else if (state.titr === "nacl") {
     const xs = [], yS1 = [], yS2 = [];
-    for (let n = 50; n <= 500; n += 15) {
-      xs.push(n);
-      const kr = Math.sqrt(n / 150.0), es = Math.exp(-0.55 * (kr - 1.0));
-      yS1.push(100 * (0.52 + 0.48 * Math.min(1.0, es)));
-      yS2.push(100 * Math.min(1.0, Math.pow(es, 1.35)));
-    }
-    plotCurve(xs, yS1, 50, 500, 0, 105, "#a78bfa");
-    plotCurve(xs, yS2, 50, 500, 0, 105, "#f97316", [6,4]);
+    for (let n = 50; n <= 500; n += 15) { xs.push(n); const es = Math.exp(-0.55*(Math.sqrt(n/150)-1)); yS1.push(100*(0.52+0.48*Math.min(1,es))); yS2.push(100*Math.min(1,Math.pow(es,1.35))); }
+    plotCurve(xs, yS1, 50, 500, 0, 105, "#a78bfa"); plotCurve(xs, yS2, 50, 500, 0, 105, "#f97316", [6,4]);
     vMarker(state.nacl, 50, 500, `${state.nacl} mM NaCl`);
-    ctx.fillStyle = "#a78bfa"; ctx.textAlign = "left"; ctx.fillText("— Site 1 (Hydrophobic Zipper Resistant)", pL + 10, pT + 16);
-    ctx.fillStyle = "#f97316"; ctx.fillText("-- Site 2 (Salt-Screened pSer126 Bridge)", pL + 10, pT + 31);
-    ctx.fillStyle = "#cbd5e1"; ctx.textAlign = "center"; ctx.fillText("Ionic Strength [NaCl] (mM)", pL + pw/2, H - 10);
-    [0, 50, 100].forEach(v => { ctx.textAlign="right"; ctx.fillText(v+"%", pL-6, pT+ph*(1-v/105)+4); });
+    ctx.fillStyle = "#a78bfa"; ctx.textAlign = "left"; ctx.fillText("— Site 1 (Hydrophobic Zipper Resistant)", pL+10, pT+16);
+    ctx.fillStyle = "#f97316"; ctx.fillText("-- Site 2 (Salt-Screened pSer126 Bridge)", pL+10, pT+32);
+    ctx.fillStyle = "#cbd5e1"; ctx.textAlign = "center"; ctx.fillText("Ionic Strength [NaCl] (mM)", pL+pw/2, H-9);
+    [0,50,100].forEach(v => { ctx.textAlign="right"; ctx.fillText(v+"%", pL-6, pT+ph*(1-v/105)+4); });
   } else if (state.titr === "scav") {
-    const b = computeBiophysics();
-    const xs = [], yCh = [], yBulk = [];
-    for (let lg = -2; lg <= 1.71; lg += 0.1) {
-      const scv = Math.pow(10, lg);
-      xs.push(lg);
-      const plat = b.direct_chan;
-      yCh.push(plat + (100 - plat) / (1 + scv / 0.35));
-      yBulk.push(100 / (1 + scv / 0.35));
-    }
-    plotCurve(xs, yCh, -2, 1.7, 0, 105, "#10b981");
-    plotCurve(xs, yBulk, -2, 1.7, 0, 105, "#fb7185", [6,4]);
-    ctx.fillStyle = "#10b981"; ctx.textAlign = "left"; ctx.fillText(`— Active Complex (Plateau = ${b.direct_chan.toFixed(1)}% Channeled)`, pL + 10, pT + 16);
-    ctx.fillStyle = "#fb7185"; ctx.fillText("-- Uncoupled PDE4D2 / PDE4D9 Control (Drops -> 0%)", pL + 10, pT + 31);
-    ctx.fillStyle = "#cbd5e1"; ctx.textAlign = "center"; ctx.fillText("log10 [Bulk cAMP Scavenger] (µM)", pL + pw/2, H - 10);
-    [0, 50, 100].forEach(v => { ctx.textAlign="right"; ctx.fillText(v+"%", pL-6, pT+ph*(1-v/105)+4); });
+    const b = computeBiophysics(), xs = [], yCh = [], yBk = [];
+    for (let lg = -2; lg <= 1.71; lg += 0.1) { const s = Math.pow(10, lg); xs.push(lg); yCh.push(b.direct_chan + (100-b.direct_chan)/(1+s/0.35)); yBk.push(100/(1+s/0.35)); }
+    plotCurve(xs, yCh, -2, 1.7, 0, 105, "#10b981"); plotCurve(xs, yBk, -2, 1.7, 0, 105, "#fb7185", [6,4]);
+    ctx.fillStyle = "#10b981"; ctx.textAlign = "left"; ctx.fillText(`— Active Complex (Plateau = ${b.direct_chan.toFixed(1)}%)`, pL+10, pT+16);
+    ctx.fillStyle = "#fb7185"; ctx.fillText("-- Uncoupled PDE4D2 / PDE4D9 Control (-> 0%)", pL+10, pT+32);
+    ctx.fillStyle = "#cbd5e1"; ctx.textAlign = "center"; ctx.fillText("log10 [Bulk cAMP Scavenger] (µM)", pL+pw/2, H-9);
+    [0,50,100].forEach(v => { ctx.textAlign="right"; ctx.fillText(v+"%", pL-6, pT+ph*(1-v/105)+4); });
   } else {
     const xs = [], yL = [], ySt = [];
-    for (let t = 35; t <= 43.01; t += 0.25) {
-      xs.push(t);
-      yL.push(computeBiophysics({...state, T:t, stab:0}).leak_pct);
-      ySt.push(computeBiophysics({...state, T:t, stab:10}).leak_pct);
-    }
-    plotCurve(xs, yL, 35, 43, 0, 32, "#fb7185");
-    plotCurve(xs, ySt, 35, 43, 0, 32, "#10b981", [6,4]);
+    for (let t = 35; t <= 43.01; t += 0.25) { xs.push(t); yL.push(computeBiophysics({...state, T:t, stab:0}).leak_pct); ySt.push(computeBiophysics({...state, T:t, stab:10}).leak_pct); }
+    plotCurve(xs, yL, 35, 43, 0, 32, "#fb7185"); plotCurve(xs, ySt, 35, 43, 0, 32, "#10b981", [6,4]);
     vMarker(state.T, 35, 43, `T = ${state.T.toFixed(1)} °C`);
-    ctx.fillStyle = "#fb7185"; ctx.textAlign = "left"; ctx.fillText("— WT Firewall (42 °C Melts -> 24.1% Leak)", pL + 10, pT + 16);
-    ctx.fillStyle = "#10b981"; ctx.fillText("-- +10 µM PEP_STAB28 Rescue (~0.00% Leak)", pL + 10, pT + 31);
-    ctx.fillStyle = "#cbd5e1"; ctx.textAlign = "center"; ctx.fillText("Temperature (°C)", pL + pw/2, H - 10);
-    [0, 15, 30].forEach(v => { ctx.textAlign="right"; ctx.fillText(v+"%", pL-6, pT+ph*(1-v/32)+4); });
+    ctx.fillStyle = "#fb7185"; ctx.textAlign = "left"; ctx.fillText("— WT Firewall (42 °C Melts -> 24.1% Leak)", pL+10, pT+16);
+    ctx.fillStyle = "#10b981"; ctx.fillText("-- +10 µM PEP_STAB28 Rescue (~0.00% Leak)", pL+10, pT+32);
+    ctx.fillStyle = "#cbd5e1"; ctx.textAlign = "center"; ctx.fillText("Temperature (°C)", pL+pw/2, H-9);
+    [0,15,30].forEach(v => { ctx.textAlign="right"; ctx.fillText(v+"%", pL-6, pT+ph*(1-v/32)+4); });
   }
 }
 
 // =========================================================================
-// 4. Real-Time 60 FPS 80 nm Spine Bidirectional Particle Animator
+// 4. UI Sync, Delta Badges & Preset Bindings
 // =========================================================================
-const particles = [];
-function spawnParticles(bp) {
-  if (particles.length > 95) return;
-  if (state.flow === "both" || state.flow === "out") {
-    if (Math.random() < 0.38) {
-      particles.push({ kind:"out", x: 112 + Math.random()*18, y: 245 + Math.random()*18, vx: 1.55 + Math.random()*0.9, vy: -0.7 - Math.random()*0.8, life: 130, caught:false });
-    }
-  }
-  if ((state.flow === "both" || state.flow === "in") && state.mode !== "psd95_ltd") {
-    if (Math.random() < 0.38) {
-      const channeled = Math.random() * 100 < bp.direct_chan;
-      const toNeck = !channeled && (Math.random() < 0.50);
-      particles.push({
-        kind:"in", x: 382 + (Math.random()-0.5)*14, y: 185 + (Math.random()-0.5)*12,
-        vx: channeled ? 1.85 : (toNeck ? -0.9 + (Math.random()-0.5)*0.5 : 1.7 + Math.random()*0.7),
-        vy: channeled ? -0.05 : (toNeck ? -1.85 - Math.random()*0.6 : 0.65 + Math.random()*0.5),
-        life: channeled ? 26 : 135, channeled
-      });
-    }
-  }
+function setDelta(id, text, good) {
+  const el = document.getElementById(id);
+  if (!text) { el.textContent = ""; el.style.background = "transparent"; return; }
+  el.textContent = text;
+  el.style.background = good ? "rgba(16,185,129,0.22)" : "rgba(225,29,72,0.28)";
+  el.style.color = good ? "#6ee7b7" : "#fda4af";
 }
 
-function animateSpine() {
-  const cv = document.getElementById("cvSpine"), ctx = cv.getContext("2d");
-  const W = cv.width, H = cv.height;
-  const bp = computeBiophysics();
-  ctx.clearRect(0, 0, W, H);
-
-  // Spine Dome & 27 nm Neck Geometry
-  const cx = W * 0.5, cy = H - 56, R = 212;
-  ctx.save();
-  ctx.fillStyle = "#0b1426";
-  ctx.beginPath(); ctx.arc(cx, cy, R, Math.PI, 0); ctx.closePath(); ctx.fill();
-  ctx.fillRect(cx - 56, 16, 112, cy - R + 28);
-  ctx.strokeStyle = "#ca8a04"; ctx.lineWidth = 5;
-  ctx.beginPath(); ctx.arc(cx, cy, R, Math.PI, Math.PI*1.39); ctx.stroke();
-  ctx.beginPath(); ctx.arc(cx, cy, R, Math.PI*1.61, 0); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(cx-56, 16); ctx.lineTo(cx-56, cy - R*0.92); ctx.moveTo(cx+56, 16); ctx.lineTo(cx+56, cy - R*0.92); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(cx-R-18, cy); ctx.lineTo(cx+R+18, cy); ctx.stroke();
-
-  // PDE4D9 Perisynaptic Rim Moat Aura (fades when melted at 42 C!)
-  const moatAlpha = Math.max(0.06, Math.min(0.45, bp.phi * 1.45));
-  const grd = ctx.createRadialGradient(185, 222, 8, 185, 222, 62);
-  grd.addColorStop(0, `rgba(192,38,211,${moatAlpha})`); grd.addColorStop(1, "rgba(192,38,211,0)");
-  ctx.fillStyle = grd; ctx.beginPath(); ctx.arc(185, 222, 62, 0, Math.PI*2); ctx.fill();
-
-  // Receptors & Core Subtypes
-  // Left CaV1.2 + beta2AR
-  ctx.fillStyle = "#be123c"; ctx.fillRect(102, cy-16, 26, 28);
-  ctx.fillStyle = "#0284c7"; ctx.fillRect(142, cy-12, 18, 24);
-  // Central GluA1 + PSD-95
-  ctx.fillStyle = "#0d9488"; ctx.fillRect(cx-24, cy-14, 48, 38);
-  ctx.fillStyle = "#64748b"; ctx.fillRect(cx-86, cy-28, 172, 11);
-  // Right CaV1.2
-  ctx.fillStyle = "#be123c"; ctx.fillRect(W-132, cy-16, 26, 28);
-
-  // PDE4D9 (Orchid, No RAID1) at Rim
-  const rimScatter = Math.max(0, (0.24 - bp.phi) * 260);
-  ctx.fillStyle = "#c026d3";
-  ctx.beginPath(); ctx.arc(185 - rimScatter*0.2, 222 - rimScatter*0.4, 15, 0, Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.arc(165 + rimScatter*0.3, 250 - rimScatter*0.6, 13, 0, Math.PI*2); ctx.fill();
-
-  // PDE4B1 (Indigo + Gold Tyr274 Cap) at PSD-95 Core Flank
-  ctx.fillStyle = "#312e81"; ctx.beginPath(); ctx.arc(248, 224, 15, 0, Math.PI*2); ctx.fill();
-  if (bp.y274_lock > 20) {
-    ctx.fillStyle = "#eab308"; ctx.beginPath(); ctx.arc(248, 211, 7.5 * (bp.y274_lock/100), 0, Math.PI*2); ctx.fill();
-  }
-
-  // Right Core: PKA-RIIb2 + pSer126-PDE4D5 (drifts outward when disrupted!)
-  if (state.mode !== "psd95_ltd") {
-    ctx.fillStyle = "#2563eb"; ctx.beginPath(); ctx.arc(382, 185, 17, 0, Math.PI*2); ctx.fill();
-    const drift = (1.0 - bp.biv_occ / 96.6) * 58;
-    const px4d5 = 420 + drift * 0.9, py4d5 = 185 - drift * 0.85;
-    ctx.fillStyle = "#7c3aed"; ctx.beginPath(); ctx.arc(px4d5, py4d5, 16, 0, Math.PI*2); ctx.fill();
-    ctx.fillStyle = "#22c55e"; ctx.beginPath(); ctx.arc(px4d5 + 5, py4d5 - 21, 7, 0, Math.PI*2); ctx.fill();
-    if (drift < 12) {
-      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5;
-      ctx.beginPath(); ctx.moveTo(398, 185); ctx.lineTo(px4d5-15, py4d5); ctx.stroke();
-    }
-  } else {
-    // Evicted PKA exiting 27 nm neck!
-    ctx.fillStyle = "#2563eb"; ctx.beginPath(); ctx.arc(cx, 54, 14, 0, Math.PI*2); ctx.fill();
-    ctx.fillStyle = "#7c3aed"; ctx.beginPath(); ctx.arc(385, 224, 16, 0, Math.PI*2); ctx.fill();
-    ctx.fillStyle = "#22c55e"; ctx.beginPath(); ctx.arc(390, 203, 7, 0, Math.PI*2); ctx.fill();
-  }
-
-  // Labels
-  ctx.font = "bold 10px sans-serif"; ctx.textAlign = "center";
-  ctx.fillStyle = "#f9a8d4"; ctx.fillText("PDE4D9 Rim", 178, 198);
-  ctx.fillStyle = "#fde047"; ctx.fillText(bp.y274_lock>10?"PDE4B1 (3G45 Cap)":"PDE4B1 (Open)", 248, 249);
-  ctx.fillStyle = "#5eead4"; ctx.fillText("GluA1 / PSD-95 Core", cx, cy + 38);
-  ctx.fillStyle = "#fda4af"; ctx.fillText("CaV1.2", 115, cy + 28); ctx.fillText("CaV1.2", W-119, cy + 28);
-  ctx.fillStyle = "#94a3b8"; ctx.fillText("27 nm Spine Neck", cx, 14);
-  if (state.mode !== "psd95_ltd") {
-    ctx.fillStyle = "#93c5fd"; ctx.fillText("PKA-RIIβ₂", 382, 214);
-    ctx.fillStyle = "#c4b5fd"; ctx.fillText("PDE4D5 + RAID1", 448, 152);
-  } else {
-    ctx.fillStyle = "#fca5a5"; ctx.fillText("AKAP5–PKA Evicted (LTD)", cx, 36);
-  }
-
-  // Update & draw cAMP particles
-  spawnParticles(bp);
-  for (let i = particles.length - 1; i >= 0; i--) {
-    const p = particles[i];
-    p.x += p.vx; p.y += p.vy; p.life--;
-    if (p.kind === "out") {
-      // Check moat capture near x=180..250
-      if (p.x > 168 && p.x < 262 && p.y > 190 && p.y < 275) {
-        const pBlock = 1.0 - Math.min(0.95, bp.leak_pct / 30.0);
-        if (Math.random() < pBlock * 0.22) { particles.splice(i, 1); continue; }
-      }
-      ctx.fillStyle = "#f472b6";
-    } else {
-      ctx.fillStyle = p.channeled ? "#2dd4bf" : "#fb923c";
-    }
-    ctx.beginPath(); ctx.arc(p.x, p.y, p.channeled ? 3.2 : 3.8, 0, Math.PI*2); ctx.fill();
-    if (p.life <= 0 || p.y < 14 || p.x > W - 95 || p.x < 85) particles.splice(i, 1);
-  }
-  ctx.restore();
-  requestAnimationFrame(animateSpine);
-}
-
-// =========================================================================
-// 5. UI Sync & Event Binding
-// =========================================================================
 function updateAll() {
   document.getElementById("v_temp").textContent = state.T.toFixed(1) + " °C";
-  document.getElementById("v_ph").textContent = state.pH.toFixed(2);
+  document.getElementById("v_ph").textContent   = state.pH.toFixed(2);
   document.getElementById("v_nacl").textContent = state.nacl + " mM";
   document.getElementById("v_stab").textContent = state.stab.toFixed(1) + " µM";
   document.getElementById("v_disr").textContent = state.disr.toFixed(0) + " µM";
@@ -630,87 +909,121 @@ function updateAll() {
 
   const bp = computeBiophysics();
   document.getElementById("k_eta").textContent = bp.eta_cond.toFixed(2);
-  document.getElementById("k_eta_sub").textContent = `φ=${bp.phi.toFixed(2)}, ψ_D=+${bp.psi_mV.toFixed(1)} mV`;
-  const elLeak = document.getElementById("k_leak");
-  elLeak.textContent = bp.leak_pct.toFixed(2) + "%";
-  elLeak.style.color = bp.leak_pct < 0.2 ? "#10b981" : (bp.leak_pct < 3 ? "#f59e0b" : "#fb7185");
-  document.getElementById("k_leak_sub").textContent = bp.spec_ratio >= 10000 ? ">10,000× Specificity" : `${bp.spec_ratio.toLocaleString()}× CaV1.2 Spec.`;
+  document.getElementById("k_eta_sub").textContent = `φ=${bp.phi.toFixed(2)} • +${bp.psi_mV.toFixed(0)} mV`;
 
-  const elCh = document.getElementById("k_chan");
-  elCh.textContent = bp.direct_chan.toFixed(1) + "%";
-  elCh.style.color = bp.direct_chan > 35 ? "#10b981" : "#fb7185";
-  document.getElementById("k_chan_sub").textContent = bp.direct_chan > 35 ? "1.75 nm Cleft (~100 ns)" : "Uncoupled Bulk Drift";
+  const elL = document.getElementById("k_leak");
+  elL.textContent = bp.leak_pct.toFixed(2) + "%";
+  elL.style.color = bp.leak_pct < 0.2 ? "#10b981" : (bp.leak_pct < 3 ? "#f59e0b" : "#fb7185");
+  setDelta("d_leak", bp.leak_pct > 0.25 ? `${Math.round(bp.leak_pct/0.05)}×↑` : (bp.leak_pct < 0.02 ? "0% SEAL" : ""), bp.leak_pct < 0.02);
+  document.getElementById("k_leak_sub").textContent = bp.spec_ratio >= 10000 ? ">10,000× Spec." : `${bp.spec_ratio.toLocaleString()}× Spec.`;
 
-  const elNk = document.getElementById("k_neck");
-  elNk.textContent = bp.neck_esc.toFixed(1) + "%";
-  elNk.style.color = bp.neck_esc < 25 ? "#38bdf8" : "#fb7185";
-  document.getElementById("k_neck_sub").textContent = `CaV1.2 Rim Flood: ${bp.rim_flood.toFixed(1)}%`;
+  const elC = document.getElementById("k_chan");
+  elC.textContent = bp.direct_chan.toFixed(1) + "%";
+  elC.style.color = bp.direct_chan > 35 ? "#10b981" : "#fb7185";
+  setDelta("d_chan", bp.direct_chan < 40 ? `${Math.round(bp.direct_chan - 52.6)}%` : "", false);
+  document.getElementById("k_chan_sub").textContent = bp.direct_chan > 35 ? "1.75 nm (~100 ns)" : "Bulk Drift";
+
+  const elN = document.getElementById("k_neck");
+  elN.textContent = bp.neck_esc.toFixed(1) + "%";
+  elN.style.color = bp.neck_esc < 25 ? "#38bdf8" : "#fb7185";
+  setDelta("d_neck", bp.neck_esc > 24 ? `+${Math.round(bp.neck_esc - 17.0)}%` : "", false);
+  document.getElementById("k_neck_sub").textContent = `Rim Flood ${bp.rim_flood.toFixed(0)}%`;
 
   document.getElementById("k_y274").textContent = bp.y274_lock.toFixed(1) + "%";
-  document.getElementById("k_y274_sub").textContent = `${bp.y274_dist.toFixed(2)} Å (3G45 Gate)`;
-
+  document.getElementById("k_y274_sub").textContent = `${bp.y274_dist.toFixed(2)} Å (3G45)`;
   document.getElementById("k_biv").textContent = bp.biv_occ.toFixed(1) + "%";
-  document.getElementById("k_biv_sub").textContent = `pSer126 q = ${bp.q_s126.toFixed(2)}e`;
+  document.getElementById("k_biv_sub").textContent = `pS126 q=${bp.q_s126.toFixed(2)}e`;
 
-  document.getElementById("spineStatus").innerHTML =
-    `<b>Live Biophysics Readout:</b> Pink particles = <b>Outside-In</b> β₂AR–CaV1.2 rim burst (<b>${bp.leak_pct.toFixed(2)}%</b> leak into GluA1 core). ` +
-    `Teal particles = <b>Inside-Out</b> 1:1 channeled cAMP (<b>${bp.direct_chan.toFixed(1)}%</b> captured at 1.75 nm); ` +
-    `Orange particles = uncoupled spillover (<b>${bp.neck_esc.toFixed(1)}%</b> 27 nm neck escape).`;
+  // Live 3-Isoform Compact Chips Inside Control Dock
+  const s4d9 = bp.phi < 0.08 ? ["MELTED", "#7f1d1d", "#fecaca"] : (state.stab >= 5 ? ["STAB28 SEAL", "#065f46", "#a7f3d0"] : ["MOAT η="+bp.eta_cond.toFixed(2), "#701a75", "#f5d0fe"]);
+  const s4d5 = bp.biv_occ > 70 ? ["1:1 LOCKED", "#065f46", "#a7f3d0"] : (state.mode==="psd95_ltd" ? ["LTD CORE", "#1e3a8a", "#bfdbfe"] : ["UNCOUPLED", "#991b1b", "#fecaca"]);
+  const s4b1 = state.mode==="y274f" ? ["GATE OPEN", "#9a3412", "#fed7aa"] : (bp.y274_lock < 65 ? ["42°C LOOSENED", "#92400e", "#fde68a"] : ["3G45 LOCKED", "#312e81", "#c7d2fe"]);
 
-  const rows = [
-    ["<b style='color:#e879f9'>PDE4D9</b> (3G4G)", "20-aa tail (NO RAID1) • Open Phe196", "AKAP5 Rim Moat (70 nm pitch)",
-     bp.phi < 0.08 ? "<span class='pill-tag' style='background:#7f1d1d;color:#fecaca'>MELTED</span> Firewall collapsed" :
-     (state.stab >= 5 ? "<span class='pill-tag' style='background:#065f46;color:#a7f3d0'>REINFORCED</span> 0.00% leak" : "<span class='pill-tag' style='background:#701a75;color:#f5d0fe'>INTACT MOAT</span> η="+bp.eta_cond.toFixed(2))],
-    ["<b style='color:#c4b5fd'>PDE4D5</b> (3G4G+1E9K)", "88-aa N-IDR + Mint RAID1 + Site 1", state.mode==="psd95_ltd" ? "PSD-95 Core Retained (LTD)" : "1:1 PKA-RIIβ Core (7× pull)",
-     bp.biv_occ > 70 ? "<span class='pill-tag' style='background:#065f46;color:#a7f3d0'>1:1 LOCKED</span> 53% Channeled" :
-     (state.mode==="psd95_ltd" ? "<span class='pill-tag' style='background:#1e3a8a;color:#bfdbfe'>LTD DEAD-ZONE</span> [cAMP]≈0" : "<span class='pill-tag' style='background:#991b1b;color:#fecaca'>UNCOUPLED</span> ~20 nm Drift")],
-    ["<b style='color:#a5b4fc'>PDE4B1</b> (3G45)", `Closed Gold Tyr274 Cap (${bp.y274_lock.toFixed(0)}%)`, "PSD-95 Core Flank (33× pS133)",
-     state.mode==="y274f" ? "<span class='pill-tag' style='background:#9a3412;color:#fed7aa'>GATE OPEN</span> 7.52 Å (4D-like)" :
-     (bp.y274_lock < 65 ? "<span class='pill-tag' style='background:#92400e;color:#fde68a'>LOOSENED</span> Fever 42 °C" : "<span class='pill-tag' style='background:#312e81;color:#c7d2fe'>CORE SEAL</span> 3.59 Å Cap")],
-  ];
-  document.getElementById("subBody").innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("");
-  document.getElementById("regimeNote").innerHTML =
-    `<b>Diagnostic Falsifier for Current Regime:</b> ` +
+  document.getElementById("subChips").innerHTML = [
+    ["#e879f9", "PDE4D9 (3G4G Rim)", s4d9],
+    ["#c4b5fd", "PDE4D5 (3G4G+1E9K)", s4d5],
+    ["#a5b4fc", "PDE4B1 (3G45 Cap)", s4b1],
+  ].map(([c, n, [lbl, bg, fg]]) =>
+    `<div class="sub-chip"><b style="color:${c}">${n}</b><span class="pill-tag" style="background:${bg};color:${fg}">${lbl}</span></div>`
+  ).join("");
+
+  const footEl = document.getElementById("footDeltaSummary");
+  if (bp.leak_pct >= 5) { footEl.textContent = `ALERT: Outside-In Firewall Breached (${bp.leak_pct.toFixed(1)}% GluA1 Leak = ${Math.round(bp.leak_pct/0.05)}× vs WT)`; footEl.style.color = "#fb7185"; }
+  else if (bp.neck_esc >= 35) { footEl.textContent = `ALERT: Inside-Out Uncoupled (${bp.neck_esc.toFixed(0)}% Neck Escape • ${bp.rim_flood.toFixed(0)}% CaV1.2 Flood)`; footEl.style.color = "#fb923c"; }
+  else if (state.mode === "psd95_ltd") { footEl.textContent = "LTD Mode: AKAP5–PKA Evicted Up 27 nm Neck; Dual PDE4D5 + PDE4B1 Dead-Zone"; footEl.style.color = "#93c5fd"; }
+  else if (state.stab >= 5) { footEl.textContent = `PEP_STAB28 Reinforced Moat: 0.00% Leak (>10,000× Specificity) Even at ${state.T.toFixed(1)} °C`; footEl.style.color = "#34d399"; }
+  else { footEl.textContent = "Intact 3-Subtype Bidirectional Firewall (WT Physiological Regime)"; footEl.style.color = "#38bdf8"; }
+
+  const falsTxt =
     (state.T >= 41 && state.stab < 5 ? "Test 42 °C slice isoproterenol GluA1-pS845 surge (482× predicted) vs. 10 µM TAT-PEP_STAB28 rescue (Playbook E-14)." :
-     state.disr >= 10 ? "Compare 20 µM TAT-PDE4D5(64–85) vs. charge-matched scrambled control in 2-photon uncaging + cAMPFIRE-L spillover (Playbook E-11)." :
+     state.disr >= 10 ? "Compare 20 µM TAT-PDE4D5(64–85) vs. scrambled control in 2-photon uncaging + cAMPFIRE-L spillover (Playbook E-11)." :
      state.mode === "s126e" ? "Titrate pH 5.0–8.2 to separate true −2e pSer126 (pKa2=5.9 inflection) from flat −1e S126E phosphomimetic (Playbook E-06)." :
      state.mode === "y274f" ? "Compare PDE4B1-Y274F vs. WT with Zatolmilast (4D) vs. Nerandomilast (4B) & HDX-MS across UCR2 aa 247–281 (Playbook E-15)." :
      "Use PDE-resistant Sp-cAMPS (50 µM) + Mg-ATP + BS³ (11.4 Å) to trap the ~138 kDa RIIβ–PDE4D5 adduct and run bulk scavenger competition (Playbook E-02–E-04).");
+  document.getElementById("regimeNote").innerHTML = `<b>Diagnostic Bench Falsifier for Current Slider State:</b> ${falsTxt}`;
+
+  document.getElementById("subBody").innerHTML = [
+    ["<b style='color:#e879f9'>PDE4D9 (3G4G)</b>","Short 20-aa N-tail; NO RAID1; open Phe196","AKAP5 Rim Moat (70 nm pitch)",`<span class='pill-tag' style='background:${s4d9[1]};color:${s4d9[2]}'>${s4d9[0]}</span>`,"42 °C melt vs. PEP_STAB28 (E-14)"],
+    ["<b style='color:#c4b5fd'>PDE4D5 (3G4G+1E9K)</b>","88-aa N-IDR + Mint RAID1 + Site 1 (64–83)","1:1 PKA-RIIβ Core (7× pull on pS126)",`<span class='pill-tag' style='background:${s4d5[1]};color:${s4d5[2]}'>${s4d5[0]}</span>`,"PDE4D5(64–85), Sp-cAMPS+BS³ (E-02–05)"],
+    ["<b style='color:#a5b4fc'>PDE4B1 (3G45)</b>","Closed 35-aa gold UCR2 Tyr274 cap (3.59 Å)","PSD-95 Core Flank (33× on pS133)",`<span class='pill-tag' style='background:${s4b1[1]};color:${s4b1[2]}'>${s4b1[0]}</span>`,"Tyr274Phe, Nerandomilast vs. Zatolmilast (E-15)"],
+  ].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join("");
 
   drawMatrix();
   drawTitration();
 }
 
 function setFlowMode(m) { state.flow = m; ["both","out","in"].forEach(k => document.getElementById("flow_"+k).classList.toggle("active", k===m)); }
+function toggleGhost() { state.showGhost = !state.showGhost; const b = document.getElementById("btn_ghost"); b.textContent = "WT Ghost: " + (state.showGhost ? "ON" : "OFF"); b.classList.toggle("active", state.showGhost); }
 function setMatrix(m) { state.mx = m; ["site1","site2","2izx","psd95","ria"].forEach(k => document.getElementById("mx_"+k).classList.toggle("active", k===m)); drawMatrix(); }
 function setTitration(m) { state.titr = m; ["ph","nacl","scav","temp"].forEach(k => document.getElementById("tr_"+k).classList.toggle("active", k===m)); drawTitration(); }
+function setDrawerTab(t) {
+  document.getElementById("dr_both").classList.toggle("active", t === "both");
+  document.getElementById("dr_sub").classList.toggle("active", t === "sub");
+  document.getElementById("drawerPlots").classList.toggle("hidden", t !== "both");
+  document.getElementById("drawerSub").classList.toggle("hidden", t !== "sub");
+}
 
-const pEl = document.getElementById("presetList");
+function applyPreset(pid) {
+  const p = PRESETS.find(x => x.id === pid);
+  if (!p) return;
+  state.activePreset = p.id;
+  state.T = p.T; state.pH = p.pH; state.nacl = p.nacl; state.stab = p.stab; state.disr = p.disr; state.roli = p.roli; state.mode = p.mode;
+  document.getElementById("sl_temp").value = p.T;
+  document.getElementById("sl_ph").value   = p.pH;
+  document.getElementById("sl_nacl").value = p.nacl;
+  document.getElementById("sl_stab").value = p.stab;
+  document.getElementById("sl_disr").value = p.disr;
+  document.getElementById("sl_roli").value = p.roli;
+  document.getElementById("sel_mode").value = p.mode;
+  document.querySelectorAll(".preset-btn").forEach(b => b.classList.toggle("active", b.dataset.pid === pid));
+  if (pid === "fever42" || pid === "pepstab") setTitration("temp");
+  else if (pid === "disruptor") setTitration("scav");
+  else setTitration("ph");
+  updateAll();
+}
+
+const pBar = document.getElementById("presetBar");
 PRESETS.forEach(p => {
   const b = document.createElement("button");
   b.className = "preset-btn" + (p.id === state.activePreset ? " active" : "");
+  b.dataset.pid = p.id;
   b.textContent = p.name;
-  b.onclick = () => {
-    state.activePreset = p.id;
-    state.T = p.T; state.pH = p.pH; state.nacl = p.nacl; state.stab = p.stab; state.disr = p.disr; state.roli = p.roli; state.mode = p.mode;
-    document.getElementById("sl_temp").value = p.T;
-    document.getElementById("sl_ph").value = p.pH;
-    document.getElementById("sl_nacl").value = p.nacl;
-    document.getElementById("sl_stab").value = p.stab;
-    document.getElementById("sl_disr").value = p.disr;
-    document.getElementById("sl_roli").value = p.roli;
-    document.getElementById("sel_mode").value = p.mode;
-    document.querySelectorAll(".preset-btn").forEach(x => x.classList.remove("active"));
-    b.classList.add("active");
-    updateAll();
-  };
-  pEl.appendChild(b);
+  b.onclick = () => applyPreset(p.id);
+  pBar.appendChild(b);
 });
 
 [["sl_temp","T",parseFloat],["sl_ph","pH",parseFloat],["sl_nacl","nacl",parseInt],["sl_stab","stab",parseFloat],["sl_disr","disr",parseFloat],["sl_roli","roli",parseInt]].forEach(([id, key, fn]) => {
-  document.getElementById(id).addEventListener("input", e => { state[key] = fn(e.target.value); updateAll(); });
+  document.getElementById(id).addEventListener("input", e => {
+    state[key] = fn(e.target.value);
+    document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+    updateAll();
+  });
 });
-document.getElementById("sel_mode").addEventListener("change", e => { state.mode = e.target.value; updateAll(); });
+document.getElementById("sel_mode").addEventListener("change", e => {
+  state.mode = e.target.value;
+  document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+  updateAll();
+});
 
 updateAll();
 requestAnimationFrame(animateSpine);

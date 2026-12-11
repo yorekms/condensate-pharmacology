@@ -1,0 +1,65 @@
+{
+  "px_nm": 0.08,
+  "bg_xlim": [
+    -45.0,
+    45.0
+  ],
+  "bg_zlim": [
+    -15.0,
+    46.0
+  ],
+  "sprites": {
+    "spr_akap_pka": {
+      "w": 212,
+      "h": 225,
+      "half_x": 8.5,
+      "half_z": 9.0
+    },
+    "spr_pkaca": {
+      "w": 125,
+      "h": 125,
+      "half_x": 5.0,
+      "half_z": 5.0
+    },
+    "spr_pde4d5": {
+      "w": 175,
+      "h": 225,
+      "half_x": 7.0,
+      "half_z": 9.0
+    },
+    "spr_pde4d9": {
+      "w": 150,
+      "h": 150,
+      "half_x": 6.0,
+      "half_z": 6.0
+    },
+    "spr_pde4b1_closed": {
+      "w": 150,
+      "h": 150,
+      "half_x": 6.0,
+      "half_z": 6.0
+    },
+    "spr_pde4b1_open": {
+      "w": 162,
+      "h": 162,
+      "half_x": 6.5,
+      "half_z": 6.5
+    },
+    "spr_calcineurin": {
+      "w": 150,
+      "h": 150,
+      "half_x": 6.0,
+      "half_z": 6.0
+    },
+    "spr_akap_rim": {
+      "w": 112,
+      "h": 112,
+      "half_x": 4.5,
+      "half_z": 4.5
+    }
+  },
+  "bg_size": [
+    1125,
+    762
+  ]
+}
