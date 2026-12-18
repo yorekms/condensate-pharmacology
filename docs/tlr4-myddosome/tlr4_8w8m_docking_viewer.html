@@ -154,9 +154,10 @@ function styleReceptors() {
   viewer.removeAllSurfaces();
   viewer.removeAllLabels();
   d2Model.setStyle({}, { cartoon: { color: "#64748b", opacity: 0.92 } });
-  // Highlight Site 1 EE-Acceptor Cleft residues
-  d2Model.addStyle({ resi: [250, 252, 253, 270, 271, 274, 284, 288, 291] }, {
-    stick: { radius: 0.16, colorscheme: "yellowCarbon" }
+  // Highlight Site 1 EE-Acceptor Cleft residues (cartoon + gold sticks)
+  d2Model.setStyle({ resi: [250, 252, 253, 270, 271, 274, 284, 288, 291] }, {
+    cartoon: { color: "#64748b", opacity: 0.92 },
+    stick: { radius: 0.18, colorscheme: "yellowCarbon" }
   });
   if (showSurface) {
     viewer.addSurface($3Dmol.SurfaceType.VDW, { opacity: 0.28, color: "#1e3a5f" }, { model: d2Model });
@@ -177,7 +178,7 @@ function styleReceptors() {
     const atoms = d2Model.selectedAtoms({ resi: resi, atom: "CA" });
     if (atoms.length) {
       viewer.addLabel(txt, {
-        position: atoms[0], fontSize: 11, fontColor: "#fde68a",
+        position: { x: atoms[0].x, y: atoms[0].y, z: atoms[0].z }, fontSize: 11, fontColor: "#fde68a",
         backgroundColor: "rgba(15,23,42,0.78)", backgroundOpacity: 0.8, borderThickness: 0
       });
     }
@@ -224,7 +225,7 @@ function renderDetails(l) {
     </div>` : `
     <div class="metric-card">
       <div class="section-hdr">All-Atom MD Coverage</div>
-      <p class="note">Full N=3 &times; 300 ps all-atom OpenMM + OpenFF Sage 2.2.0 + NAGL 1.0.0 GNN-AM1-BCC trajectories were executed on the 7 core therapeutic leads (TSI-13-57, Raloxifene, Bazedoxifene, Acalabrutinib, YRK-1, YRK-2, YRK-3).</p>
+      <p class="note">${(l.id === "BAZED" || l.id === "YRK-1") ? "Included in the 7-lead OpenMM + OpenFF Sage 2.2.0 + NAGL AM1-BCC MD set; encountered a transient OBC2 implicit-solvent SVD singularity during production and is marked transparently for explicit TIP3P refinement." : "Full N=3 &times; 300 ps all-atom OpenMM + OpenFF Sage 2.2.0 + NAGL 1.0.0 GNN-AM1-BCC trajectories were executed on the 7 core therapeutic leads (5/7 cleanly converged: YRK-2, Raloxifene, YRK-3, Acalabrutinib, TSI-13-57)."}</p>
     </div>`;
 
   p.innerHTML = `
