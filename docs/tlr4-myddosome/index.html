@@ -184,7 +184,8 @@
       <a href="#part2">Part II &bull; 4 Sample Calcs</a>
       <a href="#part3">Part III &bull; 8 <i>Nature</i> Tenets</a>
       <a href="#part4">Part IV &bull; 3D Models</a>
-      <a href="#part5" style="color:#6ee7b7;border-color:rgba(16,185,129,0.45);background:rgba(6,78,59,0.28);">Part V &bull; Peptides &amp; Neonatal Sepsis</a>
+      <a href="#part5" style="color:#6ee7b7;border-color:rgba(16,185,129,0.45);background:rgba(6,78,59,0.28);">Part V &bull; Peptides &amp; Sepsis</a>
+      <a href="#part6" style="color:#fde68a;border-color:rgba(245,158,11,0.45);background:rgba(120,53,15,0.28);">Part VI &bull; High-N &amp; OpenMM MD</a>
     </div>
     <a href="tlr4_interaction_walkthrough.html" style="text-decoration:none;font-size:11.8px;font-weight:800;color:#fff;background:#7c3aed;padding:5px 12px;border-radius:999px;">&#x2728; Open Live 3D Walkthrough &rarr;</a>
   </nav>
@@ -206,9 +207,11 @@
       <a class="btn violet" href="tlr4_interaction_walkthrough.html">&#x2728; Launch Guided 8-Step 3D Atomic Walkthrough</a>
       <a class="btn cyan" href="tlr4_3d_spacefill_viewer.html">&#x1F9EC; Open 5-Scene Space-Filling PDB Viewer</a>
       <a class="btn green" href="tlr4_microdomain_kinetics_cockpit.html">&#x2699;&#xFE0F; Open Live Matrix &amp; Dewetting Cockpit</a>
-      <a class="btn gold" href="Kagan_TLR4_IDR_BindingSpace_and_Budding_Deck.pdf" target="_blank">&#x1F4C4; Open 11-Slide Vector Deck PDF</a>
+      <a class="btn gold" href="Kagan_TLR4_IDR_BindingSpace_and_Budding_Deck.pdf" target="_blank">&#x1F4C4; Open 13-Slide Vector Deck PDF</a>
       <a class="btn" href="Residue_By_Residue_Calculator_Proof_Sheet.pdf" target="_blank">&#x1F9EE; 1-Page Calculator Proof Card PDF</a>
       <a class="btn green" href="Kagan_Neonatal_Sepsis_Peptide_and_Drug_Repurposing_Brief.pdf" target="_blank">&#x1FA7A; 3-Page Sepsis, Peptides &amp; Docking Brief PDF</a>
+      <a class="btn violet" href="tlr4_8w8m_docking_viewer.html">&#x1F9EA; Interactive 3D 8W8M Drug-Docking Explorer</a>
+      <a class="btn gold" href="TLR4_Myddosome_LLPS_Sepsis_Preprint_Yorek.pdf" target="_blank">&#x1F4D1; Standalone Preprint PDF (Zenodo/bioRxiv Ready)</a>
     </div>
 
     <div class="pill-bar">
@@ -886,9 +889,133 @@
     </div>
   </section>
 
-  <!-- COMPLETE 11-SLIDE GALLERY & PDB DOWNLOADS -->
+
+  <!-- ===================================================================== -->
+  <!-- PART VI: HIGH-N VALIDATION, EXPLICIT OPENMM MD & EPISTEMIC LEDGER -->
+  <!-- ===================================================================== -->
+  <div class="part-banner" id="part6">
+    <div>
+      <span class="part-kicker">Part VI &bull; High-N Statistical Validation, Explicit GPU Particle MD &amp; Epistemic Rigor</span>
+      <h2>Stress-Testing Every Prediction: Mouse iBMDMs, N=50k Nulls, 1.00 &mu;s CALVADOS-2 CG-MD, 4-Receptor Cross-Docking &amp; All-Atom OpenMM MD</h2>
+    </div>
+  </div>
+
   <section class="panel">
-    <h3 class="sec-h">Complete 11-Slide Vector Plates &amp; Downloadable Atomic Coordinates (.pdb)</h3>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+      <div>
+        <h3 class="sec-h" style="margin-bottom:4px;">1. Mouse (<i>Mus musculus</i> iBMDM) Conservation, All-10-TLR Superfamily Scan, N=50k Nulls &amp; gnomAD v4</h3>
+        <p class="sub" style="margin-bottom:0;">Eliminating single-sequence overfitting and human-vs-mouse gaps across 20,347 human proteins, 50,000 sequence permutations, 20,000 physiological parameter draws, and 1.46M gnomAD v4 alleles.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn violet" href="tlr4_8w8m_docking_viewer.html">&#x1F9EA; Open Interactive 3D 8W8M Docking Explorer &rarr;</a>
+        <a class="btn gold" href="TLR4_Myddosome_LLPS_Sepsis_Preprint_Yorek.pdf" target="_blank">&#x1F4D1; Download Full Preprint PDF</a>
+      </div>
+    </div>
+
+    <div class="premise-grid">
+      <div class="prem-card">
+        <span class="p-num">Mouse iBMDM Translation (Sharper in Mice!)</span>
+        <h4>Exact CRISPR Targets for Kagan's Mouse iBMDMs</h4>
+        <p>Mouse <code>Tirap (1–42)</code> preserves the identical <code>W24/F25</code> anchor and <code>LLKKPKK</code> peak basic patch; mouse <code>Tram (40–75, Q=&minus;9.0e)</code> carries <code>EEQDEEE</code> (<b>&minus;5.45 k<sub>B</sub>T</b> vs human &minus;5.41); and mouse <code>MyD88_ID (110–158)</code> has a sharper tri-phasic ratchet (<b>5.42</b> vs human 4.62 k<sub>B</sub>T). Exact mouse CRISPR knock-ins: <code>mTram &Delta;(40–75)</code> or <code>mTram E68–74K/Q</code>.</p>
+      </div>
+      <div class="prem-card">
+        <span class="p-num">All-10-TLR Scan + N=50k Nulls + N=20k MC</span>
+        <h4>TRAM Ranks #1 Across the Entire Human TLR/TIR Family</h4>
+        <p>TRAM (<code>TICAM2</code>, &minus;5.41 k<sub>B</sub>T, min Q<sub>38</sub>=&minus;11<i>e</i>) outscores all 10 TLRs (&minus;2.22 to &minus;3.09) and all 5 other TIR adaptors. Against <b>N=50,000</b> shuffles, TRAM's 12-aa poly-Glu block (&minus;8<i>e</i>) scores <b>Z = -3.59, p = 0.0046</b>. Across <b>N=20,000</b> MC sweeps, WT &theta;<sub>wet</sub> (<b>152.0&deg;</b>, 95% CI [141.0&deg;–174.3&deg;]) has <b>0.0% overlap</b> with &Delta;40–77 (<b>84.0&deg;</b> [80.9&deg;–87.7&deg;]).</p>
+      </div>
+      <div class="prem-card">
+        <span class="p-num">gnomAD v4 (1.46M Alleles) + UniProt Clinical Variants</span>
+        <h4>MYD88 L252P Sits Directly Inside Our Site 1 Drug Cleft</h4>
+        <p><code>MYD88</code> is under strong purifying selection (<b>LOEUF = 0.74</b>, o/e<sub>mis</sub> = 0.79, <b>0 common missense</b> &ge;0.1%). Oncogenic GoF <code>L252P</code> (canonical L265P) lines our exact 8W8M Site 1 pocket while IMD68 LoF <code>R196C</code> hits the incoming BB-loop. In <code>TIRAP</code>, common <code>R13W</code> (AF=1.82%) swaps +1<i>e</i> Arg for interfacial Trp (&lambda;=0.989), explaining preserved NF-&kappa;B.</p>
+      </div>
+    </div>
+
+    <div style="margin:16px 0;">
+      <a href="figures/slide_12_high_n_validation_evolution_gnomad.png" target="_blank">
+        <img src="figures/slide_12_high_n_validation_evolution_gnomad.png" alt="Slide 12: High-N Validation, Mouse/Human, All-10-TLR & gnomAD v4" style="width:100%;border-radius:12px;border:1px solid var(--border);display:block;">
+      </a>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h3 class="sec-h">2. Explicit Particle-Based OpenMM CALVADOS-2 Coarse-Grained MD (100 Trajectories, 1.00 &mu;s on RTX 4070)</h3>
+    <p class="sub">
+      Beyond mean-field scaling: exact <b>CALVADOS-2</b> residue-level Langevin dynamics (T=310 K, I=150 mM, <i>N</i> = 10 independent replicates per condition) coupled to an explicit Gouy–Chapman membrane potential confirm spontaneous WT Human &amp; Mouse TIRAP–TRAM capture, dramatic collapse under <code>&Delta;(40–77)</code> (8.07&times;, p = 0.0002) and <code>E66–76K</code> (7.97&times;, p = 0.0002), direct competitive brush shielding by <code>TCAP-1</code> vs <code>CTRL-0</code> (10.47&times; peptide coating, p = 0.0002; 60% suppression of TIRAP–TRAM contacts, p = 0.0002), and <code>MyD88_ID</code> electrostatic membrane clearance vs <code>MyD88_S</code> (3.49 vs 2.13 nm, p = 0.0002). Notably, unphosphorylated myristoylated TRAM alone showed no significant hook shift between pH 6.2 PI(3)P and pH 7.25 DAG (p = 0.3847, NS)—a key honest negative control showing Packet-2 switching requires pSer16 dephosphorylation / stereospecific PI(3)P recognition beyond continuum electrostatics alone.
+    </p>
+    <div style="overflow-x:auto;">
+      <table class="pred">
+        <thead>
+          <tr>
+            <th>Explicit CALVADOS-2 System (N = 10 Replicates Each)</th>
+            <th>Bilayer &psi;<sub>0</sub> &amp; pH</th>
+            <th>Primary Dynamic Observable (Mean &plusmn; SEM)</th>
+            <th>Secondary 3D Chain Metrics</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Human WT: TIRAP(1–83) + TRAM(1–77)</b></td><td>-38 mV &bull; pH 7.25</td><td><b style='color:#38bdf8;'>10.18 &plusmn; 1.02</b> PBM–Brush contacts (&lt;0.9 nm)</td><td>Bound: 56.1% | Min d: 1.35 nm</td></tr><tr><td><b>Mouse iBMDM WT: mTirap(1–83) + mTram(1–75)</b></td><td>-38 mV &bull; pH 7.25</td><td><b style='color:#38bdf8;'>5.94 &plusmn; 0.43</b> PBM–Brush contacts (&lt;0.9 nm)</td><td>Bound: 39.0% | Min d: 1.64 nm</td></tr><tr><td><b>Falsifier 1: TRAM &Delta;(40–77) Brush Deletion</b></td><td>-38 mV &bull; pH 7.25</td><td><b style='color:#38bdf8;'>1.26 &plusmn; 0.16</b> PBM–Brush contacts (&lt;0.9 nm)</td><td>Bound: 11.9% | Min d: 2.97 nm</td></tr><tr><td><b>Falsifier 2: TRAM E66–76K Charge Reversal</b></td><td>-38 mV &bull; pH 7.25</td><td><b style='color:#38bdf8;'>1.28 &plusmn; 0.24</b> PBM–Brush contacts (&lt;0.9 nm)</td><td>Bound: 11.6% | Min d: 2.69 nm</td></tr><tr><td><b>Therapeutic Lead: Human WT + 3&times; TCAP-1</b></td><td>-38 mV &bull; pH 7.25</td><td><b style='color:#38bdf8;'>4.57 &plusmn; 0.45</b> PBM–Brush contacts (&lt;0.9 nm)</td><td>Bound: 31.5% | Min d: 1.88 nm | <b style='color:#fbbf24;'>Pep–Brush: 29.0</b></td></tr><tr><td><b>Negative Control: Human WT + 3&times; CTRL-0</b></td><td>-38 mV &bull; pH 7.25</td><td><b style='color:#38bdf8;'>11.35 &plusmn; 0.73</b> PBM–Brush contacts (&lt;0.9 nm)</td><td>Bound: 61.0% | Min d: 1.21 nm | <b style='color:#fbbf24;'>Pep–Brush: 2.8</b></td></tr><tr><td><b>MyD88_ID WT (110–158) Above PM PIP<sub>2</sub></b></td><td>-38 mV &bull; pH 7.25</td><td><b style='color:#34d399;'>&lt;z&gt; = 3.49 &plusmn; 0.03 nm</b> above PM</td><td>Max reach: 5.51 nm | R<sub>g</sub>: 1.86 nm</td></tr><tr><td><b>MyD88_S Stub (&Delta;110–154) Above PM PIP<sub>2</sub></b></td><td>-38 mV &bull; pH 7.25</td><td><b style='color:#34d399;'>&lt;z&gt; = 2.13 &plusmn; 0.01 nm</b> above PM</td><td>Max reach: 2.66 nm | R<sub>g</sub>: 0.68 nm</td></tr><tr><td><b>Packet 2: TRAM on Endosome PI(3)P (pH 6.20)</b></td><td>-26 mV &bull; pH 6.20</td><td><b style='color:#c084fc;'>Hook &lt;z&gt; = 2.66 &plusmn; 0.18 nm</b></td><td>Brush &lt;z&gt;: 4.64 nm | R<sub>g</sub>: 2.36 nm</td></tr><tr><td><b>Packet 1: TRAM on PM DAG (pH 7.25)</b></td><td>-13 mV &bull; pH 7.25</td><td><b style='color:#c084fc;'>Hook &lt;z&gt; = 2.33 &plusmn; 0.04 nm</b></td><td>Brush &lt;z&gt;: 4.59 nm | R<sub>g</sub>: 2.41 nm</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h3 class="sec-h">3. Four-Receptor Cross-Docking (MyD88 / TIRAP / TRAM / ER&alpha;), Next-Gen Analogs (YRK-1..3) &amp; All-Atom OpenMM MD</h3>
+    <p class="sub">
+      80 exhaustiveness-16 AutoDock Vina runs across 4 pH-7.4 receptors (validated by <b>3ERT 4-OHT co-crystal redocking RMSD = 1.105 &Aring;</b>, centroid offset 0.289 &Aring;) plus <b>5.25 ns</b> of all-atom OpenMM 8.6.1 + Amber14 ff14SB + OpenFF Sage 2.2.0 + <b>OpenFF NAGL 1.0.0 GNN-AM1-BCC</b> MD (<i>N</i> = 3 &times; 300 ps/lead, OBC2 implicit solvent, RTX 4070). All top Packet-1 TIR blockers show inherent <b>0.40–1.88 kcal/mol selectivity</b> for MyD88/TIRAP over Packet-2 TRAM_TIR (9DKI). Our +2<i>e</i> IV-soluble analog <b>YRK-2</b> (cLogP 3.93 vs TSI-13-57 5.48) ranks <b>#1 in SMOC &Delta;G<sub>eff</sub> (&minus;9.87 kcal/mol)</b>.
+    </p>
+    <div class="chem-svg-well">
+      <img src="figures/nextgen_yrk_analogs_2d.png" alt="ACS 2D structures of TSI-13-57, Raloxifene, Bazedoxifene, and Next-Gen IV Analogs YRK-1, YRK-2, YRK-3">
+    </div>
+    <div style="margin:14px 0;">
+      <a href="figures/slide_13_openmm_cgmd_3tir_allatom_validation.png" target="_blank">
+        <img src="figures/slide_13_openmm_cgmd_3tir_allatom_validation.png" alt="Slide 13: CALVADOS-2 CG-MD, 4-Receptor Cross-Docking Heatmap & All-Atom MD" style="width:100%;border-radius:12px;border:1px solid var(--border);display:block;">
+      </a>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="pred">
+        <thead>
+          <tr>
+            <th>Compound (Key 14 of 20)</th>
+            <th>pH 7.4 Charge &amp; Physicochem</th>
+            <th>Packet 1: MyD88 / TIRAP</th>
+            <th>Counter-Screens: TRAM &amp; ER&alpha;</th>
+            <th>SMOC &Delta;G<sub>eff</sub> &amp; E2 Clashes</th>
+            <th>All-Atom MD (N=3&times;300 ps)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><b style='color:#34d399;'>YRK-2</b><br><span style='font-size:11px;color:var(--muted);'>Next-Gen IV Analog</span></td><td><b>Q=+2<i>e</i></b><br><span style='font-size:11px;color:#94a3b8;'>cLogP 3.93 | MW 456</span></td><td><b style='color:#38bdf8;'>-7.88</b> / <span style='color:#34d399;'>-8.14</span></td><td><b style='color:#fbbf24;'>-7.34</b> <span style='font-size:11px;color:#6ee7b7;'>(&Delta;=-0.54)</span><br><span style='font-size:11px;color:#fda4af;'>ER&alpha; 3ERT: -9.06</span></td><td><b style='color:#fff;'>-9.87</b><br><span style='font-size:11px;color:#fda4af;'>150 E2 clashes</span></td><td><b style='color:#34d399;'>3.12 &plusmn; 0.18 &Aring;</b><br><span style='font-size:11px;color:#94a3b8;'>Ret 100% | R288 99%</span></td></tr><tr><td><b style='color:#34d399;'>YRK-3</b><br><span style='font-size:11px;color:var(--muted);'>Next-Gen IV Analog</span></td><td><b>Q=+1<i>e</i></b><br><span style='font-size:11px;color:#94a3b8;'>cLogP 4.31 | MW 500</span></td><td><b style='color:#38bdf8;'>-8.03</b> / <span style='color:#34d399;'>-8.10</span></td><td><b style='color:#fbbf24;'>-7.45</b> <span style='font-size:11px;color:#6ee7b7;'>(&Delta;=-0.58)</span><br><span style='font-size:11px;color:#fda4af;'>ER&alpha; 3ERT: -10.07</span></td><td><b style='color:#fff;'>-9.32</b><br><span style='font-size:11px;color:#fda4af;'>135 E2 clashes</span></td><td><b style='color:#34d399;'>3.72 &plusmn; 1.48 &Aring;</b><br><span style='font-size:11px;color:#94a3b8;'>Ret 77% | R288 98%</span></td></tr><tr><td><b style='color:#38bdf8;'>MPP</b><br><span style='font-size:11px;color:var(--muted);'>MyD88_TIR Benchmark</span></td><td><b>Q=+1<i>e</i></b><br><span style='font-size:11px;color:#94a3b8;'>cLogP 5.79 | MW 470</span></td><td><b style='color:#38bdf8;'>-7.80</b> / <span style='color:#34d399;'>-8.30</span></td><td><b style='color:#fbbf24;'>-6.00</b> <span style='font-size:11px;color:#6ee7b7;'>(&Delta;=-1.80)</span><br><span style='font-size:11px;color:#fda4af;'>ER&alpha; 3ERT: -7.82</span></td><td><b style='color:#fff;'>-9.27</b><br><span style='font-size:11px;color:#fda4af;'>138 E2 clashes</span></td><td><span style='color:#64748b;'>—</span></td></tr><tr><td><b style='color:#38bdf8;'>ST2825</b><br><span style='font-size:11px;color:var(--muted);'>MyD88_TIR Benchmark</span></td><td><b>Q=+0<i>e</i></b><br><span style='font-size:11px;color:#94a3b8;'>cLogP 3.46 | MW 592</span></td><td><b style='color:#38bdf8;'>-8.81</b> / <span style='color:#34d399;'>-8.28</span></td><td><b style='color:#fbbf24;'>-7.79</b> <span style='font-size:11px;color:#6ee7b7;'>(&Delta;=-1.02)</span><br><span style='font-size:11px;color:#fda4af;'>ER&alpha; 3ERT: -10.57</span></td><td><b style='color:#fff;'>-9.24</b><br><span style='font-size:11px;color:#fda4af;'>198 E2 clashes</span></td><td><span style='color:#64748b;'>—</span></td></tr><tr><td><b style='color:#fbbf24;'>RALOX</b><br><span style='font-size:11px;color:var(--muted);'>FDA SERM Twin</span></td><td><b>Q=+1<i>e</i></b><br><span style='font-size:11px;color:#94a3b8;'>cLogP 6.08 | MW 474</span></td><td><b style='color:#38bdf8;'>-7.72</b> / <span style='color:#34d399;'>-7.78</span></td><td><b style='color:#fbbf24;'>-7.00</b> <span style='font-size:11px;color:#6ee7b7;'>(&Delta;=-0.72)</span><br><span style='font-size:11px;color:#fda4af;'>ER&alpha; 3ERT: -9.79</span></td><td><b style='color:#fff;'>-9.23</b><br><span style='font-size:11px;color:#fda4af;'>167 E2 clashes</span></td><td><b style='color:#34d399;'>3.95 &plusmn; 1.65 &Aring;</b><br><span style='font-size:11px;color:#94a3b8;'>Ret 96% | R288 100%</span></td></tr><tr><td><b style='color:#38bdf8;'>TSI-13-57</b><br><span style='font-size:11px;color:var(--muted);'>MyD88_TIR Benchmark</span></td><td><b>Q=+1<i>e</i></b><br><span style='font-size:11px;color:#94a3b8;'>cLogP 5.48 | MW 456</span></td><td><b style='color:#38bdf8;'>-7.72</b> / <span style='color:#34d399;'>-8.01</span></td><td><b style='color:#fbbf24;'>-7.17</b> <span style='font-size:11px;color:#6ee7b7;'>(&Delta;=-0.55)</span><br><span style='font-size:11px;color:#fda4af;'>ER&alpha; 3ERT: -9.42</span></td><td><b style='color:#fff;'>-9.15</b><br><span style='font-size:11px;color:#fda4af;'>142 E2 clashes</span></td><td><b style='color:#34d399;'>4.94 &plusmn; 2.46 &Aring;</b><br><span style='font-size:11px;color:#94a3b8;'>Ret 63% | R288 100%</span></td></tr><tr><td><b style='color:#38bdf8;'>TJ-M2010-5</b><br><span style='font-size:11px;color:var(--muted);'>MyD88_TIR Benchmark</span></td><td><b>Q=+2<i>e</i></b><br><span style='font-size:11px;color:#94a3b8;'>cLogP 3.96 | MW 407</span></td><td><b style='color:#38bdf8;'>-7.07</b> / <span style='color:#34d399;'>-7.30</span></td><td><b style='color:#fbbf24;'>-5.19</b> <span style='font-size:11px;color:#6ee7b7;'>(&Delta;=-1.88)</span><br><span style='font-size:11px;color:#fda4af;'>ER&alpha; 3ERT: -9.11</span></td><td><b style='color:#fff;'>-9.07</b><br><span style='font-size:11px;color:#fda4af;'>158 E2 clashes</span></td><td><span style='color:#64748b;'>—</span></td></tr><tr><td><b style='color:#34d399;'>YRK-1</b><br><span style='font-size:11px;color:var(--muted);'>Next-Gen IV Analog</span></td><td><b>Q=+1<i>e</i></b><br><span style='font-size:11px;color:#94a3b8;'>cLogP 3.72 | MW 472</span></td><td><b style='color:#38bdf8;'>-7.82</b> / <span style='color:#34d399;'>-7.83</span></td><td><b style='color:#fbbf24;'>-7.42</b> <span style='font-size:11px;color:#6ee7b7;'>(&Delta;=-0.40)</span><br><span style='font-size:11px;color:#fda4af;'>ER&alpha; 3ERT: -9.14</span></td><td><b style='color:#fff;'>-9.04</b><br><span style='font-size:11px;color:#fda4af;'>170 E2 clashes</span></td><td><span style='color:#64748b;'>—</span></td></tr><tr><td><b style='color:#cbd5e1;'>R406</b><br><span style='font-size:11px;color:var(--muted);'>Legacy Repurposed</span></td><td><b>Q=+0<i>e</i></b><br><span style='font-size:11px;color:#94a3b8;'>cLogP 3.63 | MW 470</span></td><td><b style='color:#38bdf8;'>-8.36</b> / <span style='color:#34d399;'>-7.88</span></td><td><b style='color:#fbbf24;'>-7.02</b> <span style='font-size:11px;color:#6ee7b7;'>(&Delta;=-1.34)</span><br><span style='font-size:11px;color:#fda4af;'>ER&alpha; 3ERT: -8.88</span></td><td><b style='color:#fff;'>-8.81</b><br><span style='font-size:11px;color:#fda4af;'>185 E2 clashes</span></td><td><span style='color:#64748b;'>—</span></td></tr><tr><td><b style='color:#cbd5e1;'>ACAL</b><br><span style='font-size:11px;color:var(--muted);'>Legacy Repurposed</span></td><td><b>Q=+0<i>e</i></b><br><span style='font-size:11px;color:#94a3b8;'>cLogP 3.31 | MW 466</span></td><td><b style='color:#38bdf8;'>-8.37</b> / <span style='color:#34d399;'>-8.05</span></td><td><b style='color:#fbbf24;'>-7.46</b> <span style='font-size:11px;color:#6ee7b7;'>(&Delta;=-0.91)</span><br><span style='font-size:11px;color:#fda4af;'>ER&alpha; 3ERT: -9.43</span></td><td><b style='color:#fff;'>-8.78</b><br><span style='font-size:11px;color:#fda4af;'>210 E2 clashes</span></td><td><b style='color:#34d399;'>3.74 &plusmn; 1.70 &Aring;</b><br><span style='font-size:11px;color:#94a3b8;'>Ret 70% | R288 100%</span></td></tr><tr><td><b style='color:#fbbf24;'>BAZED</b><br><span style='font-size:11px;color:var(--muted);'>FDA SERM Twin</span></td><td><b>Q=+1<i>e</i></b><br><span style='font-size:11px;color:#94a3b8;'>cLogP 6.33 | MW 471</span></td><td><b style='color:#38bdf8;'>-6.75</b> / <span style='color:#34d399;'>-6.57</span></td><td><b style='color:#fbbf24;'>-6.28</b> <span style='font-size:11px;color:#6ee7b7;'>(&Delta;=-0.47)</span><br><span style='font-size:11px;color:#fda4af;'>ER&alpha; 3ERT: -9.61</span></td><td><b style='color:#fff;'>-8.29</b><br><span style='font-size:11px;color:#fda4af;'>167 E2 clashes</span></td><td><span style='color:#64748b;'>—</span></td></tr><tr><td><b style='color:#cbd5e1;'>AZI</b><br><span style='font-size:11px;color:var(--muted);'>Legacy Repurposed</span></td><td><b>Q=+2<i>e</i></b><br><span style='font-size:11px;color:#94a3b8;'>cLogP 1.90 | MW 749</span></td><td><b style='color:#38bdf8;'>-5.24</b> / <span style='color:#34d399;'>-6.08</span></td><td><b style='color:#fbbf24;'>-5.26</b> <span style='font-size:11px;color:#6ee7b7;'>(&Delta;=+0.02)</span><br><span style='font-size:11px;color:#fda4af;'>ER&alpha; 3ERT: -5.10</span></td><td><b style='color:#fff;'>-6.98</b><br><span style='font-size:11px;color:#fda4af;'>275 E2 clashes</span></td><td><span style='color:#64748b;'>—</span></td></tr><tr><td><b style='color:#cbd5e1;'>PTX</b><br><span style='font-size:11px;color:var(--muted);'>Legacy Repurposed</span></td><td><b>Q=+0<i>e</i></b><br><span style='font-size:11px;color:#94a3b8;'>cLogP 0.19 | MW 278</span></td><td><b style='color:#38bdf8;'>-5.50</b> / <span style='color:#34d399;'>-5.86</span></td><td><b style='color:#fbbf24;'>-5.36</b> <span style='font-size:11px;color:#6ee7b7;'>(&Delta;=-0.14)</span><br><span style='font-size:11px;color:#fda4af;'>ER&alpha; 3ERT: -6.73</span></td><td><b style='color:#fff;'>-5.52</b><br><span style='font-size:11px;color:#fda4af;'>145 E2 clashes</span></td><td><span style='color:#64748b;'>—</span></td></tr><tr><td><b style='color:#cbd5e1;'>DMF</b><br><span style='font-size:11px;color:var(--muted);'>Legacy Repurposed</span></td><td><b>Q=+0<i>e</i></b><br><span style='font-size:11px;color:#94a3b8;'>cLogP -0.11 | MW 144</span></td><td><b style='color:#38bdf8;'>-3.70</b> / <span style='color:#34d399;'>-3.83</span></td><td><b style='color:#fbbf24;'>-3.84</b> <span style='font-size:11px;color:#6ee7b7;'>(&Delta;=+0.14)</span><br><span style='font-size:11px;color:#fda4af;'>ER&alpha; 3ERT: -4.08</span></td><td><b style='color:#fff;'>-3.70</b><br><span style='font-size:11px;color:#fda4af;'>71 E2 clashes</span></td><td><span style='color:#64748b;'>—</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h3 class="sec-h">4. Tier A / Tier B / Tier C Epistemic Confidence Ledger</h3>
+    <p class="sub">Explicitly separating established experimental/database measurements, explicit GPU molecular simulations, and analytical hypotheses requiring wet-lab falsification.</p>
+    <div class="premise-grid">
+      <div class="prem-card" style="border-color:#10b981;">
+        <span class="p-num" style="color:#34d399;">Tier A &bull; Direct Experimental &amp; Genomic Facts</span>
+        <h4>PDB Cryo-EM, Exact Sequences, N=50k Nulls &amp; gnomAD v4</h4>
+        <p>Cryo-EM coordinates (<code>8W8M, 9FQM, 9DKI, 3MOP, 3ERT</code>), <code>3ERT 4-OHT</code> redocking (<b>1.11 &Aring;</b>), exact Human &amp; Mouse IDR ranks (#1 TRAM across 10 TLRs + 6 adaptors), <code>N=50k</code> poly-Glu null (<i>p</i>=0.0046), and <code>gnomAD v4</code> constraint (MYD88 LOEUF 0.74, L252P in cleft, TIRAP R13W).</p>
+      </div>
+      <div class="prem-card" style="border-color:#38bdf8;">
+        <span class="p-num" style="color:#38bdf8;">Tier B &bull; Explicit GPU Particle Physics &amp; Docking</span>
+        <h4>1.00 &mu;s CALVADOS-2 CG-MD, 4-Receptor Vina &amp; 5.25 ns All-Atom MD</h4>
+        <p>Explicit 100-trajectory <code>CALVADOS-2</code> MD confirms WT Human/Mouse capture, <code>&Delta;40–77</code>/<code>E66–76K</code> collapse, <code>TCAP-1</code> vs <code>CTRL-0</code> shielding, and <code>MyD88_ID</code> repulsion (with an honest null for unphosphorylated TRAM hook height between pH 6.2 PI(3)P and pH 7.25 DAG); 80-run cross-docking + all-atom OpenFF Sage 2.2.0 / NAGL AM1-BCC MD verify pocket dynamics (subject to CG/OBC2 implicit-solvent approximations).</p>
+      </div>
+      <div class="prem-card" style="border-color:#f59e0b;">
+        <span class="p-num" style="color:#fbbf24;">Tier C &bull; Analytical Scaling &amp; Wet-Lab Predictions</span>
+        <h4>Exact Budding Angles, Cellular Cytokine % &amp; Clinical Translation</h4>
+        <p>Numerical Young–Dupr&eacute; angles (&theta;<sub>wet</sub> 152&deg; vs 84&deg;), Donnan K<sub>p</sub> fold-enrichment, predicted macrophage IL-6 vs IFN&beta; suppression, and neonatal sepsis PK/safety margins are quantitative hypotheses that <b>require direct experimental testing</b> in mouse iBMDMs before clinical extrapolation.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPLETE 13-SLIDE GALLERY & PDB DOWNLOADS -->
+  <section class="panel">
+    <h3 class="sec-h">Complete 13-Slide Vector Plates &amp; Downloadable Atomic Coordinates (.pdb)</h3>
     <div class="fig-grid">
       <a class="fig-thumb" href="figures/slide_01_disordered_linkers_architecture.png" target="_blank"><img src="figures/slide_01_disordered_linkers_architecture.png" alt="Slide 1"><span>Slide 1 — Disordered Linker Electrostatics &amp; Reach</span></a>
       <a class="fig-thumb" href="figures/slide_02_premise_and_sample_calculations.png" target="_blank"><img src="figures/slide_02_premise_and_sample_calculations.png" alt="Slide 2"><span>Slide 2 — Physical Premise &amp; 4 Sample Calculations</span></a>
@@ -901,6 +1028,8 @@
       <a class="fig-thumb" href="figures/slide_09_tram_decoy_peptide_design.png" target="_blank"><img src="figures/slide_09_tram_decoy_peptide_design.png" alt="Slide 9"><span>Slide 9 — Packet-1-Selective TRAM (40–77) Decoy Peptides</span></a>
       <a class="fig-thumb" href="figures/slide_10_repurposed_drugs_and_neonatal_sepsis.png" target="_blank"><img src="figures/slide_10_repurposed_drugs_and_neonatal_sepsis.png" alt="Slide 10"><span>Slide 10 — Legacy FDA Drugs &amp; Neonatal Sepsis Strategy</span></a>
       <a class="fig-thumb" href="figures/slide_11_myd88_tir_docking_tsi1357_vs_drugs.png" target="_blank"><img src="figures/slide_11_myd88_tir_docking_tsi1357_vs_drugs.png" alt="Slide 11"><span>Slide 11 — 8W8M MyD88_TIR Docking: TSI-13-57 vs. Drugs</span></a>
+      <a class="fig-thumb" href="figures/slide_12_high_n_validation_evolution_gnomad.png" target="_blank"><img src="figures/slide_12_high_n_validation_evolution_gnomad.png" alt="Slide 12"><span>Slide 12 — High-N Validation, Mouse iBMDM, 10-TLR &amp; gnomAD v4</span></a>
+      <a class="fig-thumb" href="figures/slide_13_openmm_cgmd_3tir_allatom_validation.png" target="_blank"><img src="figures/slide_13_openmm_cgmd_3tir_allatom_validation.png" alt="Slide 13"><span>Slide 13 — OpenMM CALVADOS-2 CG-MD, 4-Rec Docking &amp; All-Atom MD</span></a>
     </div>
 
     <div class="pdb-strip">
